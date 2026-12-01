@@ -1539,6 +1539,13 @@ function selP(pkm,role){
   if(nm)nm.textContent=uc(pkm.name);
   if(ty)ty.innerHTML=(pkm.types||[]).map(tb).join('');
   if(pv)pv.classList.add('show');
+  if(pkm&&pkm.types&&pkm.types[0]&&!S[role].mv[0].t){
+    S[role].mv[0].t=pkm.types[0];
+    var mt0=g('pkdc-'+role+'-m0t');if(mt0)mt0.value=pkm.types[0];
+    var bestCat=(pkmStat(pkm,'special-attack')>pkmStat(pkm,'attack'))?'special':'physical';
+    S[role].mv[0].c=bestCat;
+    var mc0=g('pkdc-'+role+'-m0c');if(mc0)mc0.value=bestCat;
+  }
   updSt(role);updH(role);
 }
 
@@ -1686,7 +1693,7 @@ function doCalc(){
   var scr=(cat==='physical'&&(fld.p2.ref||fld.p2.av))||(cat==='special'&&(fld.p2.ls||fld.p2.av));
   var stabOn=isSTAB(mt,ap.types||[],atk.tera,gen);
   var dts=dp.types||[];if(gen>=9&&def.tera&&def.tera!=='none')dts=[def.tera];
-  var te=teff(mt,dts,gen);if(wn)te*=0.5;
+  var te=teff(mt,dts,gen);
   var burn=(atk.st==='burn')&&(cat==='physical');
   var dbl=S.fmt==='doubles';
 
@@ -1714,7 +1721,7 @@ function doCalc(){
   var res=calcD({lv:atk.lv||100,bp:mv.bp||80,atk:as2,def:ds2,hp:dhp,stab:stabOn,crit:mv.cr,te:te,wb:wb,wn:wn,tb:tb2,burn:burn,scr:scr,dbl:dbl,hh:fld.p1.hh,fg:dbl&&fld.p2.fg,bat:gen>=6&&fld.p1.bat&&cat==='special',ps:gen>=8&&fld.p1.ps,ss:gen>=8&&fld.p1.ssp&&mt==='steel',zm:gen===7&&mv.z,gen:gen,item_mult:1});
   if(!res){showE([T.err_stat||'Calculation error.']);return;}
 
-  S.last={res:res,atk:atk,def:def,ap:ap,dp:dp,mv:mv,cat:cat,ak:ak,dk:dk,te:te,gen:gen,mods:mods,dbl:dbl};
+  S.last={res:res,atk:atk,def:def,ap:ap,dp:dp,mv:mv,cat:cat,ak:ak,dk:dk,te:te,gen:gen,mods:mods,dbl:dbl,dhp:dhp};
   renderR(S.last);
 }
 
@@ -1777,21 +1784,14 @@ function renderR(lr){
     if(!res.gO&&(res.g2||res.p2)){
       var totalPairs=res.rolls.length*res.rolls.length;
       var koingPairs=0;
-      var hp2=atk.chp!==null&&atk.chp!==undefined?atk.chp:res.rolls[res.rolls.length-1]; // approx
-      // Count pairs where both hits combined >= defender HP
+      var targetHP=lr.dhp||1;
       for(var ri=0;ri<res.rolls.length;ri++){
         for(var rj=0;rj<res.rolls.length;rj++){
-          // Use max HP since we don't know exact after first hit
-          // Standard 2HKO calc: both hits together
-          if(res.rolls[ri]+res.rolls[rj]>=(res.rolls[0]+res.rolls[res.rolls.length-1])){}
+          if(res.rolls[ri]+res.rolls[rj]>=targetHP)koingPairs++;
         }
       }
-      // Simplified: what % of second rolls would KO assuming first hit was average
-      var avgDmg=res.avg||res.mn;
-      var remainHP=Math.max(1,res.rolls[res.rolls.length-1]); // use max dmg to get best case
-      var ko2count=res.rolls.filter(function(r){return r+avgDmg>=res.rolls[res.rolls.length-1]*2;}).length;
-      var ko2chance=Math.round(ko2count/res.rolls.length*100);
-      ko2pct.textContent=ko2chance+(T.ko2_chance||'% chance to 2HKO (avg hit + roll)');
+      var ko2chance=+(koingPairs/totalPairs*100).toFixed(1);
+      ko2pct.textContent=ko2chance+(T.ko2_chance||'% chance to 2HKO');
       ko2row.style.display='flex';
     } else {
       ko2row.style.display='none';

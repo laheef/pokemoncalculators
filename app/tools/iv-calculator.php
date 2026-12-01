@@ -740,7 +740,7 @@ function pkm_iv_calc_shortcode() {
                 'id'     => intval( $p['id'] ?? 0 ),
                 'name'   => sanitize_text_field( $p['name'] ?? '' ),
                 'types'  => array_values( $p['types'] ?? [] ),
-                'stats'  => array_map( 'intval', $p['stats'] ?? [] ),
+                'stats'  => array_map( 'intval', $p['go_stats'] ?? $p['stats'] ?? [] ),
                 'sprite' => esc_url( trim( $p['sprite_default'] ?? '' ) ),
             ];
         }, $raw );
@@ -2848,7 +2848,7 @@ function pkm_iv_calc_shortcode() {
         $related_tools = pkm_iv_get_related_tools( get_the_ID(), 6 );
         ?>
         <div class="pkm-calc-wrapper">
-            <div class="pkm-related-section pkm-related-bottom">
+            <div class="pkm-related-section pkm-related-bottom" style="display:none !important;">
                 <h2 class="pkm-related-section-title">
                     <?php echo esc_html( $t['related_title'] ?? 'Related Pokemon Calculators' ); ?>
                 </h2>
@@ -2893,7 +2893,7 @@ function pkm_iv_calc_shortcode() {
                 'order'          => 'DESC',
             ]);
             if ( ! empty($blog_posts) ) : ?>
-            <div class="pkm-blog-section pkm-blog-guides">
+            <div class="pkm-blog-section pkm-blog-guides" style="display:none !important;">
                 <h2 class="pkm-related-section-title">
                     <?php echo esc_html( $t['blog_guides_title'] ?? 'Pokemon Guides & Tips' ); ?>
                 </h2>

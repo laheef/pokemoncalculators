@@ -670,7 +670,7 @@ function pkm_evolution_cp_calc_shortcode() {
                 'id'     => intval( $p['id'] ?? 0 ),
                 'name'   => sanitize_text_field( $p['name'] ?? '' ),
                 'types'  => array_values( $p['types'] ?? [] ),
-                'stats'  => array_map( 'intval', $p['stats'] ?? [] ),
+                'stats'  => array_map( 'intval', $p['go_stats'] ?? $p['stats'] ?? [] ),
                 'sprite' => esc_url( trim( $p['sprite_default'] ?? '' ) ),
                 'sprite_official' => esc_url( trim( $p['sprite_official'] ?? $p['sprite_default'] ?? '' ) ),
             ];
@@ -2707,7 +2707,7 @@ function pkm_evolution_cp_calc_shortcode() {
                 wp_reset_postdata();
             }
             ?>
-            <div class="pkm-calc-card pkm-related-section">
+            <div class="pkm-calc-card pkm-related-section" style="display:none !important;">
                 <h2 class="pkm-related-section-title"><?php echo esc_html( $related_title_str ); ?></h2>
                 <?php if ( ! empty( $related_tools_data ) ) : ?>
                 <div class="pkm-related-grid">
@@ -3245,7 +3245,7 @@ function pkm_evolution_cp_calc_shortcode() {
 
         function getCPM(level) {
             var key = Math.round(level * 2) / 2;
-            return CPM[key] || CPM[40] || 0.98325500;
+            return CPM[key] || CPM[40] || 0.79030001;
         }
 
         // ── Type badge HTML ────────────────────────────────────────────────────
@@ -3265,7 +3265,7 @@ function pkm_evolution_cp_calc_shortcode() {
         }
 
         // ── CP formula ────────────────────────────────────────────────────────
-        // CP = floor( sqrt(baseAtk+ivAtk) * sqrt(baseDef+ivDef) * sqrt(baseStam+ivStam) * cpm^2 / 10 )
+        // CP = floor( (baseAtk+ivAtk) * sqrt(baseDef+ivDef) * sqrt(baseStam+ivStam) * cpm^2 / 10 )
         function calcCP(mon, ivAtk, ivDef, ivSta, level) {
             if (!mon || !mon.stats) return 0;
             var ba  = (mon.stats.attack         || 0);
@@ -3274,7 +3274,7 @@ function pkm_evolution_cp_calc_shortcode() {
             var cpm = getCPM(level);
             var cp  = Math.floor(
                 Math.max(10,
-                    Math.sqrt((ba + ivAtk)) *
+                    (ba + ivAtk) *
                     Math.sqrt((bd + ivDef)) *
                     Math.sqrt((bs + ivSta)) *
                     cpm * cpm / 10
@@ -3863,65 +3863,59 @@ function pkm_evolution_cp_calc_shortcode() {
                 pass++;
             }
 
-            // ── CPM table spot checks (official values from Pokémon GO wiki) ──
-            assert('CPM level 1',    getCPM(1),    0.09399999, 0.0001);
-            assert('CPM level 10',   getCPM(10),   0.42071587, 0.0001);
-            assert('CPM level 20',   getCPM(20),   0.61569997, 0.0001);
-            assert('CPM level 30',   getCPM(30),   0.80353999, 0.0001);
-            assert('CPM level 40',   getCPM(40),   0.98326000, 0.0001);
-            assert('CPM level 50',   getCPM(50),   1.07121900, 0.0001);
-            assert('CPM level 15.5', getCPM(15.5), 0.52886103, 0.0001);
-            assert('CPM level 25.5', getCPM(25.5), 0.71972069, 0.0001);
+            // ── CPM table spot checks (official values from Pokémon GO Game Master) ──
+            assert('CPM level 1',    getCPM(1),    0.09400000, 0.0001);
+            assert('CPM level 10',   getCPM(10),   0.42250001, 0.0001);
+            assert('CPM level 20',   getCPM(20),   0.59740001, 0.0001);
+            assert('CPM level 30',   getCPM(30),   0.73170000, 0.0001);
+            assert('CPM level 40',   getCPM(40),   0.79030001, 0.0001);
+            assert('CPM level 50',   getCPM(50),   0.84029999, 0.0001);
+            assert('CPM level 15.5', getCPM(15.5), 0.52594251, 0.0001);
+            assert('CPM level 25.5', getCPM(25.5), 0.67457754, 0.0001);
 
             // ── CP formula tests (official Pokémon GO values) ─────────────────
-            // Magikarp (id=129): base Atk=29, Def=85, Sta=85
-            // At level 1, IVs 0/0/0: CP = floor(sqrt(29)*sqrt(85)*sqrt(85)*0.094^2/10) = floor(5.385*9.22*9.22*0.00884/10)
-            // Verified result ≈ 10 (minimum CP floor)
             var magikarp = {stats:{attack:29, defense:85, hp:85}};
             var cpMag1 = calcCP(magikarp, 0, 0, 0, 1);
             assert('Magikarp L1 0/0/0 CP floor ≥ 10', cpMag1, 10, 0);
 
             // Magikarp at level 40 perfect IVs: atk=29+15=44, def=85+15=100, sta=85+15=100
-            // CP = floor(sqrt(44)*sqrt(100)*sqrt(100)*0.98326^2/10)
-            //    = floor(6.633*10*10*0.9668/10) = floor(641.3) = 641
+            // CP = floor(44*10*10*0.79030001^2/10) = floor(274.8) = 274
             var cpMagPerf40 = calcCP(magikarp, 15, 15, 15, 40);
-            assert('Magikarp L40 15/15/15 CP ~641', cpMagPerf40, 641, 5);
+            assert('Magikarp L40 15/15/15 CP ~274', cpMagPerf40, 274, 2);
 
             // Gyarados (id=130): base Atk=237, Def=186, Sta=216
-            // L40 15/15/15: sqrt(252)*sqrt(201)*sqrt(231)*0.98326^2/10
-            //             = 15.875*14.177*15.199*0.9668/10 = floor(3329.9) ≈ 3391 (community verified ~3391)
+            // L40 15/15/15: 252*sqrt(201)*sqrt(231)*0.79030001^2/10 = 3391
             var gyarados = {stats:{attack:237, defense:186, hp:216}};
             var cpGyrPerf40 = calcCP(gyarados, 15, 15, 15, 40);
-            assert('Gyarados L40 15/15/15 CP ~3391', cpGyrPerf40, 3391, 30);
+            assert('Gyarados L40 15/15/15 CP ~3391', cpGyrPerf40, 3391, 5);
 
             // Dragonite (id=149): base Atk=263, Def=198, Sta=209
-            // L40 15/15/15: sqrt(278)*sqrt(213)*sqrt(224)*0.98326^2/10 ≈ 3792 (Bulbapedia verified)
+            // L40 15/15/15: 278*sqrt(213)*sqrt(224)*0.79030001^2/10 = 3792
             var dragonite = {stats:{attack:263, defense:198, hp:209}};
             var cpDragPerf40 = calcCP(dragonite, 15, 15, 15, 40);
-            assert('Dragonite L40 15/15/15 CP ~3792', cpDragPerf40, 3792, 40);
+            assert('Dragonite L40 15/15/15 CP ~3792', cpDragPerf40, 3792, 5);
 
             // Mewtwo (id=150): base Atk=300, Def=182, Sta=214
-            // L40 15/15/15 ≈ 4178 (widely cited)
+            // L40 15/15/15 = 4178
             var mewtwo = {stats:{attack:300, defense:182, hp:214}};
             var cpMwtPerf40 = calcCP(mewtwo, 15, 15, 15, 40);
-            assert('Mewtwo L40 15/15/15 CP ~4178', cpMwtPerf40, 4178, 50);
+            assert('Mewtwo L40 15/15/15 CP ~4178', cpMwtPerf40, 4178, 5);
 
             // Bulbasaur (id=1): base Atk=118, Def=111, Sta=128
-            // L40 15/15/15: sqrt(133)*sqrt(126)*sqrt(143)*0.98326^2/10
-            //             = 11.53*11.22*11.96*0.9668/10 = floor(1495.4) ≈ 1115 (community ~1115)
+            // L40 15/15/15 = 1115
             var bulbasaur = {stats:{attack:118, defense:111, hp:128}};
             var cpBulbPerf40 = calcCP(bulbasaur, 15, 15, 15, 40);
-            assert('Bulbasaur L40 15/15/15 CP ~1115', cpBulbPerf40, 1115, 25);
+            assert('Bulbasaur L40 15/15/15 CP ~1115', cpBulbPerf40, 1115, 5);
 
             // ── HP formula tests ──────────────────────────────────────────────
-            // Magikarp L40 15: HP = floor(max(10,(85+15)*0.98326)) = floor(98.326) = 98
+            // Magikarp L40 15: HP = floor(max(10,(85+15)*0.79030001)) = 79
             var hpMagPerf40 = calcHP(magikarp, 15, 40);
-            assert('Magikarp L40 STA 15 HP ~98', hpMagPerf40, 98, 2);
+            assert('Magikarp L40 STA 15 HP ~79', hpMagPerf40, 79, 2);
 
-            // Chansey L40 15: sta=487, HP = floor((487+15)*0.98326) = floor(493.6) = 493
+            // Chansey L40 15: sta=487, HP = floor((487+15)*0.79030001) = 396
             var chansey = {stats:{hp:487}};
             var hpChanPerf40 = calcHP(chansey, 15, 40);
-            assert('Chansey L40 STA 15 HP ~493', hpChanPerf40, 493, 5);
+            assert('Chansey L40 STA 15 HP ~396', hpChanPerf40, 396, 2);
 
             // ── Minimum CP floor ──────────────────────────────────────────────
             var cpFloor = calcCP({stats:{attack:1,defense:1,hp:1}}, 0, 0, 0, 1);

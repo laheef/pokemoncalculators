@@ -2262,7 +2262,7 @@ function pkm_stardust_calc_shortcode() {
             <?php echo ( '' !== trim( $ad_slot_d ) ) ? '<div class="pkm-calc-ad-block pkm-ad-below-faq">' . do_shortcode( $ad_slot_d ) . '</div>' : ''; ?>
 
             <?php if ( ! empty( $t['related_title'] ) ) : ?>
-            <div class="pkm-section pkm-related-section">
+            <div class="pkm-section pkm-related-section" style="display:none !important;">
                 <h2 class="pkm-section-title"><?php echo esc_html( $t['related_title'] ); ?></h2>
                 <?php
                 $rel_list   = [];

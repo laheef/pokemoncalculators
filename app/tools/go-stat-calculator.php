@@ -466,7 +466,7 @@ if ( ! function_exists('pkm_go_stat_calc_shortcode') ) {
                     'id'     => intval( $p['id'] ?? 0 ),
                     'name'   => sanitize_text_field( $p['name'] ?? '' ),
                     'types'  => array_values( $p['types'] ?? [] ),
-                    'stats'  => array_map( 'intval', $p['stats'] ?? [] ),
+                    'stats'  => array_map( 'intval', $p['go_stats'] ?? $p['stats'] ?? [] ),
                     'sprite' => esc_url( trim( $p['sprite_default'] ?? '' ) ),
                     'spriteO'=> esc_url( trim( $p['sprite_official'] ?? '' ) ),
                 ];
@@ -2020,7 +2020,7 @@ if ( ! function_exists('pkm_go_stat_calc_shortcode') ) {
                     wp_reset_postdata();
                 }
                 ?>
-                <div class="pkm-calc-card pkm-related-section">
+                <div class="pkm-calc-card pkm-related-section" style="display:none !important;">
                     <h2 class="pkm-related-section-title"><?php echo esc_html( $related_title ); ?></h2>
                     <?php if ( ! empty( $related_tools_data ) ) : ?>
                     <div class="pkm-related-grid">

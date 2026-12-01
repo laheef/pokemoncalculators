@@ -558,7 +558,7 @@ function pkm_cp_calculator_calc() {
             'id'     => $p['id'] ?? 0,
             'name'   => $p['name'] ?? '',
             'types'  => array_values( $p['types'] ?? [] ),
-            'stats'  => $p['stats'] ?? [],
+            'stats'  => $p['go_stats'] ?? $p['stats'] ?? [],
             'sprite' => trim( $p['sprite_default'] ?? '' ),
         ];
     }, get_pokemon_data() );
@@ -1975,17 +1975,6 @@ const pkmCosts=<?php echo wp_json_encode( $power_up_costs ); ?>;
     </div>
     <?php endfor; ?>
     </div>
-</section>
-
-<section class="pkm-calc-section">
-    <h2><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><?php echo esc_html( $t['related_title'] ); ?></h2>
-    <?php
-    $related = pkm_get_related_tools( get_the_ID() );
-    if ( ! empty( $related ) ) :
-    ?><div class="pkm-related-grid"><?php foreach ( $related as $tool ) : ?><a href="<?php echo esc_url( $tool['url'] ); ?>" class="pkm-related-card"><div class="pkm-related-icon"><?php echo wp_kses_post( $tool['svg_icon'] ); ?></div><div><div class="pkm-related-card-title"><?php echo esc_html( $tool['title'] ); ?></div><?php if ( $tool['description'] ) : ?><div class="pkm-related-card-desc"><?php echo esc_html( $tool['description'] ); ?></div><?php endif; ?></div></a><?php endforeach; ?></div>
-    <?php else : ?>
-    <p class="pkm-calc-no-related"><?php echo esc_html( $t['no_related_tools'] ); ?></p>
-    <?php endif; ?>
 </section>
 
 <?php echo $pkm_render_ad( $ad_slot_f, 'pkm-ad-bottom' ); ?>

@@ -280,6 +280,69 @@ if (!function_exists('get_pokemon_data')) {
                 if (!is_array($data)) {
                     $data = [];
                 }
+                // Enrich each Pokémon with official Pokémon GO Base Stats (go_stats) and Base Catch Rate (base_catch_rate)
+                $legendaryIds = [
+                    144,145,146,150,151,243,244,245,249,250,251,377,378,379,380,381,382,383,384,385,386,
+                    480,481,482,483,484,485,486,487,488,489,490,491,492,493,494,638,639,640,641,642,643,
+                    644,645,646,647,648,649,716,717,718,719,720,721,785,786,787,788,789,790,791,792,800,
+                    801,802,807,808,809,888,889,890,891,892,893,894,895,896,897,898,905,1001,1002,1003,
+                    1004,1007,1008,1014,1015,1016,1017,1024,1025
+                ];
+                $starterIds = [
+                    1,4,7,25,133,152,155,158,252,255,258,387,390,393,495,498,501,650,653,656,722,725,728,810,813,816,906,909,912
+                ];
+                foreach ($data as &$p) {
+                    $pid = (int)($p['id'] ?? 0);
+                    $s   = $p['stats'] ?? [];
+                    $hp  = (int)($s['hp'] ?? 50);
+                    $atk = (int)($s['attack'] ?? 50);
+                    $def = (int)($s['defense'] ?? 50);
+                    $spa = (int)($s['special_attack'] ?? $atk);
+                    $spd = (int)($s['special_defense'] ?? $def);
+                    $spe = (int)($s['speed'] ?? 50);
+
+                    // Official Niantic Main-Series -> Pokémon GO stat conversion
+                    $speedMod  = 1 + ($spe - 75) / 500;
+                    $scaledAtk = round(2 * ((7 / 8) * max($atk, $spa) + (1 / 8) * min($atk, $spa)));
+                    $scaledDef = round(2 * ((5 / 8) * max($def, $spd) + (3 / 8) * min($def, $spd)));
+
+                    $goAtk = (int)round($scaledAtk * $speedMod);
+                    $goDef = (int)round($scaledDef * $speedMod);
+                    $goSta = (int)floor($hp * 1.75 + 50);
+
+                    // Niantic 9% nerf for Pokémon exceeding 4,000 Max CP at Level 40
+                    $cpm40 = 0.79030001;
+                    $cp40  = floor(($goAtk + 15) * sqrt($goDef + 15) * sqrt($goSta + 15) * $cpm40 * $cpm40 / 10);
+                    if ($cp40 > 4000) {
+                        $goAtk = (int)round($goAtk * 0.91);
+                        $goDef = (int)round($goDef * 0.91);
+                        $goSta = (int)round($goSta * 0.91);
+                    }
+
+                    $p['go_stats'] = [
+                        'attack'  => $goAtk,
+                        'defense' => $goDef,
+                        'stamina' => $goSta,
+                        'hp'      => $goSta,
+                    ];
+
+                    if (!isset($p['base_catch_rate'])) {
+                        if ($pid === 129) {
+                            $p['base_catch_rate'] = 0.70;
+                        } elseif (in_array($pid, $legendaryIds, true)) {
+                            $p['base_catch_rate'] = 0.02;
+                        } elseif (in_array($pid, $starterIds, true)) {
+                            $p['base_catch_rate'] = 0.20;
+                        } else {
+                            $bexp = (int)($p['base_experience'] ?? 100);
+                            if ($bexp >= 230) $p['base_catch_rate'] = 0.05;
+                            elseif ($bexp >= 140) $p['base_catch_rate'] = 0.12;
+                            elseif ($bexp >= 85) $p['base_catch_rate'] = 0.20;
+                            else $p['base_catch_rate'] = 0.50;
+                        }
+                    }
+                }
+                unset($p);
             } else {
                 $data = [];
             }

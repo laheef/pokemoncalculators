@@ -88,32 +88,37 @@ if (empty($badgeLabel)) {
             ?>
         </article>
 
-        <!-- Category Associated Tools Section -->
+        <!-- Category Associated Tools Section (Unified Responsive Pattern) -->
         <?php if (!empty($related_tools)): ?>
-            <section class="pkm-category-tools-association" style="margin-top: 56px; margin-bottom: 24px;">
-                <div class="pkm-section-title" style="text-align: center; margin-bottom: 28px;">
-                    <h2 style="font-size: 1.6rem; font-weight: 800; font-family: var(--pkm-font-heading); color: var(--pkm-text);">
+            <section id="pkm-unified-related" class="pkm-related-tools-section" style="padding:0 !important; margin-top:56px !important;" aria-labelledby="pkm-uni-rel-title">
+                <div class="pkm-uni-rel-header">
+                    <span class="pkm-uni-rel-badge">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="12" y2="14"/></svg>
+                        Pokémon Calculator Suite
+                    </span>
+                    <h2 id="pkm-uni-rel-title" class="pkm-uni-rel-heading">
                         Featured <?= esc_html($page['category_name'] ?? 'Category') ?> Calculators
                     </h2>
-                    <p style="color: var(--pkm-text-muted); font-size: 0.98rem; margin-top: 6px;">
-                        Explore interactive tools related to this topic
-                    </p>
+                    <p class="pkm-uni-rel-sub">Explore interactive tools related to this topic</p>
                 </div>
-                <div class="pkm-calc-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                <div class="pkm-uni-rel-grid">
                     <?php foreach ($related_tools as $tool): ?>
-                        <a href="<?= esc_url(home_url($tool['slug'])) ?>" class="pkm-calc-card">
-                            <div class="pkm-calc-card-top-row">
-                                <div class="pkm-calc-card-icon">
+                        <a href="<?= esc_url(home_url($tool['slug'])) ?>" class="pkm-uni-rel-card">
+                            <div class="pkm-uni-rel-top">
+                                <div class="pkm-uni-rel-icon">
                                     <?= pkm_render_tool_icon($tool['icon_svg'] ?? '') ?>
                                 </div>
-                                <span class="pkm-calc-card-cat"><?= esc_html($tool['category_name'] ?? 'Tool') ?></span>
+                                <span class="pkm-uni-rel-cat"><?= esc_html($tool['category_name'] ?? 'Tool') ?></span>
                             </div>
-                            <div class="pkm-calc-card-body">
-                                <h3 class="pkm-calc-card-title"><?= esc_html($tool['name']) ?></h3>
-                                <p class="pkm-calc-card-desc"><?= esc_html($tool['short_description'] ?? '') ?></p>
+                            <div class="pkm-uni-rel-body">
+                                <h3 class="pkm-uni-rel-title"><?= esc_html($tool['name']) ?></h3>
+                                <p class="pkm-uni-rel-desc"><?= esc_html($tool['short_description'] ?? '') ?></p>
                             </div>
-                            <div class="pkm-calc-card-footer">
-                                <span class="pkm-calc-card-btn">Open Calculator &rarr;</span>
+                            <div class="pkm-uni-rel-footer">
+                                <span class="pkm-uni-rel-btn">
+                                    Open Calculator
+                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                                </span>
                             </div>
                         </a>
                     <?php endforeach; ?>

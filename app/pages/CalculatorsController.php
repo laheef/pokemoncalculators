@@ -88,14 +88,14 @@ class CalculatorsController {
         // Expose current tool ID for WordPress polyfills (get_the_ID / get_queried_object_id)
         $GLOBALS['current_tool_id'] = (int)$tool['id'];
 
-        // Fetch related tools in same category or general
+        // Fetch related tools in same category or general (6 cards = 2 rows of 3 on desktop, 3 rows of 2 on tablet)
         $relatedTools = Database::fetchAll("
             SELECT t.*, c.name as category_name 
             FROM tools t
             LEFT JOIN categories c ON t.category_id = c.id
             WHERE t.id != ? AND t.is_active = 1
             ORDER BY (t.category_id = ?) DESC, t.menu_order ASC
-            LIMIT 3
+            LIMIT 6
         ", [$tool['id'], $tool['category_id'] ?? 0]);
 
         // Load and execute tool file with global scope propagation
