@@ -46,7 +46,7 @@ $year = date('Y');
                 <li><a href="<?= esc_url(home_url('contact')) ?>"><?= esc_html(pkm_t('nav_contact', 'Contact Us')) ?></a></li>
                 <li><a href="<?= esc_url(home_url('privacy-policy')) ?>"><?= esc_html(pkm_t('footer_privacy', 'Privacy Policy')) ?></a></li>
                 <li><a href="<?= esc_url(home_url('cookie-policy')) ?>">Cookie Policy</a></li>
-                <li><a href="<?= esc_url(home_url('terms-of-service')) ?>"><?= esc_html(pkm_t('footer_terms', 'Terms & Conditions')) ?></a></li>
+                <li><a href="<?= esc_url(home_url('terms-and-conditions')) ?>"><?= esc_html(pkm_t('footer_terms', 'Terms & Conditions')) ?></a></li>
             </ul>
         </div>
     </div>
@@ -60,7 +60,7 @@ $year = date('Y');
             <nav class="pkm-footer-legal" aria-label="Legal">
                 <a href="<?= esc_url(home_url('privacy-policy')) ?>"><?= esc_html(pkm_t('footer_privacy', 'Privacy Policy')) ?></a>
                 <a href="<?= esc_url(home_url('cookie-policy')) ?>">Cookie Policy</a>
-                <a href="<?= esc_url(home_url('terms-of-service')) ?>"><?= esc_html(pkm_t('footer_terms', 'Terms & Conditions')) ?></a>
+                <a href="<?= esc_url(home_url('terms-and-conditions')) ?>"><?= esc_html(pkm_t('footer_terms', 'Terms & Conditions')) ?></a>
                 <a href="<?= esc_url(home_url('contact')) ?>"><?= esc_html(pkm_t('footer_contact', 'Contact')) ?></a>
             </nav>
         </div>
