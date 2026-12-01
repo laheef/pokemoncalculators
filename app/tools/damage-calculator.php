@@ -154,14 +154,36 @@ function pkm_damage_calculator_shortcode(){
       'mod_steely_spirit'=>'Steely Spirit (×1.5)','mod_zmove'=>'Z-Move',
       'mod_gravity'=>'Gravity','mod_wonder_room'=>'Wonder Room',
       // ── SEO / content slots (filled per-page in CMS) ───────────
-      'meta_title'=>'','meta_desc'=>'',
-      'intro_title'=>'','intro_content'=>'',
-      'howto_title'=>'','howto_step1'=>'','howto_step2'=>'','howto_step3'=>'','howto_step4'=>'',
-      'info_title'=>'','info_content'=>'','info_table_title'=>'','info_table_html'=>'',
-      'faq_title'=>'',
-      'faq_q1'=>'','faq_a1'=>'','faq_q2'=>'','faq_a2'=>'','faq_q3'=>'','faq_a3'=>'',
-      'faq_q4'=>'','faq_a4'=>'','faq_q5'=>'','faq_a5'=>'','faq_q6'=>'','faq_a6'=>'',
-      'faq_q7'=>'','faq_a7'=>'','faq_q8'=>'','faq_a8'=>'',
+      'meta_title'=>'Pokemon Damage Calculator — Gen 1 to Gen 9 Competitive Battle Calc',
+      'meta_desc'=>'Free Pokemon Damage Calculator for Gen 1–9 (Scarlet & Violet, VGC, Smogon OU). Calculate exact 16-roll damage ranges, OHKO/2HKO odds, Tera types, weather, terrain, and EV spreads.',
+      'intro_title'=>'Competitive Pokémon Damage Calculator (Gen 1 – Gen 9)',
+      'intro_content'=>'<p>The <strong>Pokémon Damage Calculator</strong> computes exact battle damage ranges, 16-roll damage distributions, and knockout probabilities (OHKO, 2HKO, 3HKO) between any two Pokémon across Generations 1 through 9 (RBY, GSC, ADV, DPP, BW, XY, SM, SS, and Scarlet &amp; Violet). Built for VGC Doubles, Battle Stadium Singles, and Smogon tiers, it models every competitive modifier in the official main-series damage engine.</p><p>Configure custom <strong>EV and IV spreads</strong>, Natures, Abilities, Held Items, Stat Stages (-6 to +6), <strong>Terastallization (Tera Types)</strong>, Weather, Terrain, Screens, Entry Hazards, and Doubles spread multipliers. Pair your damage calcs with our <a href="/speed-tiers">Pokémon Speed Tiers Calculator</a> to verify whether your attacker moves first before committing to an EV spread.</p>',
+      'howto_title'=>'How to Use the Pokémon Damage Calculator',
+      'howto_step1'=>'Select your Generation (RBY through Gen 9 Scarlet/Violet), Battle Format (Singles or Doubles), and Mode (1v1, 1vAll, All v1, or Random Battles) in the top bar.',
+      'howto_step2'=>'Search and select Pokémon 1 (Attacker) and Pokémon 2 (Defender), then customize their Level, Nature, Ability, Held Item, Status, Tera Type, EVs/IVs, and Stat Stages.',
+      'howto_step3'=>'Configure active Field Conditions in the center panel, including Weather (Sun, Rain, Sand, Snow), Terrain (Electric, Grassy, Misty, Psychic), Screens (Reflect, Light Screen, Aurora Veil), Helping Hand, and Entry Hazards.',
+      'howto_step4'=>'Select one of the Attacker\'s moves and click "Calculate Damage" to view the Smogon-style summary, all 16 damage rolls, HP bar percentage, OHKO/2HKO probability, and active modifiers.',
+      'info_title'=>'How Main-Series Pokémon Battle Damage Is Calculated',
+      'info_content'=>'<p>Main-series Pokémon games calculate move damage using a multi-stage integer truncation formula that combines level, effective attacking and defending stats, move Base Power, and a chain of 4096-based fixed-point modifiers:</p><p><strong>Damage = floor( floor( floor( (2 × Level / 5 + 2) × BasePower × Attack / Defense ) / 50 ) + 2 ) × Modifiers</strong></p><p>After the base damage value is computed, the game applies sequential multipliers in a strict order: multi-target spread reduction (0.75× in Doubles), Weather boost/penalty (1.5× or 0.5×), Critical Hit (1.5× in Gen 6+, ignoring negative attack stages and positive defense stages), a <strong>16-value random roll</strong> from 0.85 to 1.00 in 1% increments, Same-Type Attack Bonus (<strong>STAB</strong>: 1.5×, or 2.0× with Adaptability / matching Tera Type), Type Effectiveness (0.25× to 4×), Burn penalty (0.5× on physical moves unless Guts is active), and item/ability modifiers (Choice Band, Life Orb, Expert Belt, Supreme Overlord, etc.).</p>',
+      'info_table_title'=>'Key Competitive Damage Multipliers Reference (Gen 9)',
+      'info_table_html'=>'<table class="pkm-calc-table" style="width:100%;border-collapse:collapse;font-size:13px;"><thead><tr style="border-bottom:2px solid var(--pkdc-border);text-align:left;"><th style="padding:10px;">Modifier / Mechanic</th><th style="padding:10px;">Multiplier</th><th style="padding:10px;">Competitive Notes</th></tr></thead><tbody><tr style="border-bottom:1px solid var(--pkdc-border);"><td style="padding:10px;font-weight:700;">STAB (Same-Type Attack Bonus)</td><td style="padding:10px;">1.5× (2.0× w/ Tera or Adaptability)</td><td style="padding:10px;">Terastallizing into an original type boosts STAB from 1.5× to 2.0×.</td></tr><tr style="border-bottom:1px solid var(--pkdc-border);"><td style="padding:10px;font-weight:700;">Critical Hit (Gen 6–9)</td><td style="padding:10px;">1.5× (2.25× w/ Sniper)</td><td style="padding:10px;">Ignores attacker\'s negative Atk/SpA stages, defender\'s positive Def/SpD stages, and Screens.</td></tr><tr style="border-bottom:1px solid var(--pkdc-border);"><td style="padding:10px;font-weight:700;">Choice Band / Choice Specs</td><td style="padding:10px;">1.5× Atk / 1.5× SpA</td><td style="padding:10px;">Locks the holder into its first selected move until switching out.</td></tr><tr style="border-bottom:1px solid var(--pkdc-border);"><td style="padding:10px;font-weight:700;">Life Orb</td><td style="padding:10px;">~1.3× (5324 / 4096)</td><td style="padding:10px;">Boosts all damaging moves at the cost of 10% max HP per attack (negated by Sheer Force).</td></tr><tr style="border-bottom:1px solid var(--pkdc-border);"><td style="padding:10px;font-weight:700;">Weather (Sun / Rain)</td><td style="padding:10px;">1.5× Boost / 0.5× Penalty</td><td style="padding:10px;">Sun boosts Fire (1.5×) and weakens Water (0.5×); Rain boosts Water (1.5×) and weakens Fire (0.5×).</td></tr><tr style="border-bottom:1px solid var(--pkdc-border);"><td style="padding:10px;font-weight:700;">Terrain (Electric / Grassy / Psychic)</td><td style="padding:10px;">1.3× (Gen 8–9) / 1.5× (Gen 7)</td><td style="padding:10px;">Applies to grounded Pokémon; Misty Terrain halves Dragon-type damage taken by grounded targets.</td></tr><tr style="border-bottom:1px solid var(--pkdc-border);"><td style="padding:10px;font-weight:700;">Doubles Spread Move</td><td style="padding:10px;">0.75×</td><td style="padding:10px;">Applied when moves like Earthquake, Rock Slide, Dazzling Gleam, or Make It Rain hit multiple targets.</td></tr><tr><td style="padding:10px;font-weight:700;">Reflect / Light Screen / Aurora Veil</td><td style="padding:10px;">0.5× (Singles) / ~0.66× (Doubles)</td><td style="padding:10px;">Reduces incoming Physical, Special, or all damage; bypassed by Critical Hits and Infiltrator.</td></tr></tbody></table>',
+      'faq_title'=>'Pokémon Damage Calculator — Frequently Asked Questions',
+      'faq_q1'=>'Why does the Pokémon Damage Calculator show 16 damage numbers (rolls)?',
+      'faq_a1'=>'In main-series Pokémon battles (Generations 3 through 9), the game multiplies damage by a random integer between 85 and 100, then divides by 100. This creates 16 equally likely damage outcomes (each with a 6.25% chance on a single hit). Showing all 16 rolls lets you see whether a knockout is guaranteed (all 16 rolls KO) or depends on a high roll.',
+      'faq_q2'=>'How does Terastallization (Tera Type) affect damage in Gen 9?',
+      'faq_a2'=>'When a Pokémon Terastallizes in Scarlet & Violet, its defensive typing changes entirely to its Tera Type. Offensively, it retains its original 1.5× STAB on its base types and gains 1.5× STAB on its new Tera Type. If its Tera Type matches one of its original types, moves of that type receive a 2.0× STAB multiplier (or 2.25× with Adaptability).',
+      'faq_q3'=>'How do Doubles spread moves work in VGC?',
+      'faq_a3'=>'In Doubles battles (such as VGC), any move that targets multiple Pokémon simultaneously—like Earthquake, Heat Wave, Rock Slide, Astral Barrage, or Make It Rain—receives a 0.75× spread modifier when more than one target is on the field. Toggle the format to "Doubles" at the top of the calculator to apply this automatically.',
+      'faq_q4'=>'Do Critical Hits ignore Intimidate and Screens?',
+      'faq_a4'=>'Yes. A Critical Hit deals 1.5× damage (in Gen 6–9) and ignores any negative Attack or Special Attack stat stages on the attacker (such as an Intimidate drop), any positive Defense or Special Defense stat stages on the defender, and active Reflect, Light Screen, or Aurora Veil. However, Critical Hits do NOT ignore the 0.5× Physical damage reduction from Burn.',
+      'faq_q5'=>'What is the difference between 1v1, 1vAll, and All v1 modes?',
+      'faq_a5'=>'1v1 mode calculates exact damage and 16 rolls for your selected move against a single defender. 1vAll tests your attacker\'s chosen move against the entire Pokédex to identify wallbreakers and coverage gaps. All v1 tests all four of your attacker\'s moves simultaneously against a single defender so you can immediately pick the highest-damage option.',
+      'faq_q6'=>'How do Entry Hazards (Stealth Rock, Spikes) affect OHKO and 2HKO calculations?',
+      'faq_a6'=>'Entry Hazards deal chip damage when the defender switches in: Stealth Rock deals 3.125% to 50% of max HP depending on Rock-type effectiveness, while 1, 2, or 3 layers of Spikes deal 12.5%, 16.67%, or 25% of max HP to grounded Pokémon. Enabling hazards in the Field panel deducts that HP before calculating whether your move achieves an OHKO or 2HKO.',
+      'faq_q7'=>'Why are Gen 1 (RBY) and Gen 2 (GSC) stats different from modern generations?',
+      'faq_a7'=>'Generations 1 and 2 use Determinant Values (DVs from 0 to 15) and Stat Experience instead of modern IVs (0–31) and EVs (0–252), and they do not have Natures or Abilities. Gen 1 also combines Special Attack and Special Defense into a single Special stat and uses a 39-roll damage formula. Switching the generation pill at the top automatically adapts the calculator to authentic retro mechanics.',
+      'faq_q8'=>'How can I copy and share my damage calculation for team reports?',
+      'faq_a8'=>'After clicking "Calculate Damage", click the "Copy" button in the top-right corner of the Damage Results header. It copies the standard Smogon/VGC one-line calc string (including EVs, Nature, Item, Move, Damage Range %, and KO odds) directly to your clipboard.',
     ];
     $ov=[
       'es'=>[
@@ -720,15 +742,15 @@ function pkm_damage_calculator_shortcode(){
   #pkdc-root .pkdc-ctrl-s{width:100% !important;}
   #pkdc-root .pkdc-ctrl-row{width:100% !important;flex-wrap:wrap !important;}
   #pkdc-root .pkdc-pills{flex-wrap:wrap !important;border-radius:10px !important;}
-  #pkdc-root .pkdc-h1{font-size:15px !important;}
-  #pkdc-root .pkdc-sub{font-size:10px !important;}
+  #pkdc-root .pkdc-h1{font-size:15px !important;white-space:normal !important;word-break:break-word !important;}
+  #pkdc-root .pkdc-sub{font-size:10px !important;white-space:normal !important;}
   #pkdc-root .pkdc-pill{padding:3px 8px !important;font-size:10px !important;}
   #pkdc-root .pkdc-bcalc{padding:11px 26px !important;font-size:13px !important;}
 }
 @media(max-width:480px){
   #pkdc-root .pkdc-wrap{padding:0 10px 40px !important;}
   #pkdc-root .pkdc-pb{padding:10px !important;}
-  #pkdc-root .pkdc-stg{grid-template-columns:28px 32px 42px 42px 36px !important;}
+  #pkdc-root .pkdc-stg{grid-template-columns:28px 1fr 1fr 1fr 36px !important;}
   #pkdc-root .pkdc-rbody{padding:12px 13px !important;}
   #pkdc-root .pkdc-bcalc{padding:10px 20px !important;font-size:12px !important;width:100% !important;justify-content:center !important;}
   #pkdc-root .pkdc-breset{width:100% !important;justify-content:center !important;}
@@ -753,7 +775,7 @@ function pkm_damage_calculator_shortcode(){
       <?php if($spc):?><img class="pkdc-spr" src="<?php echo $spc;?>" alt="" width="44" height="44" loading="eager" onerror="this.style.display='none'"><?php endif;?>
     </div>
     <div class="pkdc-title-text">
-      <span class="pkdc-h1"><?php echo esc_html($t['title']);?></span>
+      <h1 class="pkdc-h1" style="margin:0;"><?php echo esc_html($t['title']);?></h1>
       <span class="pkdc-sub"><?php echo esc_html($t['description']);?></span>
     </div>
   </div>
@@ -888,6 +910,7 @@ function pkm_damage_calculator_shortcode(){
 <?php echo $ra($ad_b,'below');?>
 <?php if(!empty($t['intro_title'])):?><div class="pkdc-seo"><h2><?php echo esc_html($t['intro_title']);?></h2><div class="pkdc-seob"><?php echo wp_kses_post($t['intro_content']);?></div></div><?php endif;?>
 <?php echo $ra($ad_c,'mid');?>
+<?php if(!empty($t['info_title'])):?><div class="pkdc-seo"><h2><?php echo esc_html($t['info_title']);?></h2><div class="pkdc-seob"><?php echo wp_kses_post($t['info_content']);?></div></div><?php endif;?>
 <?php if(!empty($t['info_table_title'])):?><div class="pkdc-seo"><h2><?php echo esc_html($t['info_table_title']);?></h2><div style="overflow-x:auto!important"><?php echo wp_kses_post($t['info_table_html']);?></div></div><?php endif;?>
 <?php if(!empty($t['howto_title'])):?><div class="pkdc-seo"><h2><?php echo esc_html($t['howto_title']);?></h2><ol style="margin:0!important;padding-left:18px!important;color:var(--pkdc-muted)!important;font-size:14px!important;line-height:1.8!important"><?php foreach(['howto_step1','howto_step2','howto_step3','howto_step4'] as $s):if(!empty($t[$s])):?><li style="margin-bottom:6px!important"><?php echo esc_html($t[$s]);?></li><?php endif;endforeach;?></ol></div><?php endif;?>
 <?php if(!empty($t['faq_title'])):?><div class="pkdc-seo"><h2><?php echo esc_html($t['faq_title']);?></h2><?php for($i=1;$i<=8;$i++):if(!empty($t["faq_q$i"])):?><details style="border-bottom:1px solid var(--pkdc-border)!important;padding:10px 0!important;cursor:pointer!important"><summary style="font-weight:700!important;color:var(--pkdc-text)!important;font-size:13px!important;list-style:none!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important"><?php echo esc_html($t["faq_q$i"]);?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px!important;height:14px!important;flex-shrink:0!important" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary><p style="margin:8px 0 0!important;color:var(--pkdc-muted)!important;font-size:13px!important;line-height:1.7!important"><?php echo esc_html($t["faq_a$i"]);?></p></details><?php endif;endfor;?></div><?php endif;?>

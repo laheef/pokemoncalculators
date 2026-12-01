@@ -52,9 +52,13 @@
                             </td>
                             <td style="text-align: right; white-space: nowrap;">
                                 <?php if (!$msg['is_read']): ?>
-                                    <a href="<?= esc_url(home_url('admin/contact/read?id=' . $msg['id'])) ?>" class="pkm-btn pkm-btn-secondary pkm-btn-sm">
-                                        Mark Read
-                                    </a>
+                                    <form method="POST" action="<?= esc_url(home_url('admin/contact/read')) ?>" style="display:inline-block;">
+                                        <?= \App\Admin\Auth::csrfInput() ?>
+                                        <input type="hidden" name="id" value="<?= intval($msg['id']) ?>">
+                                        <button type="submit" class="pkm-btn pkm-btn-secondary pkm-btn-sm">
+                                            Mark Read
+                                        </button>
+                                    </form>
                                 <?php endif; ?>
                                 <form method="POST" action="<?= esc_url(home_url('admin/contact/delete')) ?>" class="confirm-delete" style="display:inline-block; margin-left:4px;">
                                     <?= \App\Admin\Auth::csrfInput() ?>

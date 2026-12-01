@@ -11,8 +11,11 @@
         <?= $tool_html ?? '' ?>
     </div>
 
-    <!-- Related Tools Section -->
-    <?php if (!empty($related_tools)): ?>
+    <!-- Related Tools Section (only rendered if the calculator module didn't already include one) -->
+    <?php
+    $hasInternalRelated = !empty($tool_html) && strpos($tool_html, 'class="pkm-related-grid"') !== false;
+    ?>
+    <?php if (!empty($related_tools) && !$hasInternalRelated): ?>
     <section class="pkm-related-tools-section" style="max-width:1080px; margin:48px auto; padding:0 20px;">
         <h2 style="font-size:1.6rem; font-family:var(--pkm-font-heading); color:var(--pkm-text); margin-bottom:24px; text-align:center;">
             Explore Related Calculators

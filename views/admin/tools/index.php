@@ -67,13 +67,17 @@
                                 </code>
                             </td>
                             <td>
-                                <a href="<?= esc_url(home_url('admin/tools/toggle?id=' . $tool['id'])) ?>" style="text-decoration:none;">
-                                    <?php if ($tool['is_active']): ?>
-                                        <span class="pkm-badge pkm-badge-success" title="Click to disable">Active</span>
-                                    <?php else: ?>
-                                        <span class="pkm-badge pkm-badge-warning" title="Click to enable">Inactive</span>
-                                    <?php endif; ?>
-                                </a>
+                                <form method="POST" action="<?= esc_url(home_url('admin/tools/toggle')) ?>" style="display:inline;">
+                                    <?= \App\Admin\Auth::csrfInput() ?>
+                                    <input type="hidden" name="id" value="<?= intval($tool['id']) ?>">
+                                    <button type="submit" style="background:none; border:none; padding:0; cursor:pointer;">
+                                        <?php if ($tool['is_active']): ?>
+                                            <span class="pkm-badge pkm-badge-success" title="Click to disable">Active</span>
+                                        <?php else: ?>
+                                            <span class="pkm-badge pkm-badge-warning" title="Click to enable">Inactive</span>
+                                        <?php endif; ?>
+                                    </button>
+                                </form>
                             </td>
                             <td style="text-align: right; white-space: nowrap;">
                                 <a href="<?= esc_url(home_url('admin/tools/edit?id=' . $tool['id'])) ?>" class="pkm-btn pkm-btn-secondary pkm-btn-sm">

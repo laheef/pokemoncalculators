@@ -98,7 +98,7 @@ $formAction = $isEdit ? home_url('admin/tools/update') : home_url('admin/tools/s
                             </option>
                         <?php endforeach; ?>
                     </select>
-                    <span class="pkm-form-help">Located in <code>pkm-calculators/</code></span>
+                    <span class="pkm-form-help">Located in <code>app/tools/</code></span>
                 </div>
 
                 <div class="pkm-form-group">

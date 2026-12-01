@@ -55,11 +55,15 @@ class CalculatorsController {
         
         // Match aliases if needed
         $aliasMap = [
-            'cp-calculator'         => 'pokemon-go-cp-calculator',
-            'iv-calculator'         => 'pokemon-go-iv-calculator',
-            'evolution-calculator'  => 'pokemon-go-evolution-cp-calculator',
-            'damage-calculator'     => 'pokemon-damage-calculator',
-            'catch-rate-calculator' => 'pokemon-go-catch-rate-calculator'
+            'cp-calculator'                  => 'pokemon-go-cp-calculator',
+            'iv-calculator'                  => 'pokemon-go-iv-calculator',
+            'evolution-calculator'           => 'pokemon-go-evolution-cp-calculator',
+            'evolution-cp-calculator'        => 'pokemon-go-evolution-cp-calculator',
+            'pokemon-go-stardust-calculator' => 'stardust-calculator',
+            'damage-calculator'              => 'pokemon-damage-calculator',
+            'catch-rate-calculator'          => 'pokemon-go-catch-rate-calculator',
+            'pokemon-catch-rate-calculator'  => 'pokemon-go-catch-rate-calculator',
+            'pokemon-speed-tiers'            => 'speed-tiers',
         ];
         if (isset($aliasMap[$slug])) {
             $slug = $aliasMap[$slug];
@@ -80,6 +84,9 @@ class CalculatorsController {
             ]);
             return;
         }
+
+        // Expose current tool ID for WordPress polyfills (get_the_ID / get_queried_object_id)
+        $GLOBALS['current_tool_id'] = (int)$tool['id'];
 
         // Fetch related tools in same category or general
         $relatedTools = Database::fetchAll("

@@ -133,14 +133,36 @@ $pkm_speed_tiers_strings = [
         'error_invalid_ev'     => 'EVs must be between 0 and 252.',
         'error_no_results'     => 'No Pokemon found matching your search.',
         'noscript_msg'         => 'Please enable JavaScript to use this calculator.',
-        'meta_title' => '', 'meta_desc' => '',
-        'intro_title' => '', 'intro_content' => '',
-        'howto_title' => '', 'howto_step1' => '', 'howto_step2' => '', 'howto_step3' => '', 'howto_step4' => '',
-        'info_title' => '', 'info_content' => '', 'info_table_title' => '', 'info_table_html' => '',
-        'faq_title' => '',
-        'faq_q1'=>'','faq_a1'=>'','faq_q2'=>'','faq_a2'=>'','faq_q3'=>'','faq_a3'=>'',
-        'faq_q4'=>'','faq_a4'=>'','faq_q5'=>'','faq_a5'=>'','faq_q6'=>'','faq_a6'=>'',
-        'faq_q7'=>'','faq_a7'=>'','faq_q8'=>'','faq_a8'=>'',
+        'meta_title' => 'Pokemon Speed Tiers Calculator — VGC (Lv 50) & Smogon OU (Lv 100)',
+        'meta_desc' => 'Interactive Pokemon Speed Tiers Calculator & live table for VGC Doubles (Level 50) and Smogon OU Singles (Level 100). Test Choice Scarf, Natures, EVs, and IVs.',
+        'intro_title' => 'Pokémon Speed Tiers Calculator & Live Benchmark Table (VGC & OU)',
+        'intro_content' => '<p>The <strong>Pokémon Speed Tiers Calculator</strong> lets you instantly compute and compare final Speed stats for every Pokémon across both <strong>VGC / Battle Stadium (Level 50)</strong> and <strong>Smogon OU / Singles (Level 100)</strong> formats. Search for any Pokémon by name, adjust its Speed Nature (+10% Timid/Jolly, Neutral, or -10% Brave/Quiet for Trick Room), fine-tune EVs (0–252) and IVs (0–31), and toggle <strong>Choice Scarf (1.5×)</strong> as the entire tier table updates in real time.</p><p>In competitive Pokémon, moving first often decides the match before a single attack lands. Whether you are speed-creeping a Base 135 Flutter Mane and Chien-Pao at Level 50, checking if a Choice Scarf Urshifu outspeeds Booster Energy threats, or minimizing your Speed IV to 0 for Trick Room dominance, this tool gives you exact numbers and live matchup benchmarks. Once you lock in your Speed EV investment, head over to our <a href="/pokemon-damage-calculator">Pokémon Damage Calculator</a> to allocate your remaining EVs for optimal bulk and knockouts.</p>',
+        'howto_title' => 'How to Use the Pokémon Speed Tiers Calculator',
+        'howto_step1' => 'Choose your competitive battle format in the Modifiers card: VGC / Doubles (Level 50) or Smogon OU / Singles (Level 100).',
+        'howto_step2' => 'Type a Pokémon\'s name into the search box (e.g., Miraidon, Dragapult, Garchomp, Flutter Mane) to highlight its row and open its dedicated Speed Benchmark card.',
+        'howto_step3' => 'Adjust Speed Nature (+Speed ×1.1, Neutral ×1.0, or −Speed ×0.9), slide or type your Speed EVs (0–252) and Speed IVs (0–31), and toggle Choice Scarf (×1.5) on or off.',
+        'howto_step4' => 'Review the "Outspeeds", "Speed Tie", and "Outsped By" benchmark panels and filter the live Speed Tier Table by S, A, B, C, D, or E tier.',
+        'info_title' => 'How Pokémon Speed Is Calculated in Competitive Play',
+        'info_content' => '<p>Unlike HP, a Pokémon\'s in-battle Speed stat is determined by a floor-rounded formula using its Base Speed, Individual Value (IV from 0 to 31), Effort Value (EV from 0 to 252), Level (50 or 100), and Nature multiplier (0.9×, 1.0×, or 1.1×):</p><p><strong>Speed = floor( ( floor( (2 × BaseSpeed + IV + floor(EV / 4)) × Level / 100 ) + 5 ) × Nature )</strong></p><p>At <strong>Level 100</strong>, every 4 EVs equal exactly +1 stat point (up to +63 Speed at 252 EVs before Nature). At <strong>Level 50 (VGC)</strong>, because the formula divides by 100 and truncates, the first 4 EVs grant +1 Speed and every 8 EVs thereafter grant +1 Speed (assuming an odd IV such as 31). Putting 248 EVs instead of 252 EVs at Level 50 wastes 4 EVs! Once the base in-battle Speed is calculated, dynamic battle modifiers—such as <strong>Choice Scarf (1.5×)</strong>, <strong>Tailwind (2.0×)</strong>, <strong>Paralysis (0.5×)</strong>, and Stat Stages (+1 = 1.5×, +2 = 2.0×)—multiply the final stat.</p>',
+        'info_table_title' => 'Key Competitive Speed Benchmarks (VGC Lv 50 & OU Lv 100)',
+        'info_table_html' => '<table class="pkm-calc-table"><thead><tr><th>Base Speed</th><th>Notable Pokémon</th><th>Lv 50 Neutral (0 EV)</th><th>Lv 50 Max+ (252 EV)</th><th>Lv 50 Scarf+ (1.5×)</th><th>Lv 100 Max+ (252 EV)</th></tr></thead><tbody><tr><td><strong>200</strong></td><td>Regieleki</td><td>220</td><td>277</td><td>415</td><td>548</td></tr><tr><td><strong>142</strong></td><td>Dragapult</td><td>162</td><td>213</td><td>319</td><td>421</td></tr><tr><td><strong>136</strong></td><td>Iron Bundle</td><td>156</td><td>206</td><td>309</td><td>408</td></tr><tr><td><strong>135</strong></td><td>Flutter Mane, Chien-Pao, Miraidon, Koraidon</td><td>155</td><td>205</td><td>307</td><td>405</td></tr><tr><td><strong>110</strong></td><td>Ogerpon, Gengar, Latios, Latias</td><td>130</td><td>178</td><td>267</td><td>350</td></tr><tr><td><strong>102</strong></td><td>Garchomp</td><td>122</td><td>169</td><td>253</td><td>333</td></tr><tr><td><strong>100</strong></td><td>Chi-Yu, Charizard, Zapdos, Salamence</td><td>120</td><td>167</td><td>250</td><td>328</td></tr><tr><td><strong>97</strong></td><td>Urshifu (Rapid-Strike &amp; Single-Strike)</td><td>117</td><td>163</td><td>244</td><td>322</td></tr><tr><td><strong>50</strong></td><td>Ursaluna, Iron Hands, Calyrex-Ice (0 IV / −Spe)</td><td>70 (49 Min−)</td><td>112</td><td>168</td><td>218 (94 Min−)</td></tr></tbody></table>',
+        'faq_title' => 'Pokémon Speed Tiers — Frequently Asked Questions',
+        'faq_q1'=>'How is Speed calculated in Pokémon at Level 50 vs Level 100?',
+        'faq_a1'=>'Speed is calculated as floor((floor((2 × Base + IV + floor(EV / 4)) × Level / 100) + 5) × Nature). At Level 100, 252 EVs add 63 points before Nature. At Level 50 (VGC), 252 EVs add 31 points before Nature (with a 31 IV). Use the Format toggle in the calculator above to switch between Level 50 and Level 100 instantly.',
+        'faq_q2'=>'What happens when two Pokémon have the exact same Speed stat?',
+        'faq_a2'=>'When two Pokémon share the exact same final Speed stat and use moves in the same priority bracket, the game resolves a "Speed Tie" via a true 50/50 coin flip at the start of that turn. Investing 4 extra EVs ("speed creeping") to reach 1 point higher than a common benchmark eliminates the 50/50 coin flip.',
+        'faq_q3'=>'How much does Choice Scarf boost Speed?',
+        'faq_a3'=>'Choice Scarf multiplies the holder\'s final Speed stat by 1.5× (rounded down), at the cost of locking the Pokémon into the first move it selects until it switches out. For example, a Level 50 Jolly Urshifu (163 Speed) holding a Choice Scarf reaches 244 Speed, allowing it to outspeed max-Speed Flutter Mane and Chien-Pao (205 Speed).',
+        'faq_q4'=>'Why do Trick Room teams use 0 Speed IVs and a -Speed Nature?',
+        'faq_a4'=>'Trick Room reverses turn order for 5 turns so that slower Pokémon move first within each priority bracket. Setting Speed IVs to 0, Speed EVs to 0, and choosing a Speed-lowering Nature (Brave, Quiet, Relaxed, or Sassy, ×0.9) minimizes your final Speed so you move first while Trick Room is active.',
+        'faq_q5'=>'Which Natures increase or decrease Speed?',
+        'faq_a5'=>'Four Natures boost Speed by 10% (×1.1): Timid (+Spe, -Atk), Jolly (+Spe, -SpA), Hasty (+Spe, -Def), and Naive (+Spe, -SpD). Four Natures reduce Speed by 10% (×0.9): Brave (+Atk, -Spe), Quiet (+SpA, -Spe), Relaxed (+Def, -Spe), and Sassy (+SpD, -Spe). All other 17 Natures are neutral (×1.0) for Speed.',
+        'faq_q6'=>'Why should I use 4, 12, 20... (4 + 8n) EVs at Level 50 in VGC?',
+        'faq_a6'=>'At Level 50 with a 31 IV, the formula divides (2 × Base + 31 + floor(EV/4)) by 2. Because 2 × Base is even and 31 is odd, their sum is odd—so adding 1 from floor(4/4) makes it even and yields +1 stat point. After the first 4 EVs, you need 8 EVs (+2 to the inner sum) for each additional stat point. Values like 8, 16, or 248 EVs waste 4 EVs at Level 50.',
+        'faq_q7'=>'Does Tailwind or Booster Energy stack with Choice Scarf?',
+        'faq_a7'=>'Yes! Tailwind doubles (2.0×) the Speed of all Pokémon on your side of the field for 4 turns, and it stacks multiplicatively with Choice Scarf (1.5×) for a combined 3.0× Speed multiplier. Protosynthesis and Quark Drive (activated by Sun, Electric Terrain, or Booster Energy) boost Speed by 1.5× if Speed is the Pokémon\'s highest stat.',
+        'faq_q8'=>'When are dynamic Speed changes applied during a turn?',
+        'faq_a8'=>'Starting in Generation 8 (Sword & Shield) and continuing in Generation 9 (Scarlet & Violet), mid-turn Speed changes—such as Tailwind being set, Icy Wind or Electroweb dropping Speed, or Weather activating Swift Swim/Chlorophyll—recalculate turn order immediately on the very same turn rather than waiting for the next turn.',
     ],
     'es' => [
         'title'                => 'Niveles de Velocidad Pokemon',
@@ -405,6 +427,11 @@ function pkm_speed_tiers_calc_shortcode() {
     global $pkm_current_lang, $pkm_speed_tiers_strings;
     $lang = $pkm_current_lang ?? 'en';
     $t    = $pkm_speed_tiers_strings[ $lang ] ?? $pkm_speed_tiers_strings['en'];
+    foreach ( $pkm_speed_tiers_strings['en'] as $k => $v ) {
+        if ( empty( $t[ $k ] ) ) {
+            $t[ $k ] = $v;
+        }
+    }
 
     $ad_slot_a = get_setting('ad_slot_top', get_setting('ad_header_code', ''));
     $ad_slot_b = get_setting('ad_slot_mid_content', '');

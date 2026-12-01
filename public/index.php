@@ -18,7 +18,10 @@ require_once dirname(__DIR__) . '/config/config.php';
 // Security & Performance Headers
 if (!headers_sent()) {
     header('X-Content-Type-Options: nosniff');
-    header('X-Frame-Options: SAMEORIGIN');
+    $reqPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    if (str_starts_with($reqPath, '/admin')) {
+        header('X-Frame-Options: SAMEORIGIN');
+    }
     header('Referrer-Policy: strict-origin-when-cross-origin');
     header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
 }

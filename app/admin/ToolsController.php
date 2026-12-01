@@ -13,10 +13,24 @@ use App\Core\Database;
 
 class ToolsController {
     /**
+     * Allowed calculator PHP files in app/tools/
+     */
+    private array $availableFiles = [
+        'cp-calculator.php',
+        'iv-calculator.php',
+        'evolution-cp.php',
+        'stardust-calculator.php',
+        'go-stat-calculator.php',
+        'catch-rate-calculator.php',
+        'damage-calculator.php',
+        'speed-tiers.php'
+    ];
+
+    /**
      * List all calculator tools
      */
     public function index(Request $request): void {
-        Auth::requireAuth();
+        Auth::requireRole(['admin', 'editor']);
 
         $tools = Database::fetchAll("
             SELECT t.*, c.name as category_name 
@@ -43,20 +57,11 @@ class ToolsController {
      * Show create tool form
      */
     public function create(Request $request): void {
-        Auth::requireAuth();
+        Auth::requireRole(['admin', 'editor']);
 
         $categories = Database::fetchAll("SELECT * FROM categories WHERE type = 'tool' OR type = 'general' ORDER BY menu_order ASC");
         
-        $availableFiles = [
-            'cp-calculator.php',
-            'iv-calculator.php',
-            'evolution-cp.php',
-            'stardust-calculator.php',
-            'damage-calc.php',
-            'speed-tiers.php',
-            'go-stat-calc.php',
-            'catch-rate-calculator.php'
-        ];
+        $availableFiles = $this->availableFiles;
 
         View::render('admin/tools/form', [
             'title'           => 'Add New Calculator',
@@ -72,7 +77,7 @@ class ToolsController {
      * Store new calculator tool in database
      */
     public function store(Request $request): void {
-        Auth::requireAuth();
+        Auth::requireRole(['admin', 'editor']);
 
         if (!Auth::verifyCsrf($request->post('_csrf_token'))) {
             Auth::setFlash('error', 'CSRF validation failed.');
@@ -85,8 +90,11 @@ class ToolsController {
         $slug        = trim($request->post('slug', ''));
         $short_desc  = trim($request->post('short_description', ''));
         $category_id = $request->post('category_id') ? intval($request->post('category_id')) : null;
-        $file_name   = trim($request->post('file_name', ''));
-        $file_path   = 'pkm-calculators/' . basename($file_name);
+        $file_name   = basename(trim($request->post('file_name', '')));
+        if (!in_array($file_name, $this->availableFiles, true)) {
+            $file_name = 'cp-calculator.php';
+        }
+        $file_path   = 'app/tools/' . $file_name;
         $icon_svg    = trim($request->post('icon_svg', ''));
         $sort_order  = intval($request->post('sort_order', $request->post('menu_order', 10)));
         $is_active   = $request->post('is_active') ? 1 : 0;
@@ -124,7 +132,7 @@ class ToolsController {
      * Show edit tool form
      */
     public function edit(Request $request, array $params = []): void {
-        Auth::requireAuth();
+        Auth::requireRole(['admin', 'editor']);
         $id = intval($params['id'] ?? $request->get('id', 0));
 
         $tool = Database::fetchOne("SELECT * FROM tools WHERE id = ?", [$id]);
@@ -140,16 +148,7 @@ class ToolsController {
 
         $categories = Database::fetchAll("SELECT * FROM categories WHERE type = 'tool' OR type = 'general' ORDER BY menu_order ASC");
         
-        $availableFiles = [
-            'cp-calculator.php',
-            'iv-calculator.php',
-            'evolution-cp.php',
-            'stardust-calculator.php',
-            'damage-calc.php',
-            'speed-tiers.php',
-            'go-stat-calc.php',
-            'catch-rate-calculator.php'
-        ];
+        $availableFiles = $this->availableFiles;
 
         View::render('admin/tools/form', [
             'title'           => "Edit Tool: {$tool['name']}",
@@ -165,7 +164,7 @@ class ToolsController {
      * Update existing calculator tool
      */
     public function update(Request $request, array $params = []): void {
-        Auth::requireAuth();
+        Auth::requireRole(['admin', 'editor']);
         $id = intval($params['id'] ?? $request->post('id', 0));
 
         if (!Auth::verifyCsrf($request->post('_csrf_token'))) {
@@ -186,8 +185,11 @@ class ToolsController {
         $slug        = trim($request->post('slug', ''));
         $short_desc  = trim($request->post('short_description', ''));
         $category_id = $request->post('category_id') ? intval($request->post('category_id')) : null;
-        $file_name   = trim($request->post('file_name', ''));
-        $file_path   = 'pkm-calculators/' . basename($file_name);
+        $file_name   = basename(trim($request->post('file_name', '')));
+        if (!in_array($file_name, $this->availableFiles, true)) {
+            $file_name = basename($tool['file_path'] ?? 'cp-calculator.php');
+        }
+        $file_path   = 'app/tools/' . $file_name;
         $icon_svg    = trim($request->post('icon_svg', ''));
         $sort_order  = intval($request->post('sort_order', $request->post('menu_order', 10)));
         $is_active   = $request->post('is_active') ? 1 : 0;
@@ -226,8 +228,13 @@ class ToolsController {
      * Toggle tool status (Active / Inactive)
      */
     public function toggle(Request $request, array $params = []): void {
-        Auth::requireAuth();
-        $id = intval($params['id'] ?? $request->get('id', 0));
+        Auth::requireRole(['admin', 'editor']);
+        if ($request->isPost() && !Auth::verifyCsrf($request->post('_csrf_token'))) {
+            Auth::setFlash('error', 'CSRF verification failed.');
+            Response::redirect(home_url('admin/tools'));
+            return;
+        }
+        $id = intval($params['id'] ?? $request->input('id', 0));
 
         $tool = Database::fetchOne("SELECT id, is_active, name FROM tools WHERE id = ?", [$id]);
         if ($tool) {
@@ -244,7 +251,7 @@ class ToolsController {
      * Delete calculator tool
      */
     public function delete(Request $request, array $params = []): void {
-        Auth::requireAuth();
+        Auth::requireRole(['admin', 'editor']);
         $id = intval($params['id'] ?? $request->post('id', 0));
 
         if (!Auth::verifyCsrf($request->post('_csrf_token'))) {

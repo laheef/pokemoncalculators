@@ -13,7 +13,7 @@ use App\Core\Database;
 
 class ContactController {
     public function index(Request $request): void {
-        Auth::requireAuth();
+        Auth::requireRole(['admin', 'editor']);
 
         $messages = Database::fetchAll("
             SELECT * FROM contact_submissions 
@@ -29,8 +29,13 @@ class ContactController {
     }
 
     public function markRead(Request $request, array $params = []): void {
-        Auth::requireAuth();
-        $id = intval($params['id'] ?? $request->get('id', 0));
+        Auth::requireRole(['admin', 'editor']);
+        if ($request->isPost() && !Auth::verifyCsrf($request->post('_csrf_token'))) {
+            Auth::setFlash('error', 'CSRF validation failed.');
+            Response::redirect(home_url('admin/contact'));
+            return;
+        }
+        $id = intval($params['id'] ?? $request->input('id', 0));
 
         if ($id > 0) {
             Database::execute("UPDATE contact_submissions SET is_read = 1 WHERE id = ?", [$id]);
@@ -40,7 +45,7 @@ class ContactController {
     }
 
     public function delete(Request $request, array $params = []): void {
-        Auth::requireAuth();
+        Auth::requireRole(['admin', 'editor']);
         $id = intval($params['id'] ?? $request->post('id', 0));
 
         if (!Auth::verifyCsrf($request->post('_csrf_token'))) {

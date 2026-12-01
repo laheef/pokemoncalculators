@@ -144,4 +144,12 @@ class Database {
     public static function lastInsertId(): string {
         return self::getInstance()->lastInsertId();
     }
+
+    /**
+     * Get active database driver ('sqlite' or 'mysql')
+     */
+    public static function getDriver(): string {
+        self::getInstance();
+        return self::$driver;
+    }
 }

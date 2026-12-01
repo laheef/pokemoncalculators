@@ -77,7 +77,15 @@ if (empty($badgeLabel)) {
 
         <!-- Content Card -->
         <article class="pkm-page-card pkm-prose" style="background: var(--pkm-bg-card, #ffffff); border: 1px solid var(--pkm-border, #e2e8f0); border-radius: 20px; padding: 48px; box-shadow: 0 12px 36px rgba(0,0,0,0.06); line-height: 1.8; color: var(--pkm-text); font-size: 1.02rem;">
-            <?= $page['content'] ?>
+            <?php
+            $renderedContent = $page['content'] ?? '';
+            if (strpos($renderedContent, 'action="/contact/submit"') !== false && strpos($renderedContent, '_csrf_token') === false) {
+                $csrfField = '<input type="hidden" name="_csrf_token" value="' . esc_attr(csrf_token()) . '">'
+                           . '<div style="display:none !important;" aria-hidden="true"><input type="text" name="website_url" tabindex="-1" autocomplete="off"></div>';
+                $renderedContent = preg_replace('/(<form[^>]*action="\/contact\/submit"[^>]*>)/i', '$1' . $csrfField, $renderedContent);
+            }
+            echo $renderedContent;
+            ?>
         </article>
 
         <!-- Category Associated Tools Section -->

@@ -50,9 +50,18 @@ class Auth {
     /**
      * Require minimum role
      */
-    public static function requireRole(string $minRole = 'admin'): void {
+    public static function requireRole(string|array $minRole = 'admin'): void {
         self::requireAuth();
         
+        if (is_array($minRole)) {
+            if (!in_array(self::role(), $minRole, true) && self::role() !== 'admin') {
+                self::setFlash('error', 'Access denied. You do not have permission to view that administrative section.');
+                Response::redirect(home_url('admin'));
+                exit;
+            }
+            return;
+        }
+
         $roleHierarchy = ['author' => 1, 'editor' => 2, 'admin' => 3];
         $userLevel = $roleHierarchy[self::role()] ?? 0;
         $requiredLevel = $roleHierarchy[$minRole] ?? 3;

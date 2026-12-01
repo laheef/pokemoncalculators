@@ -85,6 +85,16 @@ class Request {
     }
 
     public function getIp(): string {
-        return $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
+        $candidates = [
+            $_SERVER['HTTP_CF_CONNECTING_IP'] ?? null,
+            isset($_SERVER['HTTP_X_FORWARDED_FOR']) ? trim(explode(',', (string)$_SERVER['HTTP_X_FORWARDED_FOR'])[0]) : null,
+            $_SERVER['REMOTE_ADDR'] ?? null,
+        ];
+        foreach ($candidates as $ip) {
+            if ($ip && filter_var($ip, FILTER_VALIDATE_IP)) {
+                return $ip;
+            }
+        }
+        return '127.0.0.1';
     }
 }

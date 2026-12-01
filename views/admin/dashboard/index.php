@@ -166,7 +166,7 @@
             <div style="display:flex; flex-direction:column; gap:12px; font-size:0.9rem;">
                 <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--pkm-admin-card-border); padding-bottom:8px;">
                     <span style="color:var(--pkm-admin-text-muted);">Database</span>
-                    <strong>MySQL / MariaDB</strong>
+                    <strong><?= \App\Core\Database::getDriver() === 'sqlite' ? 'SQLite 3 (PDO)' : 'MySQL / MariaDB' ?></strong>
                 </div>
                 <div style="display:flex; justify-content:space-between; border-bottom:1px solid var(--pkm-admin-card-border); padding-bottom:8px;">
                     <span style="color:var(--pkm-admin-text-muted);">PHP Engine</span>

@@ -121,7 +121,7 @@ $router->get('admin/tools/create', [ToolsController::class, 'create']);
 $router->post('admin/tools/store', [ToolsController::class, 'store']);
 $router->get('admin/tools/edit', [ToolsController::class, 'edit']);
 $router->post('admin/tools/update', [ToolsController::class, 'update']);
-$router->get('admin/tools/toggle', [ToolsController::class, 'toggle']);
+$router->any('admin/tools/toggle', [ToolsController::class, 'toggle']);
 $router->post('admin/tools/delete', [ToolsController::class, 'delete']);
 
 // Pages Manager
@@ -178,7 +178,7 @@ $router->post('admin/indexing/clear-logs', [\App\Admin\IndexingController::class
 
 // Contact Messages Inbox
 $router->get('admin/contact', [ContactController::class, 'index']);
-$router->get('admin/contact/read', [ContactController::class, 'markRead']);
+$router->any('admin/contact/read', [ContactController::class, 'markRead']);
 $router->post('admin/contact/delete', [ContactController::class, 'delete']);
 
 // ==========================================

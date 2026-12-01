@@ -62,8 +62,34 @@ class MediaController {
         $ext = strtolower(pathinfo($originalName, PATHINFO_EXTENSION));
         $allowedExts = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg', 'ico'];
 
-        if (!in_array($ext, $allowedExts)) {
+        if (!in_array($ext, $allowedExts, true)) {
             $msg = 'Invalid file type. Allowed formats: JPG, PNG, WEBP, GIF, SVG, ICO.';
+            if ($request->isAjax()) {
+                Response::json(['success' => false, 'message' => $msg], 400);
+            }
+            Auth::setFlash('error', $msg);
+            Response::redirect(home_url('admin/media'));
+            return;
+        }
+
+        if (($file['size'] ?? 0) > 10 * 1024 * 1024) {
+            $msg = 'File exceeds maximum allowed size of 10MB.';
+            if ($request->isAjax()) {
+                Response::json(['success' => false, 'message' => $msg], 400);
+            }
+            Auth::setFlash('error', $msg);
+            Response::redirect(home_url('admin/media'));
+            return;
+        }
+
+        $detectedMime = function_exists('mime_content_type') ? @mime_content_type($file['tmp_name']) : '';
+        $allowedMimes = [
+            'image/jpeg', 'image/png', 'image/webp', 'image/gif',
+            'image/svg+xml', 'text/xml', 'application/xml',
+            'image/x-icon', 'image/vnd.microsoft.icon'
+        ];
+        if ($detectedMime && !in_array($detectedMime, $allowedMimes, true)) {
+            $msg = 'Uploaded file content does not match a valid image format.';
             if ($request->isAjax()) {
                 Response::json(['success' => false, 'message' => $msg], 400);
             }
@@ -84,6 +110,13 @@ class MediaController {
         $publicUrl = 'uploads/' . $filename;
 
         if (move_uploaded_file($file['tmp_name'], $targetPath)) {
+            if ($ext === 'svg') {
+                $svgRaw = @file_get_contents($targetPath) ?: '';
+                $svgClean = preg_replace('/<script\b[^>]*>.*?<\/script>/is', '', $svgRaw);
+                $svgClean = preg_replace('/\bon\w+\s*=\s*(["\']).*?\1/is', '', $svgClean);
+                $svgClean = preg_replace('/javascript\s*:/i', '', $svgClean);
+                @file_put_contents($targetPath, $svgClean);
+            }
             $size = filesize($targetPath);
             $mime = mime_content_type($targetPath) ?: 'image/' . $ext;
             $userId = $_SESSION['admin_user_id'] ?? 1;

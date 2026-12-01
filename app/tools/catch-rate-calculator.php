@@ -616,7 +616,7 @@ if (!function_exists('pkm_catch_rate_shortcode')) {
 
                     <!-- SELECTED POKEMON BADGE -->
                     <div class="pkm-selected-pokemon" id="cr_selected_badge">
-                        <img id="cr_selected_sprite" src="<?= esc_url(trim($pokemon_a['sprite_official'] ?? $pokemon_a['sprite_default'] ?? '')) ?>" alt="" class="pkm-selected-sprite">
+                        <img id="cr_selected_sprite" src="<?= esc_url(trim($pokemon_a['sprite_official'] ?? $pokemon_a['sprite_default'] ?? '')) ?>" alt="Pikachu sprite" width="52" height="52" class="pkm-selected-sprite">
                         <div style="flex:1;">
                             <div class="pkm-selected-name" id="cr_selected_name">Pikachu (#0025)</div>
                             <div style="font-size:12px; color:var(--pkm-text-muted);">
@@ -748,23 +748,84 @@ if (!function_exists('pkm_catch_rate_shortcode')) {
 
                 <!-- GUIDE & EXPLANATION -->
                 <div class="pkm-prose-wrap">
-                    <h2>How Pokémon GO Catch Rate is Calculated</h2>
+                    <h2>How Pokémon GO Catch Rate Is Calculated</h2>
                     <p>
-                        In Pokémon GO, capture probability is determined by the official Niantic CPM catch formula which evaluates the Pokémon's <strong>Base Catch Rate (BCR)</strong>, its current level factor (<strong>CPM</strong>), ball multiplier, berry bonus, medal tier, and throw quality.
+                        The <strong>Pokémon GO Catch Rate Calculator</strong> computes your exact per-throw capture probability and expected number of throws for any wild, research, or Raid Boss encounter. In Pokémon GO, capture odds are governed by Niantic's Grand Unified Catch Theory (GUCT) formula, which combines the species' <strong>Base Catch Rate (BCR)</strong>, the encounter level's <strong>CP Multiplier (CPM)</strong>, and every active throw modifier.
                     </p>
 
                     <div class="pkm-formula-box">
-                        Catch Probability = 1 - (1 - BCR / (2 * CPM)) ^ (Ball * Berry * Medal * Throw * Weather)
+                        Catch Probability = 1 − (1 − BCR / (2 × CPM)) ^ (Ball × Berry × Throw × Curveball × Medal × Weather)
                     </div>
 
-                    <h3>Catch Multiplier Breakdown</h3>
-                    <ul>
-                        <li><strong>Poké Balls:</strong> Regular (1.0×), Great Ball (1.5×), Ultra Ball (2.0×), Master Ball (Guaranteed 100%).</li>
-                        <li><strong>Berries:</strong> Razz Berry (1.5×), Silver Pinap (1.8×), Golden Razz Berry (2.5×).</li>
-                        <li><strong>Curveball Bonus:</strong> Grants a flat 1.7× multiplier on any successful throw.</li>
-                        <li><strong>Throw Quality:</strong> Nice (1.15×), Great (1.5×), Excellent (1.85×).</li>
-                        <li><strong>Medals:</strong> Bronze (1.1×), Silver (1.2×), Gold (1.3×), Platinum (1.4×).</li>
-                    </ul>
+                    <p>
+                        Because all multipliers sit in the exponent of <code>(1 − BCR / (2 × CPM))</code>, stacking bonuses compounds your capture odds dramatically. Throwing a <strong>Curveball (1.7×)</strong> with an <strong>Excellent Throw (1.85×)</strong>, a <strong>Golden Razz Berry (2.5×)</strong>, and a <strong>Platinum Type Medal (1.4×)</strong> yields a combined <strong>11.01×</strong> multiplier—raising a 5-Star Legendary Raid Boss (2% BCR at Level 20) from a ~1.67% base Premiere Ball chance to over <strong>16.9% per throw</strong> (and over <strong>92% cumulative odds</strong> across 14 Premier Balls). After catching your Pokémon, verify its hidden stats with our <a href="/pokemon-go-iv-calculator">Pokémon GO IV Calculator</a> and plan its power-up budget with the <a href="/pokemon-go-cp-calculator">CP Calculator</a>.
+                    </p>
+
+                    <h3>How to Use the Catch Rate Calculator</h3>
+                    <ol style="padding-left:20px; color:var(--pkm-text-muted); margin-bottom:24px;">
+                        <li style="margin-bottom:8px;"><strong>Search &amp; Select a Pokémon:</strong> Type any Pokémon name or Pokédex number in the search bar to load its official Base Catch Rate (BCR) and typing.</li>
+                        <li style="margin-bottom:8px;"><strong>Choose Your Poké Ball &amp; Berry:</strong> Select Regular Poké Ball (1.0×), Great Ball (1.5×), Ultra Ball (2.0×), Premier Ball (1.0×), or Master Ball (100%), along with Razz (1.5×), Silver Pinap (1.8×), or Golden Razz Berry (2.5×).</li>
+                        <li style="margin-bottom:8px;"><strong>Set Throw Accuracy &amp; Type Medal:</strong> Pick your throw quality (Straight vs. Curveball + Nice/Great/Excellent) and your highest Type Catch Medal (Bronze 1.1× to Platinum 1.4×).</li>
+                        <li style="margin-bottom:8px;"><strong>Review Per-Throw Odds &amp; Expected Throws:</strong> Or click the <em>Raid Boss Preset</em> button to immediately simulate a Tier 5 Legendary Raid catch with Golden Razz + Curveball Excellent + Platinum Medal.</li>
+                    </ol>
+
+                    <h3>Poké Ball, Berry, Throw &amp; Medal Multipliers Reference Table</h3>
+                    <div style="overflow-x:auto; margin-bottom:24px;">
+                        <table class="pkm-calc-table" style="width:100%; border-collapse:collapse; font-size:14px;">
+                            <thead>
+                                <tr style="border-bottom:2px solid var(--pkm-border); text-align:left;">
+                                    <th style="padding:10px;">Modifier Category</th>
+                                    <th style="padding:10px;">Item / Action</th>
+                                    <th style="padding:10px;">Multiplier</th>
+                                    <th style="padding:10px;">In-Game Notes</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="border-bottom:1px solid var(--pkm-border);"><td style="padding:10px;font-weight:700;">Poké Ball</td><td style="padding:10px;">Poké Ball / Premier Ball / Beast Ball</td><td style="padding:10px;">1.0× / 1.5× / 2.0×</td><td style="padding:10px;">Great Ball = 1.5×, Ultra Ball = 2.0×, Master Ball = 100% Guaranteed.</td></tr>
+                                <tr style="border-bottom:1px solid var(--pkm-border);"><td style="padding:10px;font-weight:700;">Berry</td><td style="padding:10px;">Razz / Silver Pinap / Golden Razz</td><td style="padding:10px;">1.5× / 1.8× / 2.5×</td><td style="padding:10px;">Silver Pinap grants 1.8× catch rate AND 2.33× Candy on capture.</td></tr>
+                                <tr style="border-bottom:1px solid var(--pkm-border);"><td style="padding:10px;font-weight:700;">Curveball</td><td style="padding:10px;">Spinning Curveball Throw</td><td style="padding:10px;">1.7×</td><td style="padding:10px;">A Curveball Nice throw (1.95×) beats a Straight Excellent throw (1.85×)!</td></tr>
+                                <tr style="border-bottom:1px solid var(--pkm-border);"><td style="padding:10px;font-weight:700;">Ring Size</td><td style="padding:10px;">Nice / Great / Excellent</td><td style="padding:10px;">1.15× / 1.5× / 1.85×</td><td style="padding:10px;">Scales continuously from 1.0× to 2.0× based on exact target ring radius.</td></tr>
+                                <tr style="border-bottom:1px solid var(--pkm-border);"><td style="padding:10px;font-weight:700;">Type Medals</td><td style="padding:10px;">Bronze / Silver / Gold / Platinum</td><td style="padding:10px;">1.1× / 1.2× / 1.3× / 1.4×</td><td style="padding:10px;">Dual-type Pokémon use the average of your two corresponding Type Medals.</td></tr>
+                                <tr><td style="padding:10px;font-weight:700;">Base Catch Rate (BCR)</td><td style="padding:10px;">Common / Starter / Legendary / Galarian Bird</td><td style="padding:10px;">50% / 20% / 2% / 0.3%</td><td style="padding:10px;">Shiny Raid Legendaries have a 100% catch rate on the first ball that hits.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3>Pokémon GO Catch Rate — Frequently Asked Questions</h3>
+                    <div class="pkm-cr-faq">
+                        <details style="border-bottom:1px solid var(--pkm-border); padding:12px 0; cursor:pointer;">
+                            <summary style="font-weight:700; color:var(--pkm-text);">What is the catch rate of a Legendary Raid Boss in Pokémon GO?</summary>
+                            <p style="margin:8px 0 0; color:var(--pkm-text-muted);">Tier 5 Legendary and Mythical Raid Bosses have a Base Catch Rate (BCR) of 2% (0.02). With a straight Premier Ball and no bonuses, your chance is only ~1.67% per throw. However, using a Golden Razz Berry (2.5×), a Curveball (1.7×), an Excellent Throw (1.85×), and a Platinum Type Medal (1.4×) boosts your per-throw catch probability to roughly 16.9% at Level 20.</p>
+                        </details>
+                        <details style="border-bottom:1px solid var(--pkm-border); padding:12px 0; cursor:pointer;">
+                            <summary style="font-weight:700; color:var(--pkm-text);">Why is a Curveball so important in Pokémon GO?</summary>
+                            <p style="margin:8px 0 0; color:var(--pkm-text-muted);">Spinning and landing a Curveball applies an immediate 1.7× multiplier to the catch exponent. That 1.7× boost is larger than switching from a Poké Ball to a Great Ball (1.5×) and nearly as strong as switching to an Ultra Ball (2.0×). Even a Curveball with no ring bonus (1.7×) beats a straight Great throw (1.5×).</p>
+                        </details>
+                        <details style="border-bottom:1px solid var(--pkm-border); padding:12px 0; cursor:pointer;">
+                            <summary style="font-weight:700; color:var(--pkm-text);">Are Shiny Legendary Pokémon from raids a guaranteed catch?</summary>
+                            <p style="margin:8px 0 0; color:var(--pkm-text-muted);">Yes! Any Shiny Legendary or Shiny Pokémon encountered after a Raid Battle (or Team GO Rocket Leader battle) has a 100% guaranteed catch rate as long as your Premier Ball physically hits the Pokémon. Always use a Pinap Berry or Silver Pinap Berry on a Shiny Raid Boss for extra Candy instead of a Golden Razz Berry.</p>
+                        </details>
+                        <details style="border-bottom:1px solid var(--pkm-border); padding:12px 0; cursor:pointer;">
+                            <summary style="font-weight:700; color:var(--pkm-text);">What is the catch rate of Galarian Articuno, Zapdos, and Moltres?</summary>
+                            <p style="margin:8px 0 0; color:var(--pkm-text-muted);">Wild Galarian Legendary Birds spawned from Daily Adventure Incense have the lowest Base Catch Rate in Pokémon GO at 0.3% (0.003), combined with a 90% flee rate after every breakout. Even with an Ultra Ball, Golden Razz Berry, Platinum Medals, and a Curveball Excellent throw, a high-level Galarian Bird has only a ~5% to 7% catch chance per throw.</p>
+                        </details>
+                        <details style="border-bottom:1px solid var(--pkm-border); padding:12px 0; cursor:pointer;">
+                            <summary style="font-weight:700; color:var(--pkm-text);">How do Type Catch Medals work for dual-type Pokémon?</summary>
+                            <p style="margin:8px 0 0; color:var(--pkm-text-muted);">For a single-type Pokémon (like Pikachu), the game uses that type's medal multiplier directly (Bronze 1.1×, Silver 1.2×, Gold 1.3×, Platinum 1.4×). For a dual-type Pokémon (like Rayquaza, Dragon/Flying), the game averages the multipliers of both Type Medals—for example, Gold Dragon (1.3×) + Platinum Flying (1.4×) = 1.35×.</p>
+                        </details>
+                        <details style="border-bottom:1px solid var(--pkm-border); padding:12px 0; cursor:pointer;">
+                            <summary style="font-weight:700; color:var(--pkm-text);">What is a Critical Catch in Pokémon GO and can you trigger it?</summary>
+                            <p style="margin:8px 0 0; color:var(--pkm-text-muted);">A Critical Catch guarantees capture on impact (skipping the three ball shakes and emitting star fireworks). Randomly, every throw has roughly a 1% chance to be a Critical Catch. Additionally, hitting the smallest possible Excellent Throw ring on non-Legendary wild Pokémon can deterministically trigger a Critical Catch.</p>
+                        </details>
+                        <details style="border-bottom:1px solid var(--pkm-border); padding:12px 0; cursor:pointer;">
+                            <summary style="font-weight:700; color:var(--pkm-text);">Does a Pokémon's level affect how hard it is to catch?</summary>
+                            <p style="margin:8px 0 0; color:var(--pkm-text-muted);">Yes. The catch formula divides the Base Catch Rate by (2 × CPM), where CPM is the level-based CP Multiplier. A Level 1 Pokémon (CPM 0.094) is over 6× easier to catch than the exact same species at Level 30 (CPM 0.7317). Weather-boosted Raid Bosses (Level 25, CPM 0.6679) are slightly harder to catch per throw than non-boosted Raid Bosses (Level 20, CPM 0.5974).</p>
+                        </details>
+                        <details style="padding:12px 0; cursor:pointer;">
+                            <summary style="font-weight:700; color:var(--pkm-text);">What is the "Circle Lock" trick for catching Raid Bosses?</summary>
+                            <p style="margin:8px 0 0; color:var(--pkm-text-muted);">Hold a Premier Ball without throwing until the target ring shrinks to Excellent size, then release the ball without throwing it. Wait for the Raid Boss to perform its attack animation; spin and throw your Curveball during the final 0.5 seconds of its attack animation so the ball lands right as the attack ends. The ring stays locked at Excellent size and the boss cannot swat the ball away.</p>
+                        </details>
+                    </div>
                 </div>
 
             </div>
@@ -819,7 +880,7 @@ if (!function_exists('pkm_catch_rate_shortcode')) {
                         searchDropdown.innerHTML = matches.map(function(p) {
                             var spriteUrl = p.sprite || p.spriteO || '';
                             return '<div class="pkm-search-item" data-id="' + p.id + '">' +
-                                   (spriteUrl ? '<img src="' + spriteUrl + '" class="pkm-search-item-sprite">' : '') +
+                                   (spriteUrl ? '<img src="' + spriteUrl + '" alt="" width="32" height="32" loading="lazy" class="pkm-search-item-sprite">' : '') +
                                    '<span class="pkm-search-item-name">#' + String(p.id).padStart(4, '0') + ' ' + p.name + '</span>' +
                                    '<span style="font-size:12px; color:var(--pkm-primary); font-weight:700;">BCR ' + Math.round(p.bcr * 100) + '%</span>' +
                                    '</div>';
@@ -856,7 +917,10 @@ if (!function_exists('pkm_catch_rate_shortcode')) {
                 var typesEl = document.getElementById('cr_badge_types');
 
                 if (nameEl) nameEl.textContent = currentPokemon.name.charAt(0).toUpperCase() + currentPokemon.name.slice(1) + ' (#' + String(currentPokemon.id).padStart(4, '0') + ')';
-                if (spriteEl) spriteEl.src = currentPokemon.spriteO || currentPokemon.sprite || '';
+                if (spriteEl) {
+                    spriteEl.src = currentPokemon.spriteO || currentPokemon.sprite || '';
+                    spriteEl.alt = (currentPokemon.name.charAt(0).toUpperCase() + currentPokemon.name.slice(1)) + ' sprite';
+                }
                 if (bcrEl) bcrEl.textContent = (currentPokemon.bcr * 100).toFixed(1) + '%';
                 if (typesEl && currentPokemon.types) {
                     typesEl.innerHTML = currentPokemon.types.map(function(t) {

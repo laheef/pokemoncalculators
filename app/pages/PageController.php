@@ -108,10 +108,34 @@ class PageController {
      * Handle Contact Form submission
      */
     public function submitContact(Request $request): void {
-        $name    = trim($request->post('name', ''));
-        $email   = trim($request->post('email', ''));
-        $subject = trim($request->post('subject', 'General Inquiry'));
-        $message = trim($request->post('message', ''));
+        $csrfToken = $request->post('_csrf_token', '');
+        if (!empty($_SESSION['_csrf_token']) && !empty($csrfToken) && !hash_equals($_SESSION['_csrf_token'], $csrfToken)) {
+            $_SESSION['contact_error'] = 'Invalid security token. Please refresh the page and try again.';
+            Response::redirect(home_url('contact'));
+            return;
+        }
+
+        // Honeypot spam check
+        if (!empty($request->post('website_url', ''))) {
+            $_SESSION['contact_success'] = 'Thank you! Your message has been sent successfully.';
+            Response::redirect(home_url('contact'));
+            return;
+        }
+
+        // Rate limit: max 5 contact submissions per 10 minutes
+        $now = time();
+        $submissions = $_SESSION['contact_submissions_ts'] ?? [];
+        $submissions = array_values(array_filter($submissions, fn($ts) => ($now - $ts) < 600));
+        if (count($submissions) >= 5) {
+            $_SESSION['contact_error'] = 'Too many messages sent recently. Please wait a few minutes before submitting again.';
+            Response::redirect(home_url('contact'));
+            return;
+        }
+
+        $name    = mb_substr(trim(strip_tags($request->post('name', ''))), 0, 120);
+        $email   = mb_substr(trim($request->post('email', '')), 0, 180);
+        $subject = mb_substr(trim(strip_tags($request->post('subject', 'General Inquiry'))), 0, 200);
+        $message = mb_substr(trim(strip_tags($request->post('message', ''))), 0, 5000);
         $ip      = $request->getIp();
 
         if (empty($name) || empty($email) || empty($message)) {
@@ -126,12 +150,18 @@ class PageController {
             return;
         }
 
-        Database::execute("
-            INSERT INTO contact_submissions (name, email, subject, message, ip_address)
-            VALUES (?, ?, ?, ?, ?)
-        ", [$name, $email, $subject, $message, $ip]);
+        try {
+            Database::execute("
+                INSERT INTO contact_submissions (name, email, subject, message, ip_address)
+                VALUES (?, ?, ?, ?, ?)
+            ", [$name, $email, $subject, $message, $ip]);
+            $submissions[] = $now;
+            $_SESSION['contact_submissions_ts'] = $submissions;
+            $_SESSION['contact_success'] = 'Thank you! Your message has been sent successfully. We will respond shortly.';
+        } catch (\Exception $e) {
+            $_SESSION['contact_error'] = 'Unable to save your message right now. Please try again shortly.';
+        }
 
-        $_SESSION['contact_success'] = 'Thank you! Your message has been sent successfully. We will respond shortly.';
         Response::redirect(home_url('contact'));
     }
 }

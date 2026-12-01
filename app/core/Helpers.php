@@ -532,6 +532,75 @@ if (!function_exists('pkm_render_popular_tools_section')) {
     }
 }
 
+// WordPress WP_Query & Post Helper Registry
+$GLOBALS['pkm_wp_registry'] = [];
+
+if (!function_exists('pkm_build_wp_tool_obj')) {
+    function pkm_build_wp_tool_obj(array $t): stdClass {
+        $obj = new stdClass();
+        $obj->ID = (int)$t['id'];
+        $obj->post_title = $t['name'] ?? '';
+        $obj->post_name = $t['slug'] ?? '';
+        $obj->post_excerpt = $t['short_description'] ?? '';
+        $obj->post_content = $t['short_description'] ?? '';
+        $obj->post_date = $t['created_at'] ?? date('Y-m-d H:i:s');
+        $obj->post_type = 'page';
+        $obj->url = home_url($t['slug'] ?? '');
+        $obj->short_name = $t['short_name'] ?? $t['name'] ?? '';
+        $obj->icon_svg = $t['icon_svg'] ?? '';
+        $GLOBALS['pkm_wp_registry'][$obj->ID] = $obj;
+        return $obj;
+    }
+}
+
+if (!function_exists('pkm_build_wp_post_obj')) {
+    function pkm_build_wp_post_obj(array $p): stdClass {
+        $obj = new stdClass();
+        $obj->ID = 10000 + (int)$p['id'];
+        $obj->raw_id = (int)$p['id'];
+        $obj->post_title = $p['title'] ?? '';
+        $obj->post_name = $p['slug'] ?? '';
+        $obj->post_excerpt = $p['excerpt'] ?: wp_trim_words(wp_strip_all_tags($p['content'] ?? ''), 24, '...');
+        $obj->post_content = $p['content'] ?? '';
+        $obj->post_date = $p['published_at'] ?? ($p['created_at'] ?? date('Y-m-d H:i:s'));
+        $obj->post_type = 'post';
+        $obj->featured_image = $p['featured_image'] ?? '';
+        $obj->category_name = $p['category_name'] ?? 'Guides';
+        $obj->url = home_url('blog/' . ($p['slug'] ?? ''));
+        $GLOBALS['pkm_wp_registry'][$obj->ID] = $obj;
+        return $obj;
+    }
+}
+
+if (!function_exists('pkm_resolve_wp_obj')) {
+    function pkm_resolve_wp_obj($id = 0): ?stdClass {
+        if (is_object($id) && isset($id->ID)) {
+            return $id;
+        }
+        $intId = (int)$id;
+        if ($intId === 0 && isset($GLOBALS['post']) && is_object($GLOBALS['post'])) {
+            return $GLOBALS['post'];
+        }
+        if ($intId > 0 && isset($GLOBALS['pkm_wp_registry'][$intId])) {
+            return $GLOBALS['pkm_wp_registry'][$intId];
+        }
+        if ($intId >= 10000) {
+            try {
+                $p = Database::fetchOne("SELECT p.*, c.name as category_name FROM posts p LEFT JOIN categories c ON p.category_id = c.id WHERE p.id = ?", [$intId - 10000]);
+                if ($p) return pkm_build_wp_post_obj($p);
+            } catch (Exception $e) {}
+        } elseif ($intId > 0) {
+            try {
+                $t = Database::fetchOne("SELECT * FROM tools WHERE id = ?", [$intId]);
+                if ($t) return pkm_build_wp_tool_obj($t);
+                $p = Database::fetchOne("SELECT p.*, c.name as category_name FROM posts p LEFT JOIN categories c ON p.category_id = c.id WHERE p.id = ?", [$intId]);
+                if ($p) return pkm_build_wp_post_obj($p);
+            } catch (Exception $e) {}
+        }
+        return null;
+    }
+}
+
 // WordPress WP_Query Polyfill
 if (!class_exists('WP_Query')) {
     class WP_Query {
@@ -541,15 +610,30 @@ if (!class_exists('WP_Query')) {
         public $post = null;
         
         public function __construct($args = []) {
+            $postType = $args['post_type'] ?? 'page';
+            $limit = max(1, min(50, (int)($args['posts_per_page'] ?? $args['numberposts'] ?? 6)));
+            $exclude = array_map('intval', (array)($args['post__not_in'] ?? []));
+
             try {
-                $tools = Database::fetchAll("SELECT * FROM tools WHERE is_active = 1 ORDER BY menu_order ASC LIMIT 6");
-                foreach ($tools as $t) {
-                    $obj = new stdClass();
-                    $obj->ID = $t['id'];
-                    $obj->post_title = $t['name'];
-                    $obj->post_name = $t['slug'];
-                    $obj->post_excerpt = $t['short_description'];
-                    $this->posts[] = $obj;
+                if ($postType === 'post') {
+                    $rows = Database::fetchAll("SELECT p.*, c.name as category_name FROM posts p LEFT JOIN categories c ON p.category_id = c.id WHERE p.status = 'published' ORDER BY p.published_at DESC LIMIT " . $limit);
+                    foreach ($rows as $r) {
+                        $obj = pkm_build_wp_post_obj($r);
+                        if (!in_array($obj->ID, $exclude, true) && !in_array($obj->raw_id, $exclude, true)) {
+                            $this->posts[] = $obj;
+                        }
+                    }
+                } else {
+                    $tools = Database::fetchAll("SELECT * FROM tools WHERE is_active = 1 ORDER BY menu_order ASC");
+                    foreach ($tools as $t) {
+                        if (in_array((int)$t['id'], $exclude, true)) {
+                            continue;
+                        }
+                        $this->posts[] = pkm_build_wp_tool_obj($t);
+                        if (count($this->posts) >= $limit) {
+                            break;
+                        }
+                    }
                 }
             } catch (Exception $e) {
                 $this->posts = [];
@@ -558,10 +642,7 @@ if (!class_exists('WP_Query')) {
         }
         
         public function have_posts(): bool {
-            if ($this->current_post + 1 < $this->post_count) {
-                return true;
-            }
-            return false;
+            return ($this->current_post + 1 < $this->post_count);
         }
 
         public function the_post(): void {
@@ -580,13 +661,21 @@ if (!class_exists('WP_Query')) {
 // ACF get_field Polyfill
 if (!function_exists('get_field')) {
     function get_field(string $selector, $post_id = false, $format_value = true) {
+        $obj = pkm_resolve_wp_obj($post_id ?: 0);
+        if ($obj && $obj->post_type === 'page') {
+            if ($selector === 'tool_short_name') return $obj->short_name ?: $obj->post_title;
+            if ($selector === 'tool_one_line_description') return $obj->post_excerpt;
+            if ($selector === 'tool_svg_icon_text') return $obj->icon_svg;
+        }
         if ($post_id) {
-            $tool = Database::fetchOne("SELECT * FROM tools WHERE id = ?", [$post_id]);
-            if ($tool) {
-                if ($selector === 'tool_short_name') return $tool['short_name'];
-                if ($selector === 'tool_one_line_description') return $tool['short_description'];
-                if ($selector === 'tool_svg_icon_text') return $tool['icon_svg'];
-            }
+            try {
+                $tool = Database::fetchOne("SELECT * FROM tools WHERE id = ?", [(int)$post_id]);
+                if ($tool) {
+                    if ($selector === 'tool_short_name') return $tool['short_name'] ?: $tool['name'];
+                    if ($selector === 'tool_one_line_description') return $tool['short_description'];
+                    if ($selector === 'tool_svg_icon_text') return $tool['icon_svg'];
+                }
+            } catch (Exception $e) {}
         }
         return '';
     }
@@ -614,24 +703,24 @@ if (!function_exists('has_filter')) {
 }
 
 if (!function_exists('wp_get_post_parent_id')) {
-    function wp_get_post_parent_id($post_id = 0): int { return 0; }
+    function wp_get_post_parent_id($post_id = 0): int {
+        return 1;
+    }
 }
 
 if (!function_exists('get_queried_object_id')) {
-    function get_queried_object_id(): int { return 0; }
+    function get_queried_object_id(): int {
+        return (int)($GLOBALS['current_tool_id'] ?? 0);
+    }
 }
 
 if (!function_exists('get_page_by_path')) {
     function get_page_by_path($path, $output = 'OBJECT', $post_type = 'page') {
-        $slug = basename(trim($path, '/'));
+        $slug = basename(trim((string)$path, '/'));
         try {
             $tool = Database::fetchOne("SELECT * FROM tools WHERE slug = ?", [$slug]);
             if ($tool) {
-                $obj = new stdClass();
-                $obj->ID = $tool['id'];
-                $obj->post_title = $tool['name'];
-                $obj->post_name = $tool['slug'];
-                return $obj;
+                return pkm_build_wp_tool_obj($tool);
             }
         } catch (Exception $e) {}
         return null;
@@ -644,11 +733,7 @@ if (!function_exists('get_pages')) {
             $tools = Database::fetchAll("SELECT * FROM tools WHERE is_active = 1 ORDER BY menu_order ASC");
             $objs = [];
             foreach ($tools as $t) {
-                $obj = new stdClass();
-                $obj->ID = $t['id'];
-                $obj->post_title = $t['name'];
-                $obj->post_name = $t['slug'];
-                $objs[] = $obj;
+                $objs[] = pkm_build_wp_tool_obj($t);
             }
             return $objs;
         } catch (Exception $e) {
@@ -695,23 +780,42 @@ if (!function_exists('wp_kses_post')) {
 }
 
 if (!function_exists('wp_reset_postdata')) {
-    function wp_reset_postdata(): void {}
+    function wp_reset_postdata(): void {
+        $GLOBALS['post'] = null;
+    }
 }
 
 if (!function_exists('get_the_ID')) {
-    function get_the_ID() { return 0; }
+    function get_the_ID(): int {
+        if (isset($GLOBALS['post']) && is_object($GLOBALS['post']) && isset($GLOBALS['post']->ID)) {
+            return (int)$GLOBALS['post']->ID;
+        }
+        return (int)($GLOBALS['current_tool_id'] ?? 0);
+    }
 }
 
 if (!function_exists('get_the_title')) {
-    function get_the_title($id = 0): string { return ''; }
+    function get_the_title($id = 0): string {
+        $obj = pkm_resolve_wp_obj($id);
+        return $obj ? (string)$obj->post_title : '';
+    }
 }
 
 if (!function_exists('get_the_excerpt')) {
-    function get_the_excerpt($id = 0): string { return ''; }
+    function get_the_excerpt($id = 0): string {
+        $obj = pkm_resolve_wp_obj($id);
+        return $obj ? (string)$obj->post_excerpt : '';
+    }
 }
 
 if (!function_exists('get_permalink')) {
-    function get_permalink($id = 0): string { return home_url('/'); }
+    function get_permalink($id = 0): string {
+        $obj = pkm_resolve_wp_obj($id);
+        if ($obj && !empty($obj->url)) {
+            return (string)$obj->url;
+        }
+        return home_url('/');
+    }
 }
 
 if (!function_exists('is_page')) {
@@ -727,29 +831,65 @@ if (!function_exists('wp_nav_menu')) {
 }
 
 if (!function_exists('get_the_category')) {
-    function get_the_category($id = 0): array { return []; }
+    function get_the_category($id = 0): array {
+        $obj = pkm_resolve_wp_obj($id);
+        if ($obj && !empty($obj->category_name)) {
+            $cat = new stdClass();
+            $cat->name = $obj->category_name;
+            return [$cat];
+        }
+        return [];
+    }
 }
 
 if (!function_exists('get_the_date')) {
-    function get_the_date($format = 'F j, Y', $id = 0): string { return date($format); }
-}
-
-if (!function_exists('get_the_post_thumbnail')) {
-    function get_the_post_thumbnail($id = 0, $size = '', $attr = ''): string { return ''; }
+    function get_the_date($format = 'F j, Y', $id = 0): string {
+        $fmt = $format ?: 'M j, Y';
+        $obj = pkm_resolve_wp_obj($id);
+        if ($obj && !empty($obj->post_date)) {
+            $ts = strtotime((string)$obj->post_date);
+            if ($ts) return date($fmt, $ts);
+        }
+        return date($fmt);
+    }
 }
 
 if (!function_exists('get_the_post_thumbnail_url')) {
-    function get_the_post_thumbnail_url($id = 0, $size = ''): string { return ''; }
+    function get_the_post_thumbnail_url($id = 0, $size = ''): string {
+        $obj = pkm_resolve_wp_obj($id);
+        if ($obj && !empty($obj->featured_image)) {
+            $img = (string)$obj->featured_image;
+            return str_starts_with($img, 'http') ? $img : home_url($img);
+        }
+        return '';
+    }
 }
 
 if (!function_exists('has_post_thumbnail')) {
-    function has_post_thumbnail($id = 0): bool { return false; }
+    function has_post_thumbnail($id = 0): bool {
+        return get_the_post_thumbnail_url($id) !== '';
+    }
+}
+
+if (!function_exists('get_the_post_thumbnail')) {
+    function get_the_post_thumbnail($id = 0, $size = '', $attr = ''): string {
+        $url = get_the_post_thumbnail_url($id, $size);
+        if (!$url) return '';
+        $title = get_the_title($id);
+        return '<img src="' . esc_url($url) . '" alt="' . esc_attr($title) . '" loading="lazy">';
+    }
 }
 
 if (!function_exists('get_posts')) {
     function get_posts($args = []): array {
+        $limit = max(1, min(20, (int)($args['posts_per_page'] ?? $args['numberposts'] ?? 3)));
         try {
-            return Database::fetchAll("SELECT * FROM posts WHERE status = 'published' ORDER BY published_at DESC LIMIT 3");
+            $rows = Database::fetchAll("SELECT p.*, c.name as category_name FROM posts p LEFT JOIN categories c ON p.category_id = c.id WHERE p.status = 'published' ORDER BY p.published_at DESC LIMIT " . $limit);
+            $objs = [];
+            foreach ($rows as $r) {
+                $objs[] = pkm_build_wp_post_obj($r);
+            }
+            return $objs;
         } catch (Exception $e) {
             return [];
         }
