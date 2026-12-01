@@ -1,0 +1,114 @@
+{
+  "url": "http://localhost:8000/",
+  "host": "localhost",
+  "tls": {
+    "skipped": "not an https URL, so there is no certificate to read; pass the https:// address to check TLS"
+  },
+  "headers": {
+    "url": "http://localhost:8000/",
+    "status": 200,
+    "https": false,
+    "hsts": {
+      "present": false,
+      "value": null,
+      "max_age": null,
+      "include_subdomains": false,
+      "preload": false,
+      "meets_preload_requirements": false,
+      "preload_gaps": [
+        "No Strict-Transport-Security header."
+      ],
+      "preload_scope_note": "Covers the header directives, the certificate and the same-host HTTP redirect when those sections ran. Not checked: that every subdomain serves HTTPS, and that this host is the registrable domain the preload list requires.",
+      "issues": []
+    },
+    "csp": {
+      "present": false,
+      "report_only": false,
+      "policies": 0,
+      "issues": [
+        "Content-Security-Policy was not sent."
+      ]
+    },
+    "x_content_type_options": {
+      "present": true,
+      "value": "nosniff",
+      "ok": true
+    },
+    "framing": {
+      "x_frame_options": null,
+      "frame_ancestors": false,
+      "ok": false
+    },
+    "referrer_policy": {
+      "present": true,
+      "value": "strict-origin-when-cross-origin",
+      "ok": true
+    },
+    "permissions_policy": {
+      "present": true,
+      "feature_policy_present": false
+    },
+    "cookies": [
+      {
+        "name": "PHPSESSID",
+        "secure": false,
+        "http_only": true,
+        "same_site": "Lax",
+        "issues": []
+      }
+    ]
+  },
+  "redirects": {
+    "http_to_https": {
+      "checked_url": "http://localhost:8000/",
+      "redirects_to_https": false,
+      "one_hop": false,
+      "first_hop_status": null,
+      "first_hop_target": null,
+      "first_hop_same_host": null,
+      "permanent": null,
+      "hops": 0,
+      "final_url": "http://localhost:8000/",
+      "error": null
+    },
+    "www": {
+      "skipped": "no www counterpart for an IP address or a bare label"
+    }
+  },
+  "findings": [
+    {
+      "id": "http-no-https-redirect",
+      "severity": "High",
+      "message": "The http:// address does not redirect to https://.",
+      "evidence": {
+        "checked_url": "http://localhost:8000/",
+        "first_hop_status": null,
+        "first_hop_target": null,
+        "hops": 0,
+        "final_url": "http://localhost:8000/"
+      }
+    },
+    {
+      "id": "csp-missing",
+      "severity": "Low",
+      "message": "No Content-Security-Policy header is sent.",
+      "evidence": {}
+    },
+    {
+      "id": "clickjacking-protection-missing",
+      "severity": "Low",
+      "message": "The effective response headers do not restrict framing to specific origins.",
+      "evidence": {
+        "x_frame_options": null
+      }
+    }
+  ],
+  "summary": {
+    "Critical": 0,
+    "High": 1,
+    "Medium": 0,
+    "Low": 2,
+    "Info": 0,
+    "total": 3
+  }
+}

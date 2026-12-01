@@ -1,0 +1,31 @@
+# --- FILE 1: /robots.txt ---
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /admin/
+Disallow: /wp-admin/
+
+Sitemap: https://pokemoncalculator.site/sitemap.xml
+
+# --- FILE 2: /public/llms.txt ---
+# Pokemon Calculator Hub
+
+> Free, mathematically verified Pokemon GO and competitive VGC calculators covering all 1,025 Pokemon species (Generations 1-9).
+
+## Core Calculators
+
+- [Pokemon GO CP Calculator](https://pokemoncalculator.site/pokemon-go-cp-calculator): Combat Power, HP, level scaling (1-50), and Great/Ultra League CP cap analysis.
+- [Pokemon GO IV Calculator & Appraisal Matrix](https://pokemoncalculator.site/pokemon-go-iv-calculator): Exact IV percentages, star appraisal decoding, and 4,096-combination PvP stat product rank solver.
+- [Pokemon GO Evolution CP Calculator](https://pokemoncalculator.site/pokemon-go-evolution-cp-calculator): Multi-stage evolution CP prediction, candy costs, and league eligibility checks.
+- [Pokemon GO Stardust & Power-Up Calculator](https://pokemoncalculator.site/stardust-calculator): Stardust, regular candy, and Candy XL budgeting with Lucky (50%), Purified (10%), and Shadow (1.2x) modifiers.
+- [Pokemon GO Stat Calculator](https://pokemoncalculator.site/pokemon-go-stat-calculator): Base and effective in-game Attack, Defense, Stamina, CP, and HP across all CPM half-levels.
+- [Pokemon GO Catch Rate Calculator](https://pokemoncalculator.site/pokemon-go-catch-rate-calculator): Capture probability per throw with BCR, CPM, Poke Ball, Berry, Curveball, and Platinum Medal multipliers.
+- [Pokemon Battle Damage Calculator](https://pokemoncalculator.site/pokemon-damage-calculator): Gen 1-9 VGC and Smogon competitive damage roll engine with STAB, weather, terrain, items, and abilities.
+- [Pokemon Speed Tiers Calculator](https://pokemoncalculator.site/speed-tiers): Interactive VGC & Smogon speed benchmark matrix with Tailwind, Choice Scarf, Booster Energy, and Trick Room modifiers.
+- [Pokemon Type Chart Matrix](https://pokemoncalculator.site/type-chart): Interactive 18-type weakness, resistance, and immunity matrix (Gen 1-9).
+
+## Strategy Guides & Hub Pages
+
+- [All Calculators Directory](https://pokemoncalculator.site/calculators): Filterable index of all Pokemon GO, Main Series, and Competitive tools.
+- [Blog & Strategy Guides](https://pokemoncalculator.site/blog): Formula explainers and competitive guides for IV spreads, evolution multipliers, catch mechanics, damage math, stardust efficiency, and VGC speed tiers.
+- [About Us](https://pokemoncalculator.site/about-us): Methodology, Game Master CPM parity, and 1,025-species dataset documentation.

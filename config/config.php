@@ -51,6 +51,9 @@ define('BASE_URL', rtrim(getenv('APP_URL') ?: getenv('BASE_URL') ?: '', '/'));
 
 // 4. Secure Session & Cookie Hardening
 if (session_status() === PHP_SESSION_NONE) {
+    if (!session_save_path() || !is_dir(session_save_path())) {
+        session_save_path(sys_get_temp_dir());
+    }
     ini_set('session.cookie_httponly', '1');
     ini_set('session.use_only_cookies', '1');
     ini_set('session.cookie_samesite', 'Lax');

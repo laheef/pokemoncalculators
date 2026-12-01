@@ -1,0 +1,8 @@
+{
+  "robots_txt": "User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\nDisallow: /admin/\nDisallow: /wp-admin/\nDisallow: /api/\n\nSitemap: /sitemap.xml\n",
+  "groups_changed": [
+    [
+      "*"
+    ]
+  ]
+}

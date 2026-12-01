@@ -1,0 +1,114 @@
+{
+  "url": "http://localhost:8000/contact",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "Contact Us \u2014 Pok\u00e9mon Calculator Hub Support",
+    "title_length": 43,
+    "title_count": 1,
+    "meta_description": "Contact the Pokemon Calculator Hub team. Submit feedback, report calculation bugs, request new tools, or submit general inquiries.",
+    "meta_description_length": 130,
+    "h1": [
+      "Contact Us \u2014 Feedback, Suggestions & Inquiries"
+    ],
+    "h1_count": 1,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": "http://localhost:8000/contact-us",
+    "canonical_status": "other",
+    "canonical_note": null,
+    "meta_robots": "robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 0,
+    "lang": "en",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 0,
+      "missing_alt": 0,
+      "empty_alt": 0,
+      "missing_dimensions": 0,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 49,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 29,
+      "query_params": []
+    },
+    "html_bytes": 35115,
+    "dom": {
+      "nodes": 303,
+      "max_depth": 13,
+      "max_children": 41,
+      "widest_element": "head"
+    },
+    "open_graph": {
+      "og:type": "website",
+      "og:site_name": "Pokemon Calculator Hub",
+      "og:title": "Contact Us \u2014 Pok\u00e9mon Calculator Hub Support",
+      "og:description": "Contact the Pokemon Calculator Hub team. Submit feedback, report calculation bugs, request new tools, or submit general inquiries.",
+      "og:url": "/contact-us",
+      "og:image": "http://localhost:8000/assets/img/og-banner.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:locale": "en_US"
+    },
+    "jsonld_blocks": 4,
+    "jsonld_invalid": 0,
+    "word_count": 253,
+    "words_measured": true,
+    "title_relevance": 1.0,
+    "description_relevance": 0.71
+  },
+  "findings": [
+    {
+      "id": "canonical-points-elsewhere",
+      "severity": "High",
+      "message": "The canonical names a different URL, so this page asks search engines to index that URL instead. Confirm this is intended.",
+      "evidence": "canonical http://localhost:8000/contact-us vs page http://localhost:8000/contact (a trailing slash difference alone is tolerated)"
+    }
+  ],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 1,
+    "Medium": 0,
+    "Low": 0,
+    "total": 1,
+    "checks_run": 45
+  }
+}

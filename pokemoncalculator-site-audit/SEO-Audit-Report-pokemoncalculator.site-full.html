@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-J61vvaF7rmIbT92heCvhnUmlftOH7FNTBReZsOwc7D0='; img-src data:;">
+<title>pokemoncalculator.site - SEO Audit Report</title>
+<style>
+  :root {
+    --bg-canvas: #f4f2ec;
+    --bg-surface: #ffffff;
+    --bg-subtle: #faf9f7;
+    --bg-header-row: #f7f6f3;
+    --bg-stripe: #fdfcfa;
+    --text-main: #1e293b;
+    --text-strong: #0f172a;
+    --text-body: #334155;
+    --text-muted: #6b7280;
+    --border-warm: #d6d3cc;
+    --border-light: #e5e7eb;
+    --brand-navy: #1e3a5f;
+    --brand-gold: #b8860b;
+    --brand-green: #2d6a4f;
+    --brand-amber: #d4740e;
+    --brand-red: #c53030;
+    --bg-highlight: #fef3c7;
+    --bg-critical: #fef2f2;
+    --bg-success: #f0fdf4;
+    --bg-high: #fdf8ef;
+    --bg-medium: #f0f4f8;
+    --code-bg: #1e293b;
+    --code-fg: #e2e8f0;
+  }
+
+  @page {
+    size: A4;
+    margin: 22mm 18mm 25mm 18mm;
+    @bottom-center {
+      content: "Page " counter(page) " of " counter(pages);
+      font-size: 9pt;
+      color: #6b7280;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+    @bottom-left {
+      content: "Confidential";
+      font-size: 7.5pt;
+      color: #6b7280;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+    @bottom-right {
+      content: "pokemoncalculator.site SEO Audit Report";
+      font-size: 8pt;
+      color: #6b7280;
+      font-family: 'DejaVu Serif', 'Times New Roman', Georgia, serif;
+    }
+  }
+
+  @page cover {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  @page :first {
+    margin: 0;
+    @bottom-left { content: none; }
+    @bottom-center { content: none; }
+    @bottom-right { content: none; }
+  }
+
+  @page toc {
+    @bottom-center {
+      content: counter(page);
+      font-size: 9pt;
+      color: #6b7280;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Times New Roman', 'DejaVu Serif', Georgia, serif;
+    font-size: 10pt;
+    line-height: 1.55;
+    color: var(--text-main);
+    background: var(--bg-surface);
+  }
+
+  /* --- Title Page (Clean Editorial Executive Cover) --- */
+  .title-page {
+    background: #ffffff;
+    color: #1a1a2e;
+    text-align: left;
+    position: relative;
+    padding: 0;
+    border-top: 5mm solid #1e3a5f;
+  }
+
+  .cover-gold-rule {
+    height: 1.2mm;
+    background: #b8860b;
+    width: 100%;
+  }
+
+  .cover-inner {
+    padding: 13mm 18mm 10mm 18mm;
+  }
+
+  .cover-meta-row {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin-bottom: 5mm;
+  }
+
+  .cover-meta-left {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: left;
+  }
+
+  .cover-meta-right {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+    font-size: 8.5pt;
+    color: #6b7280;
+  }
+
+  .title-page .badge {
+    display: inline-block;
+    background: #faf9f7;
+    border: 1px solid #d6d3cc;
+    border-radius: 14px;
+    padding: 3px 12px;
+    font-size: 8pt;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #1e3a5f;
+  }
+
+  .title-page h1 {
+    font-size: 26pt;
+    font-weight: bold;
+    margin-bottom: 2.5mm;
+    letter-spacing: -0.4px;
+    line-height: 1.15;
+    color: #1a1a2e;
+    overflow-wrap: anywhere;
+  }
+
+  .title-page .subtitle {
+    font-size: 12pt;
+    color: #4a5568;
+    margin-bottom: 3mm;
+    font-weight: 400;
+  }
+
+  .title-page .prepared-by {
+    font-size: 9.5pt;
+    color: #4a5568;
+    margin-bottom: 3.5mm;
+  }
+
+  .cover-url-row {
+    margin-bottom: 4mm;
+  }
+
+  .title-page .url {
+    display: inline-block;
+    font-size: 9.5pt;
+    color: #1e3a5f;
+    padding: 1.5mm 4mm;
+    border: 1px solid #d6d3cc;
+    border-radius: 5px;
+    background: #faf9f7;
+    overflow-wrap: anywhere;
+    margin-right: 2.5mm;
+    vertical-align: middle;
+  }
+
+  .cover-type-tag {
+    display: inline-block;
+    font-size: 8pt;
+    font-weight: bold;
+    color: #4a5568;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 1.2mm 3mm;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    vertical-align: middle;
+  }
+
+  .cover-hero {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 4mm 0;
+    padding: 4mm 0;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .cover-hero-left {
+    display: table-cell;
+    width: 38%;
+    vertical-align: middle;
+    text-align: center;
+    padding-right: 3mm;
+  }
+
+  .cover-hero-right {
+    display: table-cell;
+    width: 62%;
+    vertical-align: middle;
+    padding-left: 3mm;
+  }
+
+  .cover-ring-label {
+    font-size: 8.5pt;
+    color: #4a5568;
+    margin-top: 1.5mm;
+    font-weight: bold;
+  }
+
+  .cover-status-pill {
+    display: inline-block;
+    margin-top: 1.5mm;
+    padding: 1mm 3.5mm;
+    border-radius: 12px;
+    font-size: 8pt;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+  }
+
+  .cover-fallback-panel {
+    background: #faf9f7;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 3.5mm 4.5mm;
+    text-align: left;
+  }
+
+  .cover-fallback-title {
+    font-size: 8pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #1e3a5f;
+    margin-bottom: 2.5mm;
+  }
+
+  .cover-mini-row {
+    margin-bottom: 2mm;
+    font-size: 8.5pt;
+    color: #334155;
+  }
+
+  .cover-mini-track {
+    background: #e2e8f0;
+    border-radius: 3px;
+    height: 6px;
+    width: 100%;
+    margin-top: 1mm;
+    overflow: hidden;
+  }
+
+  .cover-mini-fill {
+    height: 6px;
+    border-radius: 3px;
+  }
+
+  .cover-kpi-strip {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 4mm 0;
+  }
+
+  .cover-kpi-cell {
+    display: table-cell;
+    vertical-align: top;
+    padding: 0 1.5mm;
+  }
+
+  .cover-kpi-cell:first-child {
+    padding-left: 0;
+  }
+
+  .cover-kpi-cell:last-child {
+    padding-right: 0;
+  }
+
+  .cover-kpi-card {
+    background: #faf9f7;
+    border: 1px solid #e2e8f0;
+    border-top: 2.5px solid #1e3a5f;
+    border-radius: 5px;
+    padding: 2.5mm 2mm;
+    text-align: center;
+  }
+
+  .cover-kpi-val {
+    font-family: 'DejaVu Sans Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 13pt;
+    font-weight: bold;
+    color: #1a1a2e;
+    line-height: 1.2;
+  }
+
+  .cover-kpi-lbl {
+    font-size: 7pt;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-top: 1mm;
+  }
+
+  .cover-takeaway {
+    background: #faf9f7;
+    border: 1px solid #e2e8f0;
+    border-left: 3.5px solid #1e3a5f;
+    border-radius: 4px;
+    padding: 3.5mm 5mm;
+    margin-top: 4mm;
+    text-align: left;
+  }
+
+  .cover-takeaway-title {
+    font-size: 8pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #1e3a5f;
+    margin-bottom: 1.5mm;
+  }
+
+  .cover-verdict {
+    font-size: 9pt;
+    line-height: 1.42;
+    color: #334155;
+    margin-bottom: 2mm;
+  }
+
+  .cover-priority-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cover-priority-list li {
+    font-size: 8.5pt;
+    line-height: 1.38;
+    color: #1e293b;
+    margin-bottom: 1.2mm;
+  }
+
+  .cover-priority-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  .cover-priority-sev {
+    display: inline-block;
+    font-size: 7pt;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 0.5px 5px;
+    border-radius: 3px;
+    color: #ffffff;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+
+  .cover-footer {
+    display: table;
+    width: 100%;
+    margin-top: 5mm;
+    padding-top: 3mm;
+    border-top: 1px solid #d6d3cc;
+    font-size: 8pt;
+    color: #6b7280;
+  }
+
+  .cover-footer-left {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: left;
+  }
+
+  .cover-footer-right {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+  }
+
+  /* --- Table of Contents --- */
+  .toc-page {
+    page: toc;
+    page-break-before: always;
+  }
+
+  .toc-page h2 {
+    font-size: 18pt;
+    color: var(--brand-navy);
+    margin-bottom: 8mm;
+    padding-bottom: 3mm;
+    border-bottom: 2px solid var(--brand-navy);
+    page-break-after: avoid;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .toc-list li {
+    padding: 1.3mm 0;
+    border-bottom: 1px solid var(--border-light);
+    overflow: hidden;
+  }
+
+  .toc-list li.toc-section {
+    font-weight: bold;
+    font-size: 10.5pt;
+    padding-top: 2.8mm;
+    color: var(--text-strong);
+  }
+
+  .toc-list li.toc-sub {
+    padding-left: 8mm;
+    font-size: 9.5pt;
+    color: var(--text-body);
+  }
+
+  .toc-list a.toc-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .toc-list a.toc-link:hover {
+    text-decoration: underline;
+  }
+
+  .toc-score {
+    display: inline-block;
+    float: right;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 9pt;
+    font-weight: bold;
+    color: white;
+    margin-left: 3mm;
+  }
+
+  .score-good { background: #2d6a4f; }
+  .score-warn { background: #d4740e; }
+  .score-bad { background: #c53030; }
+
+  /* --- Section Styles --- */
+  div.section {
+    page-break-before: always;
+  }
+
+  div.section.section-trailing {
+    page-break-before: auto;
+  }
+
+  .section-header {
+    background: var(--bg-subtle);
+    border-left: 4px solid var(--brand-navy);
+    padding: 4mm 5.5mm;
+    margin-bottom: 4.5mm;
+    page-break-after: avoid;
+  }
+
+  .section-header-row {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .section-header-title {
+    display: table-cell;
+    vertical-align: middle;
+  }
+
+  .section-header h2 {
+    font-size: 16pt;
+    color: var(--text-strong);
+    margin-bottom: 0;
+  }
+
+  .section-header .section-score {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+    width: 30mm;
+    font-size: 12pt;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+
+  h3 {
+    font-size: 12pt;
+    color: var(--brand-navy);
+    margin-top: 6mm;
+    margin-bottom: 3mm;
+    padding-bottom: 1.5mm;
+    border-bottom: 1px solid var(--border-warm);
+    page-break-after: avoid;
+  }
+
+  h4 {
+    font-size: 10.5pt;
+    color: var(--text-body);
+    margin-top: 4mm;
+    margin-bottom: 2mm;
+    page-break-after: avoid;
+  }
+
+  p {
+    margin-bottom: 3mm;
+    color: var(--text-body);
+    orphans: 2;
+    widows: 2;
+  }
+
+  .highlight {
+    background: var(--bg-highlight);
+    border-left: 3px solid var(--brand-amber);
+    padding: 2.5mm 4mm;
+    margin: 3mm 0;
+    font-size: 9.5pt;
+    color: var(--text-main);
+  }
+
+  .critical-box {
+    background: var(--bg-critical);
+    border-left: 3px solid var(--brand-red);
+    padding: 2.5mm 4mm;
+    margin: 3mm 0;
+    font-size: 9.5pt;
+    color: var(--text-main);
+  }
+
+  .success-box {
+    background: var(--bg-success);
+    border-left: 3px solid var(--brand-green);
+    padding: 2.5mm 4mm;
+    margin: 3mm 0;
+    font-size: 9.5pt;
+    color: var(--text-main);
+  }
+
+  .highlight ul,
+  .highlight ol,
+  .critical-box ul,
+  .critical-box ol,
+  .success-box ul,
+  .success-box ol {
+    margin-bottom: 0;
+  }
+
+  .highlight li:last-child,
+  .critical-box li:last-child,
+  .success-box li:last-child {
+    margin-bottom: 0;
+  }
+
+  /* --- Tables --- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4mm 0 6mm 0;
+    font-size: 9pt;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  td,
+  th {
+    orphans: 3;
+    widows: 3;
+  }
+
+  thead th {
+    background: var(--bg-header-row);
+    color: var(--text-strong);
+    font-weight: bold;
+    padding: 3mm 3.5mm;
+    text-align: left;
+    border-bottom: 2px solid var(--border-warm);
+    font-size: 8.5pt;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+
+  tbody td {
+    padding: 2.5mm 3mm;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+    overflow-wrap: break-word;
+  }
+
+  tbody tr:nth-child(even) {
+    background: var(--bg-stripe);
+  }
+
+  table.compact-table {
+    margin: 2.5mm 0 4mm 0;
+    font-size: 8.75pt;
+  }
+
+  table.compact-table thead th {
+    padding: 2.2mm 3mm;
+  }
+
+  table.compact-table tbody td {
+    padding: 1.8mm 3mm;
+  }
+
+  #sec-1 h3 {
+    margin-top: 4mm;
+    margin-bottom: 2.2mm;
+  }
+
+  #sec-1 .svg-chart-wrap {
+    padding: 2mm 3mm;
+    margin: 2mm 0;
+  }
+
+  .wb-validation-banner {
+    max-width: 960px;
+    margin: 12px auto 0 auto;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: var(--bg-highlight);
+    border: 1px solid var(--brand-amber);
+    border-left: 4px solid var(--brand-amber);
+    color: var(--text-main);
+    font-size: 13px;
+  }
+
+  .num {
+    font-family: 'DejaVu Sans Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .status-pass {
+    color: var(--brand-green);
+    font-weight: bold;
+  }
+
+  .status-fail {
+    color: var(--brand-red);
+    font-weight: bold;
+  }
+
+  .status-warn {
+    color: var(--brand-amber);
+    font-weight: bold;
+  }
+
+  .status-partial {
+    color: #4a5568;
+    font-weight: bold;
+  }
+
+  /* --- Charts --- */
+  .chart-container {
+    text-align: center;
+    margin: 4mm 0;
+  }
+
+  .chart-container img,
+  .chart-container svg {
+    max-width: 100%;
+    max-height: 120mm;
+    height: auto;
+  }
+
+  .svg-chart-wrap {
+    background: #ffffff;
+    color: #1e293b;
+    border: 1px solid var(--border-warm);
+    border-radius: 6px;
+    padding: 2.5mm 3.5mm;
+    margin: 3mm 0;
+  }
+
+  .svg-chart-wrap .quadrant-legend {
+    color: #334155;
+  }
+
+  .svg-chart-wrap .chart-caption {
+    color: #4b5563;
+  }
+
+  .svg-chart-wrap .quadrant-tag {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #475569;
+  }
+
+  .chart-caption {
+    font-size: 8.5pt;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 2mm;
+    text-align: center;
+  }
+
+  .chart-half {
+    display: inline-block;
+    width: 48%;
+    vertical-align: top;
+    text-align: center;
+    margin: 2mm 0;
+  }
+
+  .chart-half img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* --- Multi-column layouts --- */
+  .two-col {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 3mm 0;
+  }
+
+  .two-col .col {
+    display: table-cell;
+    vertical-align: top;
+    padding: 0 2mm;
+  }
+
+  .four-col {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 3mm 0;
+  }
+
+  .four-col .col {
+    display: table-cell;
+    vertical-align: top;
+    padding: 0 1.5mm;
+  }
+
+  /* --- Metric Cards --- */
+  .metric-card {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-warm);
+    border-radius: 6px;
+    padding: 2.5mm 3mm;
+    text-align: center;
+    margin: 2mm 0;
+  }
+
+  .metric-card .value {
+    font-size: 14pt;
+    font-weight: bold;
+    line-height: 1.2;
+  }
+
+  .metric-card .label {
+    font-size: 7.5pt;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 1mm;
+  }
+
+  /* --- Action Plan & Findings --- */
+  .action-item {
+    background: var(--bg-subtle);
+    border-radius: 4px;
+    padding: 3mm 4mm;
+    margin: 3mm 0;
+    border-left: 3px solid #cbd5e1;
+  }
+
+  .action-item.critical {
+    border-left-color: #c53030;
+    background: var(--bg-critical);
+  }
+
+  .action-item.high {
+    border-left-color: #d4740e;
+    background: var(--bg-high);
+  }
+
+  .action-item.medium {
+    border-left-color: var(--brand-navy);
+    background: var(--bg-medium);
+  }
+
+  .action-item.low {
+    border-left-color: #2d6a4f;
+    background: var(--bg-subtle);
+  }
+
+  .action-item h4 {
+    margin-top: 0;
+    margin-bottom: 1.5mm;
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .action-item .effort,
+  .roadmap-phase .effort {
+    font-size: 8.5pt;
+    color: var(--text-muted);
+    float: right;
+  }
+
+  .priority-tag {
+    display: inline-block;
+    padding: 0.5mm 3mm;
+    border-radius: 3px;
+    font-size: 8pt;
+    font-weight: bold;
+    color: white;
+    margin-right: 2mm;
+    vertical-align: middle;
+  }
+
+  .priority-critical { background: #c53030; }
+  .priority-high { background: #d4740e; }
+  .priority-medium { background: var(--brand-navy); color: #ffffff; }
+  .priority-low { background: #2d6a4f; }
+
+  /* --- Fix Kit & Code Blocks --- */
+  .fix-card {
+    border: 1px solid var(--border-warm);
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    padding: 3mm 4mm;
+    margin: 4mm 0;
+  }
+
+  .fix-card-header {
+    display: table;
+    width: 100%;
+    margin-bottom: 2mm;
+  }
+
+  .fix-card-title {
+    display: table-cell;
+    vertical-align: middle;
+    font-weight: bold;
+    color: var(--text-strong);
+  }
+
+  .fix-card-actions {
+    display: table-cell;
+    vertical-align: middle;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .fix-meta {
+    font-size: 8.5pt;
+    color: var(--text-muted);
+    margin-bottom: 2mm;
+  }
+
+  .code-block {
+    background: var(--code-bg);
+    color: var(--code-fg);
+    padding: 3mm 4mm;
+    border-radius: 4px;
+    font-family: 'DejaVu Sans Mono', ui-monospace, monospace;
+    font-size: 8pt;
+    line-height: 1.6;
+    margin: 3mm 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  /* --- Divider --- */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border-warm);
+    margin: 5mm 0;
+  }
+
+  /* --- Roadmap --- */
+  .roadmap-phase {
+    background: var(--bg-subtle);
+    border-radius: 6px;
+    padding: 4mm 5mm;
+    margin: 4mm 0;
+    border: 1px solid var(--border-warm);
+  }
+
+  .roadmap-phase h4 {
+    margin-top: 0;
+    border-bottom: none;
+    color: var(--brand-navy);
+  }
+
+  .roadmap-phase ul {
+    margin: 2mm 0 0 5mm;
+    padding: 0;
+  }
+
+  .roadmap-phase li {
+    margin-bottom: 1.5mm;
+    font-size: 9.5pt;
+    color: var(--text-body);
+  }
+
+  /* --- Lists --- */
+  ul {
+    margin-left: 5mm;
+    margin-bottom: 3mm;
+    orphans: 2;
+    widows: 2;
+  }
+
+  ol {
+    margin-left: 6mm;
+    margin-bottom: 3mm;
+    orphans: 2;
+    widows: 2;
+  }
+
+  li {
+    margin-bottom: 1.5mm;
+  }
+
+  /* --- Quadrant Legend & Visual Proof Gallery --- */
+  .quadrant-legend {
+    list-style: none;
+    margin: 3mm 0 1mm 0;
+    padding: 0;
+    font-size: 8.5pt;
+    color: var(--text-body);
+  }
+
+  .quadrant-legend li {
+    margin-bottom: 1.2mm;
+    line-height: 1.4;
+  }
+
+  .quadrant-num {
+    display: inline-block;
+    min-width: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--brand-navy);
+    color: #ffffff;
+    font-size: 7.5pt;
+    font-weight: bold;
+    text-align: center;
+    margin-right: 4px;
+  }
+
+  .quadrant-tag {
+    display: inline-block;
+    padding: 0.5px 5px;
+    border-radius: 3px;
+    font-size: 7.5pt;
+    font-weight: bold;
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-warm);
+    color: var(--text-muted);
+    margin-left: 4px;
+  }
+
+  .screenshot-row {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin: 3mm 0;
+  }
+
+  .screenshot-cell {
+    display: table-cell;
+    width: 50%;
+    vertical-align: top;
+    padding: 0 2mm;
+  }
+
+  .screenshot-card {
+    border: 1px solid var(--border-warm);
+    border-radius: 6px;
+    background: var(--bg-subtle);
+    padding: 3mm;
+  }
+
+  .screenshot-card-head {
+    margin-bottom: 2mm;
+    font-size: 8.5pt;
+    color: var(--text-strong);
+    font-weight: bold;
+  }
+
+  .viewport-badge {
+    display: inline-block;
+    padding: 0.5mm 2.5mm;
+    border-radius: 3px;
+    font-size: 7.5pt;
+    font-weight: bold;
+    color: #ffffff;
+    margin-right: 2mm;
+    text-transform: uppercase;
+  }
+
+  .viewport-desktop { background: var(--brand-navy); color: #ffffff; }
+  .viewport-mobile { background: #2d6a4f; }
+  .viewport-tablet { background: #b8860b; }
+
+  .screenshot-img,
+  .screenshot-card img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 76mm;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    background: #ffffff;
+  }
+
+  .screenshot-caption {
+    font-size: 8.5pt;
+    color: var(--text-muted);
+    margin-top: 2mm;
+    font-style: italic;
+  }
+
+  /* --- Data freshness --- */
+  .data-freshness {
+    font-size: 8pt;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 4mm;
+    padding-top: 2mm;
+    border-top: 1px solid var(--border-warm);
+  }
+
+  /* --- Print Layout (WeasyPrint A4) --- */
+  @media print {
+    :root,
+    :root[data-theme="dark"],
+    [data-theme="dark"] {
+      --bg-canvas: #ffffff;
+      --bg-surface: #ffffff;
+      --bg-subtle: #faf9f7;
+      --bg-header-row: #f7f6f3;
+      --bg-stripe: #fdfcfa;
+      --text-main: #1e293b;
+      --text-strong: #0f172a;
+      --text-body: #334155;
+      --text-muted: #6b7280;
+      --border-warm: #d6d3cc;
+      --border-light: #e5e7eb;
+      --brand-navy: #1e3a5f;
+      --brand-gold: #b8860b;
+      --brand-green: #2d6a4f;
+      --brand-amber: #d4740e;
+      --brand-red: #c53030;
+      --bg-highlight: #fef3c7;
+      --bg-critical: #fef2f2;
+      --bg-success: #f0fdf4;
+      --bg-high: #fdf8ef;
+      --bg-medium: #f0f4f8;
+      --code-bg: #1e293b;
+      --code-fg: #e2e8f0;
+    }
+
+    .no-print,
+    .workbench-toolbar,
+    .wb-toolbar,
+    .remediation-check,
+    .copy-code-btn {
+      display: none !important;
+    }
+
+    .action-item.wb-hidden,
+    .finding-item.wb-hidden,
+    .category-block.wb-hidden,
+    .wb-hidden {
+      display: block !important;
+    }
+
+    .wb-empty-state,
+    .wb-empty-state.wb-hidden {
+      display: none !important;
+    }
+
+    .finding-item.is-resolved,
+    .action-check-item.is-resolved {
+      opacity: 1 !important;
+    }
+
+    body {
+      background: #ffffff;
+      color: #1e293b;
+    }
+
+    .report-shell {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .title-page {
+      page: cover;
+      width: 210mm;
+      min-height: 0;
+      height: auto;
+      padding: 0;
+    }
+
+    .toc-list a.toc-link::after {
+      content: "  " target-counter(attr(href), page);
+      float: right;
+      color: #6b7280;
+      font-weight: normal;
+      font-size: 9pt;
+      margin-left: 3mm;
+    }
+  }
+
+  /* --- Interactive Screen Workbench --- */
+  @media screen {
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-canvas: #0f172a;
+        --bg-surface: #1e293b;
+        --bg-subtle: #162032;
+        --bg-header-row: #243247;
+        --bg-stripe: #1a2638;
+        --text-main: #e2e8f0;
+        --text-strong: #f8fafc;
+        --text-body: #cbd5e1;
+        --text-muted: #94a3b8;
+        --border-warm: #334155;
+        --border-light: #2d3b50;
+        --brand-navy: #60a5fa;
+        --brand-gold: #eab308;
+        --brand-green: #4ade80;
+        --brand-amber: #fbbf24;
+        --brand-red: #f87171;
+        --bg-highlight: #3a2d13;
+        --bg-critical: #3b1a1f;
+        --bg-success: #143225;
+        --bg-high: #382817;
+        --bg-medium: #1a2c44;
+        --code-bg: #0b1120;
+        --code-fg: #e2e8f0;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg-canvas: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-subtle: #162032;
+      --bg-header-row: #243247;
+      --bg-stripe: #1a2638;
+      --text-main: #e2e8f0;
+      --text-strong: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-warm: #334155;
+      --border-light: #2d3b50;
+      --brand-navy: #60a5fa;
+      --brand-gold: #eab308;
+      --brand-green: #4ade80;
+      --brand-amber: #fbbf24;
+      --brand-red: #f87171;
+      --bg-highlight: #3a2d13;
+      --bg-critical: #3b1a1f;
+      --bg-success: #143225;
+      --bg-high: #382817;
+      --bg-medium: #1a2c44;
+      --code-bg: #0b1120;
+      --code-fg: #e2e8f0;
+    }
+
+    body {
+      background: var(--bg-canvas);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Georgia, serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--brand-navy);
+    }
+
+    .wb-empty-state {
+      padding: 12px 16px;
+      border: 1px dashed var(--border-warm);
+      border-radius: 6px;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .report-shell {
+      max-width: 960px;
+      margin: 0 auto 48px auto;
+      padding: 0 20px;
+    }
+
+    .title-page,
+    .toc-page,
+    div.section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 28px 32px;
+      margin: 20px 0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .title-page {
+      background: #ffffff;
+      color: #1a1a2e;
+      padding: 0;
+      border-top: 6px solid #1e3a5f;
+      overflow: hidden;
+    }
+
+    .cover-inner {
+      padding: 28px 32px 24px 32px;
+    }
+
+    .workbench-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 10px 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .workbench-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wb-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .wb-pill,
+    .wb-btn,
+    .copy-code-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .wb-pill.active {
+      background: #1e3a5f;
+      color: #ffffff;
+      border-color: #1e3a5f;
+    }
+
+    .wb-btn:hover,
+    .wb-pill:hover,
+    .copy-code-btn:hover {
+      border-color: var(--brand-navy);
+    }
+
+    .wb-select,
+    .wb-search {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-warm);
+      background: var(--bg-surface);
+      color: var(--text-main);
+    }
+
+    .wb-progress {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand-navy);
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-warm);
+    }
+
+    .wb-status {
+      font-size: 12px;
+      color: var(--brand-green);
+      min-height: 16px;
+    }
+
+    .remediation-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .finding-item.is-resolved,
+    .action-check-item.is-resolved {
+      opacity: 0.62;
+    }
+
+    .finding-item.is-resolved h4,
+    .action-check-item.is-resolved .action-text {
+      text-decoration: line-through;
+    }
+
+    .wb-hidden {
+      display: none !important;
+    }
+
+    .screenshot-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .screenshot-cell {
+      display: block;
+      width: auto;
+      padding: 0;
+    }
+
+    .screenshot-cell-empty {
+      display: none;
+    }
+
+    @media (max-width: 680px) {
+      .screenshot-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+
+</style>
+</head>
+<body>
+<header class="workbench-toolbar no-print" role="region" aria-label="Report Workbench Controls" data-domain="pokemoncalculator-site" data-storage-key="claude-seo:pokemoncalculator-site:2026-12-01:44a033132f">
+  <div class="workbench-inner">
+    <div class="wb-group" role="group" aria-label="Filter findings by severity" data-wb-findings-only>
+      <button type="button" class="wb-pill active" data-filter-severity="all">All <span class="pill-count" data-count-for="all">0</span></button>
+      <button type="button" class="wb-pill" data-filter-severity="critical">Critical <span class="pill-count" data-count-for="critical">0</span></button>
+      <button type="button" class="wb-pill" data-filter-severity="high">High <span class="pill-count" data-count-for="high">0</span></button>
+      <button type="button" class="wb-pill" data-filter-severity="medium">Medium <span class="pill-count" data-count-for="medium">0</span></button>
+      <button type="button" class="wb-pill" data-filter-severity="low">Low <span class="pill-count" data-count-for="low">0</span></button>
+    </div>
+    <div class="wb-group" data-wb-findings-only>
+      <select class="wb-select" data-filter-category aria-label="Filter by category"><option value="all">All Categories</option><option value="technical-seo">Technical SEO</option><option value="content-quality">Content Quality</option><option value="on-page-seo">On-Page SEO</option><option value="schema-structured-data">Schema / Structured Data</option><option value="performance-cwv">Performance (CWV)</option><option value="ai-search-readiness">AI Search Readiness</option><option value="images">Images</option></select>
+      <input type="search" class="wb-search" data-filter-search placeholder="Search findings..." aria-label="Search findings">
+    </div>
+    <div class="wb-group">
+      <span class="wb-progress" data-wb-progress data-wb-checks-only aria-live="polite">0 of 0 fixes checked</span>
+      <button type="button" class="wb-btn" data-action="copy-remaining" data-wb-checks-only>Copy Remaining as Markdown</button>
+      <button type="button" class="wb-btn" data-action="toggle-theme">Dark / Light</button>
+      <button type="button" class="wb-btn" data-action="print-pdf">Print / Save PDF</button>
+      <span class="wb-status" data-wb-status role="status" aria-live="polite"></span>
+    </div>
+  </div>
+</header>
+<main class="report-shell">
+
+<!-- ======================================================= TITLE PAGE === -->
+<div class="title-page">
+  <div class="cover-gold-rule"></div>
+  <div class="cover-inner">
+    <div class="cover-meta-row">
+      <div class="cover-meta-left"><span class="badge">Full SEO &amp; AI Search Audit</span></div>
+      <div class="cover-meta-right">Audited December 01, 2026 | Recheck: December 31, 2026</div>
+    </div>
+    <h1>pokemoncalculator.site</h1>
+    <div class="subtitle">Comprehensive SEO Audit &amp; Remediation Plan</div>
+    <div class="prepared-by">Prepared by Claude SEO</div>
+    <div class="cover-url-row"><div class="url">http://localhost:8000/</div> <span class="cover-type-tag">Publisher / Interactive Web Tools Hub (Gaming Calculators)</span></div>
+    <div class="cover-hero">
+      <div class="cover-hero-left">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" style="width: 42mm; height: 42mm; display: block; margin: 0 auto;" role="img" aria-label="SEO Health Score: 63/100">
+    <circle cx="90" cy="90" r="72" fill="none" stroke="#e2e8f0" stroke-width="14" />
+    <circle cx="90" cy="90" r="72" fill="none" stroke="#d4740e" stroke-width="14" stroke-linecap="round" stroke-dasharray="452.39" stroke-dashoffset="167.38" transform="rotate(-90 90 90)" />
+    <text x="90" y="95" font-size="36" font-weight="bold" text-anchor="middle" fill="#1a1a2e">63</text>
+    <text x="90" y="117" font-size="13" text-anchor="middle" fill="#6b7280">/100</text>
+  </svg>
+  <div class="cover-ring-label">SEO Health Score</div>
+  <div class="cover-status-pill" style="background: #fdf8ef; color: #d4740e; border: 1px solid #d4740e;">Needs Optimization</div>
+      </div>
+      <div class="cover-hero-right">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 225" style="width: 100%; max-width: 112mm; max-height: 58mm; height: auto; display: block; margin: 0 auto;" role="img" aria-label="Category Score Radar Chart">
+    <polygon points="210.0,96.0 222.5,102.0 225.6,115.6 216.9,126.4 203.1,126.4 194.4,115.6 197.5,102.0" fill="none" stroke="#e2e8f0" stroke-width="1" />
+    <text x="216.9" y="100.1" font-size="7" text-anchor="middle" fill="#94a3b8">25</text>
+    <polygon points="210.0,80.0 235.0,92.0 241.2,119.1 223.9,140.8 196.1,140.8 178.8,119.1 185.0,92.0" fill="none" stroke="#e2e8f0" stroke-width="1" />
+    <text x="223.9" y="85.7" font-size="7" text-anchor="middle" fill="#94a3b8">50</text>
+    <polygon points="210.0,64.0 247.5,82.1 256.8,122.7 230.8,155.2 189.2,155.2 163.2,122.7 172.5,82.1" fill="none" stroke="#e2e8f0" stroke-width="1" />
+    <text x="230.8" y="71.3" font-size="7" text-anchor="middle" fill="#94a3b8">75</text>
+    <polygon points="210.0,48.0 260.0,72.1 272.4,126.2 237.8,169.7 182.2,169.7 147.6,126.2 160.0,72.1" fill="none" stroke="#cbd5e1" stroke-width="1" />
+    <text x="237.8" y="56.8" font-size="7" text-anchor="middle" fill="#94a3b8">100</text>
+    <line x1="210.0" y1="112.0" x2="210.0" y2="48.0" stroke="#e2e8f0" stroke-width="1" />
+    <line x1="210.0" y1="112.0" x2="260.0" y2="72.1" stroke="#e2e8f0" stroke-width="1" />
+    <line x1="210.0" y1="112.0" x2="272.4" y2="126.2" stroke="#e2e8f0" stroke-width="1" />
+    <line x1="210.0" y1="112.0" x2="237.8" y2="169.7" stroke="#e2e8f0" stroke-width="1" />
+    <line x1="210.0" y1="112.0" x2="182.2" y2="169.7" stroke="#e2e8f0" stroke-width="1" />
+    <line x1="210.0" y1="112.0" x2="147.6" y2="126.2" stroke="#e2e8f0" stroke-width="1" />
+    <line x1="210.0" y1="112.0" x2="160.0" y2="72.1" stroke="#e2e8f0" stroke-width="1" />
+    <polygon points="210.0,71.0 244.0,84.9 251.2,121.4 226.1,145.4 194.7,143.7 172.6,120.5 184.0,91.3" fill="#1e3a5f" fill-opacity="0.18" stroke="#1e3a5f" stroke-width="2.2" />
+    <circle cx="210.0" cy="71.0" r="4" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <circle cx="244.0" cy="84.9" r="4" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <circle cx="251.2" cy="121.4" r="4" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <circle cx="226.1" cy="145.4" r="4" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <circle cx="194.7" cy="143.7" r="4" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <circle cx="172.6" cy="120.5" r="4" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <circle cx="184.0" cy="91.3" r="4" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <text x="210.0" y="28.0" font-size="9.5" text-anchor="middle" fill="#1e293b">Technical <tspan font-weight="bold" fill="#d4740e">(64)</tspan></text>
+    <text x="274.5" y="65.1" font-size="9.5" text-anchor="start" fill="#1e293b">Content <tspan font-weight="bold" fill="#d4740e">(68)</tspan></text>
+    <text x="290.0" y="132.8" font-size="9.5" text-anchor="start" fill="#1e293b">On-Page <tspan font-weight="bold" fill="#d4740e">(66)</tspan></text>
+    <text x="246.7" y="187.1" font-size="9.5" text-anchor="start" fill="#1e293b">Schema <tspan font-weight="bold" fill="#d4740e">(58)</tspan></text>
+    <text x="173.3" y="187.1" font-size="9.5" text-anchor="end" fill="#1e293b">CWV <tspan font-weight="bold" fill="#d4740e">(55)</tspan></text>
+    <text x="130.0" y="132.8" font-size="9.5" text-anchor="end" fill="#1e293b">AI Search <tspan font-weight="bold" fill="#d4740e">(60)</tspan></text>
+    <text x="145.5" y="65.1" font-size="9.5" text-anchor="end" fill="#1e293b">Images <tspan font-weight="bold" fill="#d4740e">(52)</tspan></text>
+  </svg>
+      </div>
+    </div>
+  <div class="cover-kpi-strip">
+    <div class="cover-kpi-cell"><div class="cover-kpi-card"><div class="cover-kpi-val" style="color: #1e3a5f;">24</div><div class="cover-kpi-lbl">Pages Crawled</div></div></div>
+    <div class="cover-kpi-cell"><div class="cover-kpi-card"><div class="cover-kpi-val" style="color: #c53030;">2C / 9H</div><div class="cover-kpi-lbl">High / Critical</div></div></div>
+    <div class="cover-kpi-cell"><div class="cover-kpi-card"><div class="cover-kpi-val" style="color: #1e3a5f;">16</div><div class="cover-kpi-lbl">Keyword Targets</div></div></div>
+    <div class="cover-kpi-cell"><div class="cover-kpi-card"><div class="cover-kpi-val" style="color: #2d6a4f;">5</div><div class="cover-kpi-lbl">Fix Kit Files</div></div></div>
+  </div>
+  <div class="cover-takeaway">
+    <div class="cover-takeaway-title">Executive Takeaway</div>
+    <ul class="cover-priority-list">
+      <li><span class="cover-priority-dot" style="background: #1e3a5f;"></span>Critical/High: Every page emits a relative &lt;link rel=&quot;canonical&quot; href=&quot;/...&quot;&gt; and...</li>
+      <li><span class="cover-priority-dot" style="background: #1e3a5f;"></span>Critical/High: Live Google SERP grounding reveals duplicate sites indexed...</li>
+      <li><span class="cover-priority-dot" style="background: #1e3a5f;"></span>High: All 8 calculator pages inject a hardcoded, unverified AggregateRating...</li>
+    </ul>
+  </div>
+    <div class="cover-footer">
+      <div class="cover-footer-left">Prepared by Claude SEO | pokemoncalculator.site | December 01, 2026 | Full Audit</div>
+      <div class="cover-footer-right"></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ======================================================= TABLE OF CONTENTS === -->
+<div class="toc-page">
+  <h2>Table of Contents</h2>
+  <ul class="toc-list">
+    <li class="toc-section"><a class="toc-link" href="#sec-1">1. Executive Summary</a></li>
+    <li class="toc-sub"><span>Key Metrics, Critical Issues &amp; Quick Wins</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-2">2. Audit Categories</a></li>
+    <li class="toc-sub"><span>What Works</span></li>
+    <li class="toc-sub"><span>Findings by Severity</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-3">3. Keyword Opportunities</a></li>
+    <li class="toc-sub"><span>Clustered Keyword Priorities</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-4">4. People Also Ask &amp; Question Queries</a></li>
+    <li class="toc-sub"><span>Question Coverage Matrix</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-5">5. Competitive Snapshot &amp; Content Gaps</a></li>
+    <li class="toc-sub"><span>Competitor Comparison Snapshot</span></li>
+    <li class="toc-sub"><span>Content Gap Matrix</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-6">6. AI Search, Visibility &amp; Entity Integrity</a></li>
+    <li class="toc-sub"><span>AI Search &amp; Agentic Readiness</span></li>
+    <li class="toc-sub"><span>Search &amp; Entity Grounding Check (WebSearch Proxy)</span></li>
+    <li class="toc-sub"><span>Off-Site Entity &amp; Fact Consistency</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-7">7. Supplementary Findings</a></li>
+    <li class="toc-sub"><span>Backlinks &amp; Authority</span></li>
+    <li class="toc-sub"><span>Search Experience Optimization (SXO)</span></li>
+    <li class="toc-sub"><span>Visual Mobile</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-8">8. Ready-to-Paste Fix Kit</a></li>
+    <li class="toc-sub"><span>Implementation Snippets</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-9">9. Action Plan</a></li>
+    <li class="toc-sub"><span>Phased Roadmap</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-10">10. 30-Day Recheck Schedule</a></li>
+    <li class="toc-sub"><span>Verification Milestones</span></li>
+    <li class="toc-section"><a class="toc-link" href="#sec-11">11. Scope, Sources &amp; Data Limitations</a></li>
+  </ul>
+</div>
+
+
+<!-- ======================================================= 1. EXECUTIVE SUMMARY === -->
+<div class="section" id="sec-1">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>1. Executive Summary</h2></div>
+    </div>
+  </div>
+
+  <p>This report presents a comprehensive SEO audit of <strong>pokemoncalculator.site</strong> for a <strong>Publisher / Interactive Web Tools Hub (Gaming Calculators)</strong> site, generated on December 01, 2026. Findings combine technical, content, schema, performance, visual, and search-readiness evidence as available.</p>
+
+  <div class="two-col">
+    <div class="col">
+      <div class="metric-card">
+        <div class="value" style="color: #d4740e;">63/100</div>
+        <div class="label">SEO Health Score</div>
+      </div>
+
+    </div>
+  </div>
+
+  <h3>1.1 Category Score Breakdown</h3>
+<div class="svg-chart-wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 218" width="100%" role="img" aria-label="Category Score Breakdown">
+    <text x="12" y="13" font-size="11" font-weight="bold" fill="#1e3a5f">Category</text>
+    <text x="220" y="13" font-size="11" font-weight="bold" fill="#1e3a5f">Score (0-100)</text>
+    <text x="602" y="13" font-size="11" font-weight="bold" fill="#1e3a5f">Result</text>
+    <line x1="516.0" y1="18" x2="516.0" y2="200" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+    <text x="516.0" y="214" font-size="9" text-anchor="middle" fill="#6b7280">Target (80)</text>
+    <text x="12" y="32" font-size="10.5" fill="#1e293b">Technical SEO (22%)</text>
+    <rect x="220" y="22" width="370" height="13" rx="3.5" fill="#e2e8f0" />
+    <rect x="220" y="22" width="236.8" height="13" rx="3.5" fill="#d4740e" />
+    <text x="602" y="32" font-size="10.5" font-weight="bold" fill="#d4740e">64/100</text>
+    <text x="12" y="58" font-size="10.5" fill="#1e293b">Content Quality (23%)</text>
+    <rect x="220" y="48" width="370" height="13" rx="3.5" fill="#e2e8f0" />
+    <rect x="220" y="48" width="251.6" height="13" rx="3.5" fill="#d4740e" />
+    <text x="602" y="58" font-size="10.5" font-weight="bold" fill="#d4740e">68/100</text>
+    <text x="12" y="84" font-size="10.5" fill="#1e293b">On-Page SEO (20%)</text>
+    <rect x="220" y="74" width="370" height="13" rx="3.5" fill="#e2e8f0" />
+    <rect x="220" y="74" width="244.2" height="13" rx="3.5" fill="#d4740e" />
+    <text x="602" y="84" font-size="10.5" font-weight="bold" fill="#d4740e">66/100</text>
+    <text x="12" y="110" font-size="10.5" fill="#1e293b">Schema / Structured Data (10%)</text>
+    <rect x="220" y="100" width="370" height="13" rx="3.5" fill="#e2e8f0" />
+    <rect x="220" y="100" width="214.6" height="13" rx="3.5" fill="#d4740e" />
+    <text x="602" y="110" font-size="10.5" font-weight="bold" fill="#d4740e">58/100</text>
+    <text x="12" y="136" font-size="10.5" fill="#1e293b">Performance (CWV) (10%)</text>
+    <rect x="220" y="126" width="370" height="13" rx="3.5" fill="#e2e8f0" />
+    <rect x="220" y="126" width="203.5" height="13" rx="3.5" fill="#d4740e" />
+    <text x="602" y="136" font-size="10.5" font-weight="bold" fill="#d4740e">55/100</text>
+    <text x="12" y="162" font-size="10.5" fill="#1e293b">AI Search Readiness (10%)</text>
+    <rect x="220" y="152" width="370" height="13" rx="3.5" fill="#e2e8f0" />
+    <rect x="220" y="152" width="222.0" height="13" rx="3.5" fill="#d4740e" />
+    <text x="602" y="162" font-size="10.5" font-weight="bold" fill="#d4740e">60/100</text>
+    <text x="12" y="188" font-size="10.5" fill="#1e293b">Images (5%)</text>
+    <rect x="220" y="178" width="370" height="13" rx="3.5" fill="#e2e8f0" />
+    <rect x="220" y="178" width="192.4" height="13" rx="3.5" fill="#d4740e" />
+    <text x="602" y="188" font-size="10.5" font-weight="bold" fill="#d4740e">52/100</text>
+  </svg>
+  <div class="chart-caption">Category Score Breakdown (inline vector chart; dashed line marks the 80/100 target).</div>
+</div>
+  <table class="compact-table">
+    <thead>
+      <tr><th>Category</th><th class="num">Score</th><th class="num">Weight</th><th class="num">Weighted Pts</th><th>Status</th><th class="num">Findings</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Technical SEO</td><td class="num status-warn">64/100</td><td class="num">22%</td><td class="num">14.1</td><td class="status-warn">Needs Work</td><td class="num">5</td></tr>
+      <tr><td>Content Quality</td><td class="num status-warn">68/100</td><td class="num">23%</td><td class="num">15.6</td><td class="status-warn">Needs Work</td><td class="num">3</td></tr>
+      <tr><td>On-Page SEO</td><td class="num status-warn">66/100</td><td class="num">20%</td><td class="num">13.2</td><td class="status-warn">Needs Work</td><td class="num">4</td></tr>
+      <tr><td>Schema / Structured Data</td><td class="num status-warn">58/100</td><td class="num">10%</td><td class="num">5.8</td><td class="status-warn">Needs Work</td><td class="num">3</td></tr>
+      <tr><td>Performance (CWV)</td><td class="num status-warn">55/100</td><td class="num">10%</td><td class="num">5.5</td><td class="status-warn">Needs Work</td><td class="num">3</td></tr>
+      <tr><td>AI Search Readiness</td><td class="num status-warn">60/100</td><td class="num">10%</td><td class="num">6.0</td><td class="status-warn">Needs Work</td><td class="num">3</td></tr>
+      <tr><td>Images</td><td class="num status-warn">52/100</td><td class="num">5%</td><td class="num">2.6</td><td class="status-warn">Needs Work</td><td class="num">2</td></tr>
+      <tr><td><strong>Weighted Overall</strong></td><td class="num status-warn"><strong>63/100</strong></td><td class="num"><strong>100%</strong></td><td class="num"><strong>62.8</strong></td><td class="status-warn"><strong>Summary</strong></td><td class="num"><strong>23</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h3>1.2 Effort vs. Impact Prioritization Quadrant</h3>
+<div class="svg-chart-wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 336" width="100%" role="img" aria-label="Effort vs. Impact Prioritization Quadrant">
+    <rect x="66.0" y="26.0" width="294.0" height="130.0" fill="#f0fdf4" />
+    <rect x="360.0" y="26.0" width="294.0" height="130.0" fill="#fdf8ef" />
+    <rect x="66.0" y="156.0" width="294.0" height="130.0" fill="#f0f4f8" />
+    <rect x="360.0" y="156.0" width="294.0" height="130.0" fill="#f8fafc" />
+    <rect x="66.0" y="26.0" width="588.0" height="260.0" fill="none" stroke="#cbd5e1" stroke-width="1.2" />
+    <line x1="360.0" y1="26.0" x2="360.0" y2="286.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+    <line x1="66.0" y1="156.0" x2="654.0" y2="156.0" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3" />
+    <text x="76.0" y="42.0" font-size="11" font-weight="bold" fill="#2d6a4f">Quick Wins</text>
+    <text x="76.0" y="54.0" font-size="8.5" fill="#4a5568">High Impact / Low Effort</text>
+    <text x="370.0" y="42.0" font-size="11" font-weight="bold" fill="#b8860b">Strategic Bets</text>
+    <text x="370.0" y="54.0" font-size="8.5" fill="#4a5568">High Impact / High Effort</text>
+    <text x="76.0" y="172.0" font-size="11" font-weight="bold" fill="#1e3a5f">Fill-Ins</text>
+    <text x="76.0" y="184.0" font-size="8.5" fill="#4a5568">Low Impact / Low Effort</text>
+    <text x="370.0" y="172.0" font-size="11" font-weight="bold" fill="#6b7280">Low Priority</text>
+    <text x="370.0" y="184.0" font-size="8.5" fill="#6b7280">Low Impact / High Effort</text>
+    <text x="66.0" y="304.0" font-size="9.5" fill="#4a5568">Low Effort</text>
+    <text x="360.0" y="320.0" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a5f">Implementation Effort</text>
+    <text x="654.0" y="304.0" font-size="9.5" text-anchor="end" fill="#4a5568">High Effort</text>
+    <text x="18" y="156.0" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a5f" transform="rotate(-90 18 156.0)">Expected Impact</text>
+    <text x="58.0" y="38.0" font-size="9" text-anchor="end" fill="#4a5568">High</text>
+    <text x="58.0" y="282.0" font-size="9" text-anchor="end" fill="#4a5568">Low</text>
+    <circle cx="207.1" cy="70.0" r="11" fill="#c53030" stroke="#ffffff" stroke-width="1.5" />
+    <text x="207.1" y="74.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+    <circle cx="231.1" cy="70.0" r="11" fill="#c53030" stroke="#ffffff" stroke-width="1.5" />
+    <text x="231.1" y="74.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+    <circle cx="183.1" cy="93.6" r="11" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <text x="183.1" y="97.6" font-size="10" font-weight="bold" text-anchor="middle" fill="#111827">3</text>
+    <circle cx="430.6" cy="93.6" r="11" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <text x="430.6" y="97.6" font-size="10" font-weight="bold" text-anchor="middle" fill="#111827">4</text>
+    <circle cx="454.6" cy="93.6" r="11" fill="#d4740e" stroke="#ffffff" stroke-width="1.5" />
+    <text x="454.6" y="97.6" font-size="10" font-weight="bold" text-anchor="middle" fill="#111827">5</text>
+    <circle cx="442.3" cy="133.2" r="11" fill="#1e3a5f" stroke="#ffffff" stroke-width="1.5" />
+    <text x="442.3" y="137.2" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">6</text>
+    <circle cx="207.1" cy="200.0" r="11" fill="#1e3a5f" stroke="#ffffff" stroke-width="1.5" />
+    <text x="207.1" y="204.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">7</text>
+    <circle cx="231.1" cy="200.0" r="11" fill="#1e3a5f" stroke="#ffffff" stroke-width="1.5" />
+    <text x="231.1" y="204.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">8</text>
+    <circle cx="430.6" cy="200.0" r="11" fill="#1e3a5f" stroke="#ffffff" stroke-width="1.5" />
+    <text x="430.6" y="204.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">9</text>
+    <circle cx="489.4" cy="200.0" r="11" fill="#1e3a5f" stroke="#ffffff" stroke-width="1.5" />
+    <text x="489.4" y="204.0" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">10</text>
+  </svg>
+  <ol class="quadrant-legend">
+    <li><span class="quadrant-num" style="background: #c53030; color: #ffffff;">1</span>Cross-domain duplicate indexation between pokemoncalculator.site and pokemoncalculator.... (Critical)<span class="quadrant-tag">Quick Wins</span></li>
+    <li><span class="quadrant-num" style="background: #c53030; color: #ffffff;">2</span>Relative URLs in &lt;link rel=&quot;canonical&quot;&gt; and og:url across all 24 pages (Critical)<span class="quadrant-tag">Quick Wins</span></li>
+    <li><span class="quadrant-num" style="background: #d4740e; color: #111827;">3</span>Cache-Control: no-store sent on all public pages due to unconditional session_start() (High)<span class="quadrant-tag">Quick Wins</span></li>
+    <li><span class="quadrant-num" style="background: #d4740e; color: #111827;">4</span>5 of 6 blog strategy guides are thin (&lt; 300 words) (High)<span class="quadrant-tag">Strategic Bets</span></li>
+    <li><span class="quadrant-num" style="background: #d4740e; color: #111827;">5</span>Massive HTML document payloads (362 KB to 743 KB) and 1,026-option &lt;select&gt; DOM bloat o... (High)<span class="quadrant-tag">Strategic Bets</span></li>
+    <li><span class="quadrant-num" style="background: #1e3a5f; color: #ffffff;">6</span>Configure 301 redirects from pokemoncalculator.online/* to https://pokemoncalculator.si...<span class="quadrant-tag">Strategic Bets</span></li>
+    <li><span class="quadrant-num" style="background: #1e3a5f; color: #ffffff;">7</span>Cross-page tool count contradiction (20+ vs 16+ vs 8 tools) (Medium)<span class="quadrant-tag">Fill-Ins</span></li>
+    <li><span class="quadrant-num" style="background: #1e3a5f; color: #ffffff;">8</span>Duplicate title, description, and H1 on /blog?cat=gameplay-guides (Medium)<span class="quadrant-tag">Fill-Ins</span></li>
+    <li><span class="quadrant-num" style="background: #1e3a5f; color: #ffffff;">9</span>Missing E-E-A-T author bios, credentials, and editorial review attribution on blog posts (Medium)<span class="quadrant-tag">Low Priority</span></li>
+    <li><span class="quadrant-num" style="background: #1e3a5f; color: #ffffff;">10</span>Apply length-calibrated titles (&lt;=60 chars) and meta descriptions from fixes/04-titles-...<span class="quadrant-tag">Low Priority</span></li>
+  </ol>
+  <div class="chart-caption">Effort vs. Impact Prioritization Quadrant (numbered markers correspond to the legend above).</div>
+</div>
+
+  <div class="highlight">
+    <strong>Key Findings &amp; Priority Issues:</strong>
+    <ol>
+      <li>Critical/High: Every page emits a relative &lt;link rel=&quot;canonical&quot; href=&quot;/...&quot;&gt; and relative og:url because controllers pass home_url() with an empty BASE_URL, while robots.txt declares a relative Sitemap: /sitemap.xml.</li>
+      <li>Critical/High: Live Google SERP grounding reveals duplicate sites indexed simultaneously at pokemoncalculator.site and pokemoncalculator.online/en/ without a cross-domain 301 redirect, splitting entity authority and causing self-cannibalization.</li>
+      <li>High: All 8 calculator pages inject a hardcoded, unverified AggregateRating (ratingValue: 4.9, ratingCount: 1240) inside SoftwareApplication JSON-LD without an on-page review system, risking a Google structured data manual action.</li>
+      <li>High: Default OpenGraph/Twitter image (/assets/img/og-banner.png) and Organization.logo / Article.image return HTTP 404 across all 24 pages because public/assets/img/ is missing.</li>
+      <li>High: Calculator HTML responses are 362 KB to 743 KB (with 1,026-option &lt;select&gt; elements and up to 3,106 DOM nodes) and unconditional session_start() sends Cache-Control: no-store on every public page, blocking bfcache and CDN caching.</li>
+    </ol>
+  </div>
+
+  <div class="success-box">
+    <strong>Quick Wins:</strong>
+    <ol>
+      <li>Update SEO::renderHead() in app/core/SEO.php to normalize canonical and og:url via pkm_absolute_url(), and update config/routes.php so robots.txt outputs Sitemap: https://pokemoncalculator.site/sitemap.xml.</li>
+      <li>Remove the hardcoded AggregateRating block and bare-domain social sameAs links (twitter.com, discord.gg, youtube.com) from SEO::renderJsonLd() in app/core/SEO.php.</li>
+      <li>Create and deploy public/assets/img/og-banner.png (1200x630) so og:image, twitter:image, Organization.logo, and Article.image resolve with HTTP 200 across all 24 pages.</li>
+      <li>Add the missing &lt;h1&gt; heading to app/tools/damage-calculator.php and fix homepage &#x27;Latest Tips &amp; Guides&#x27; links in views/home/index.php so they link to actual /blog/{slug} posts instead of &#x27;/&#x27;.</li>
+      <li>Restrict session_start() in config/config.php to /admin and POST routes so public GET pages stop sending Cache-Control: no-store and become eligible for browser bfcache.</li>
+    </ol>
+  </div>
+
+</div>
+
+<!-- ======================================================= 2. AUDIT CATEGORIES === -->
+<div class="section" id="sec-2">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>2. Audit Categories</h2></div>
+    </div>
+  </div>
+
+<div class="svg-chart-wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 88" width="100%" role="img" aria-label="Findings Severity Distribution">
+    <text x="12" y="16" font-size="11" font-weight="bold" fill="#1e3a5f">Findings Severity Distribution</text>
+    <text x="668" y="16" font-size="10" font-weight="bold" text-anchor="end" fill="#4a5568">Total: 23</text>
+    <rect x="12.0" y="26.0" width="656.0" height="24.0" rx="5" fill="#e2e8f0" />
+    <rect x="12.0" y="26.0" width="57.0" height="24.0" rx="2" fill="#c53030" />
+    <text x="40.5" y="41.5" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+    <rect x="69.0" y="26.0" width="256.7" height="24.0" rx="2" fill="#d4740e" />
+    <text x="197.4" y="41.5" font-size="10" font-weight="bold" text-anchor="middle" fill="#111827">9</text>
+    <rect x="325.7" y="26.0" width="256.7" height="24.0" rx="2" fill="#1e3a5f" />
+    <text x="454.1" y="41.5" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">9</text>
+    <rect x="582.4" y="26.0" width="57.0" height="24.0" rx="2" fill="#2d6a4f" />
+    <text x="611.0" y="41.5" font-size="10" font-weight="bold" text-anchor="middle" fill="#ffffff">2</text>
+    <rect x="639.5" y="26.0" width="28.5" height="24.0" rx="2" fill="#94a3b8" />
+    <rect x="12.0" y="64" width="9" height="9" rx="2" fill="#c53030" />
+    <text x="25.0" y="72" font-size="9.5" fill="#334155">Critical: <tspan font-weight="bold" fill="#0f172a">2</tspan></text>
+    <rect x="121.3" y="64" width="9" height="9" rx="2" fill="#d4740e" />
+    <text x="134.3" y="72" font-size="9.5" fill="#334155">High: <tspan font-weight="bold" fill="#0f172a">9</tspan></text>
+    <rect x="230.7" y="64" width="9" height="9" rx="2" fill="#1e3a5f" />
+    <text x="243.7" y="72" font-size="9.5" fill="#334155">Medium: <tspan font-weight="bold" fill="#0f172a">9</tspan></text>
+    <rect x="340.0" y="64" width="9" height="9" rx="2" fill="#2d6a4f" />
+    <text x="353.0" y="72" font-size="9.5" fill="#334155">Low: <tspan font-weight="bold" fill="#0f172a">2</tspan></text>
+    <rect x="449.3" y="64" width="9" height="9" rx="2" fill="#94a3b8" />
+    <text x="462.3" y="72" font-size="9.5" fill="#334155">Info: <tspan font-weight="bold" fill="#0f172a">1</tspan></text>
+    <rect x="558.7" y="64" width="9" height="9" rx="2" fill="#1a1a2e" />
+    <text x="571.7" y="72" font-size="9.5" fill="#334155">Total: <tspan font-weight="bold" fill="#0f172a">23</tspan></text>
+  </svg>
+  <div class="chart-caption">Findings Severity Distribution across all audited categories.</div>
+</div>
+
+  <div class="category-block" data-category="technical-seo">
+  <h3>2.1 Technical SEO</h3>
+  <p><strong>Score:</strong> <span class="status-warn">64/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>All 24 crawled internal URLs return HTTP 200 OK with 0 broken internal links.</li>
+    <li>Dynamic XML sitemap (/sitemap.xml) is well-formed XML with 23 URLs and X-Robots-Tag: noindex, follow.</li>
+    <li>Legacy WordPress calculator slugs (/cp-calculator, /iv-calculator, /damage-calculator, etc.) have 301 redirect rules in config/routes.php.</li>
+    <li>Security headers X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin, and Permissions-Policy are present.</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item critical finding-item" data-severity="critical" data-category="technical-seo">
+    <h4>Relative URLs in &lt;link rel=&quot;canonical&quot;&gt; and og:url across all 24 pages <span class="status-fail">Critical</span> <span class="effort">Effort: Low</span></h4>
+    <p>Every crawled page outputs a relative canonical path (e.g. &lt;link rel=&quot;canonical&quot; href=&quot;/&quot;&gt; on homepage, href=&quot;/pokemon-go-cp-calculator&quot; on tools, href=&quot;/blog&quot; on blog) and relative og:url because controllers pass home_url() while BASE_URL is empty when APP_URL is unset.</p>
+    <p><strong>Recommendation:</strong> In app/core/SEO.php, wrap $data[&#x27;canonical&#x27;] in pkm_absolute_url() whenever it does not start with http:// or https://, and set APP_URL=https://pokemoncalculator.site in production .env.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-technical-seo-1-relative-urls-in-link-re" data-title="Relative URLs in &lt;link rel=&quot;canonical&quot;&gt; and og:url across all 24 pages" data-severity="Critical" data-category-label="Technical SEO"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item critical finding-item" data-severity="critical" data-category="technical-seo">
+    <h4>Cross-domain duplicate indexation between pokemoncalculator.site and pokemoncalculator.online <span class="status-fail">Critical</span> <span class="effort">Effort: Low</span></h4>
+    <p>Live Google SERP grounding confirms both https://pokemoncalculator.site and https://pokemoncalculator.online/en/ are indexed with identical homepage and tool content, while codebase fallbacks mix both domains (database.sql uses pokemoncalculator.site; Helpers.php line 50 and data/seed.sql use pokemoncalculator.online).</p>
+    <p><strong>Recommendation:</strong> Configure a 301 redirect at the edge/DNS level from pokemoncalculator.online/* to https://pokemoncalculator.site/* and unify all fallback hostnames in app/core/Helpers.php and database settings.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-technical-seo-2-cross-domain-duplicate-i" data-title="Cross-domain duplicate indexation between pokemoncalculator.site and pokemoncalculator.online" data-severity="Critical" data-category-label="Technical SEO"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item high finding-item" data-severity="high" data-category="technical-seo">
+    <h4>Relative Sitemap directive in /robots.txt fails strict validator <span class="status-fail">High</span> <span class="effort">Effort: Low</span></h4>
+    <p>config/routes.php line 95 outputs &#x27;Sitemap: /sitemap.xml&#x27; using home_url(&#x27;sitemap.xml&#x27;). Per the Sitemaps protocol and sitemap_discovery.py, robots.txt Sitemap directives must be absolute URLs.</p>
+    <p><strong>Recommendation:</strong> Replace home_url(&#x27;sitemap.xml&#x27;) with pkm_absolute_url(&#x27;sitemap.xml&#x27;) in config/routes.php line 95.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-technical-seo-3-relative-sitemap-directi" data-title="Relative Sitemap directive in /robots.txt fails strict validator" data-severity="High" data-category-label="Technical SEO"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item high finding-item" data-severity="high" data-category="technical-seo">
+    <h4>Orphan canonical pages (/about-us, /contact-us, /terms-and-conditions) &amp; alias mismatch <span class="status-fail">High</span> <span class="effort">Effort: Low</span></h4>
+    <p>Navigation and footer link to /about (200 OK, canonical=/about-us), /contact (200 OK, canonical=/contact-us), and /terms-of-service (301 redirect to /terms-and-conditions). As a result, /about-us, /contact-us, and /terms-and-conditions in sitemap.xml have 0 direct internal links (orphan_urls in crawl-summary.json).</p>
+    <p><strong>Recommendation:</strong> Update header/footer links in views/partials/header.php and views/partials/footer.php to point directly to the canonical slugs (/about-us, /contact-us, /terms-and-conditions) and convert /about and /contact in config/routes.php to 301 redirects.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-technical-seo-4-orphan-canonical-pages-a" data-title="Orphan canonical pages (/about-us, /contact-us, /terms-and-conditions) &amp; alias mismatch" data-severity="High" data-category-label="Technical SEO"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item low finding-item" data-severity="low" data-category="technical-seo">
+    <h4>Placeholder Google Search Console verification tag in &lt;head&gt; <span class="status-pass">Low</span> <span class="effort">Effort: Low</span></h4>
+    <p>settings.custom_header_code injects &lt;meta name=&quot;google-site-verification&quot; content=&quot;test-gsc-verification-code-xyz&quot; /&gt; on every page, and indexing_logs shows 4 failed GSC API calls (HTTP 401 Auth Error).</p>
+    <p><strong>Recommendation:</strong> Replace test-gsc-verification-code-xyz in Admin Settings with the real Google Search Console verification token or verify via DNS TXT record.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-technical-seo-5-placeholder-google-searc" data-title="Placeholder Google Search Console verification tag in &lt;head&gt;" data-severity="Low" data-category-label="Technical SEO"> <span>Mark resolved</span></label>
+  </div>
+  <hr class="divider">
+  </div>
+  <div class="category-block" data-category="content-quality">
+  <h3>2.2 Content Quality</h3>
+  <p><strong>Score:</strong> <span class="status-warn">68/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Zero AI-filler phrasing detected by content_quality.py on homepage (overall_quality: 95/100, ai_pattern_score: 0).</li>
+    <li>Core calculator pages include detailed mathematical formulas (CPM curve, CP floor truncation, BCR capture equation, 16-step Gen 9 damage formula) with 1,577 to 2,043 words on 5 tools.</li>
+    <li>Comprehensive About Us (704 words), Privacy Policy (781 words), Cookie Policy (557 words), and Terms (551 words) pages.</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item high finding-item" data-severity="high" data-category="content-quality">
+    <h4>5 of 6 blog strategy guides are thin (&lt; 300 words) <span class="status-fail">High</span> <span class="effort">Effort: Medium</span></h4>
+    <p>crawl_site.py flagged 5 of 6 blog articles under 300 words: /blog/pokemon-damage-calculator-vgc-guide (245w), /blog/pokemon-go-catch-rate-mechanics (245w), /blog/pokemon-go-evolution-cp-guide (247w), /blog/stardust-power-up-efficiency-guide (259w), and /blog/pokemon-speed-tiers-vgc-guide (263w). The 6th post (/blog/pokemon-go-iv-chart-guide) is 307 words.</p>
+    <p><strong>Recommendation:</strong> Expand all 6 blog guides to 1,200-1,800 words with worked calculation examples, encounter IV floor tables, level breakpoint matrices, and contextual internal links to the matching calculators.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-content-quality-1-5-of-6-blog-strategy-gui" data-title="5 of 6 blog strategy guides are thin (&lt; 300 words)" data-severity="High" data-category-label="Content Quality"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="content-quality">
+    <h4>Missing E-E-A-T author bios, credentials, and editorial review attribution on blog posts <span class="status-warn">Medium</span> <span class="effort">Effort: Medium</span></h4>
+    <p>Blog posts attribute authorship to generic username &#x27;admin&#x27; (or fallback &#x27;Pokemon Hub Meta Team&#x27;) without author profile pages, competitive credentials, or Game Master version citations.</p>
+    <p><strong>Recommendation:</strong> Add an editorial author card with competitive Pokemon GO / VGC credentials, link to /about-us methodology, and display the verified Game Master / Regulation version date on every guide and calculator.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-content-quality-2-missing-e-e-a-t-author-b" data-title="Missing E-E-A-T author bios, credentials, and editorial review attribution on blog posts" data-severity="Medium" data-category-label="Content Quality"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="content-quality">
+    <h4>Cross-page tool count contradiction (20+ vs 16+ vs 8 tools) <span class="status-warn">Medium</span> <span class="effort">Effort: Low</span></h4>
+    <p>Homepage hero claims &#x27;20+ Calculator Tools&#x27; and &#x27;2M+ Trainers Helped&#x27; (views/home/index.php), README.md claims both &#x27;16+ calculators&#x27; and &#x27;8 Pokemon Calculators&#x27;, while /calculators and the database actually list 8 calculators plus 1 Type Chart (9 tools total).</p>
+    <p><strong>Recommendation:</strong> Align tool count claims across views/home/index.php, views/pages/show.php, and README.md to the verified count (8 calculators + interactive Type Chart).</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-content-quality-3-cross-page-tool-count-co" data-title="Cross-page tool count contradiction (20+ vs 16+ vs 8 tools)" data-severity="Medium" data-category-label="Content Quality"> <span>Mark resolved</span></label>
+  </div>
+  <hr class="divider">
+  </div>
+  <div class="category-block" data-category="on-page-seo">
+  <h3>2.3 On-Page SEO</h3>
+  <p><strong>Score:</strong> <span class="status-warn">66/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Zero templated/boilerplate title-echo metadata across all 24 pages (metadata_template.py templated_count: 0).</li>
+    <li>Every page has a unique &lt;title&gt; and &lt;meta name=&quot;description&quot;&gt; (except the /blog?cat=gameplay-guides parameter view).</li>
+    <li>Proper semantic heading hierarchy on 22 of 24 pages with zero heading-level skips on tool pages.</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item high finding-item" data-severity="high" data-category="on-page-seo">
+    <h4>Missing &lt;h1&gt; heading on /pokemon-damage-calculator <span class="status-fail">High</span> <span class="effort">Effort: Low</span></h4>
+    <p>page_checks.py flagged h1_count: 0 on /pokemon-damage-calculator. While the other 7 calculators include an &lt;h1&gt;, app/tools/damage-calculator.php renders its title without an &lt;h1&gt; tag.</p>
+    <p><strong>Recommendation:</strong> Add a descriptive &lt;h1&gt; (&#x27;Pokemon Battle Damage Calculator — Gen 1–9 &amp; VGC&#x27;) at the top of app/tools/damage-calculator.php.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-on-page-seo-1-missing-h1-heading-on-po" data-title="Missing &lt;h1&gt; heading on /pokemon-damage-calculator" data-severity="High" data-category-label="On-Page SEO"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item high finding-item" data-severity="high" data-category="on-page-seo">
+    <h4>Homepage &#x27;Latest Tips &amp; Guides&#x27; cards use generic &#x27;Read More&#x27; anchors linking to &#x27;/&#x27; <span class="status-fail">High</span> <span class="effort">Effort: Low</span></h4>
+    <p>page_checks.py caught 3 generic &#x27;Read More&#x27; links on the homepage (views/home/index.php) that all point to href=&quot;/&quot; instead of the actual blog articles in the database, wasting homepage link equity and starving blog posts of internal links (least_linked_pages have only 2 inlinks).</p>
+    <p><strong>Recommendation:</strong> Update views/home/index.php to dynamically render the latest published posts from the posts table with descriptive anchor text linking to /blog/{slug}.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-on-page-seo-2-homepage-latest-tips-gui" data-title="Homepage &#x27;Latest Tips &amp; Guides&#x27; cards use generic &#x27;Read More&#x27; anchors linking to &#x27;/&#x27;" data-severity="High" data-category-label="On-Page SEO"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="on-page-seo">
+    <h4>Title tags exceed 60 characters on 13 of 24 pages (up to 86 chars) <span class="status-warn">Medium</span> <span class="effort">Effort: Low</span></h4>
+    <p>SEO::renderHead() appends &#x27; — Pokemon Calculator Hub&#x27; (25 chars) to titles that do not already contain &#x27;—&#x27; or &#x27;|&#x27;, pushing all 6 blog post titles to 74–86 chars and 6 calculator/hub titles to 62–75 chars. Additionally, live Google SERPs for pokemoncalculator.site show UTF-8 mojibake (&#x27;â€”&#x27;) in titles.</p>
+    <p><strong>Recommendation:</strong> Apply the length-calibrated titles in fixes/04-titles-and-descriptions.csv and update SEO::renderHead() to only append the brand suffix when mb_strlen($rawTitle) &lt;= 38.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-on-page-seo-3-title-tags-exceed-60-cha" data-title="Title tags exceed 60 characters on 13 of 24 pages (up to 86 chars)" data-severity="Medium" data-category-label="On-Page SEO"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="on-page-seo">
+    <h4>Duplicate title, description, and H1 on /blog?cat=gameplay-guides <span class="status-warn">Medium</span> <span class="effort">Effort: Low</span></h4>
+    <p>crawl_site.py flagged duplicate title, meta description, and H1 (&#x27;Latest Tips &amp; Guides&#x27;) between /blog and /blog?cat=gameplay-guides.</p>
+    <p><strong>Recommendation:</strong> In app/blog/BlogController.php, prepend the active category name (e.g. &#x27;Guides &amp; Strategy — Pokemon Blog&#x27;) to title, H1, and meta description when ?cat= is present, or add rel=&quot;nofollow&quot; on filter pills if canonicalized to /blog.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-on-page-seo-4-duplicate-title-descript" data-title="Duplicate title, description, and H1 on /blog?cat=gameplay-guides" data-severity="Medium" data-category-label="On-Page SEO"> <span>Mark resolved</span></label>
+  </div>
+  <hr class="divider">
+  </div>
+  <div class="category-block" data-category="schema-structured-data">
+  <h3>2.4 Schema / Structured Data</h3>
+  <p><strong>Score:</strong> <span class="status-warn">58/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>100% of JSON-LD blocks parse as valid JSON with zero syntax errors.</li>
+    <li>WebSite schema includes alternateName array and SearchAction targeting /calculators?q={search_term_string}.</li>
+    <li>BreadcrumbList schema is present on all 24 pages.</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item high finding-item" data-severity="high" data-category="schema-structured-data">
+    <h4>Hardcoded unverified AggregateRating (4.9 / 1,240 reviews) on all 8 calculators <span class="status-fail">High</span> <span class="effort">Effort: Low</span></h4>
+    <p>app/core/SEO.php lines 196-202 inject an identical hardcoded AggregateRating (ratingValue: &#x27;4.9&#x27;, ratingCount: &#x27;1240&#x27;) into SoftwareApplication JSON-LD on every calculator page without any user rating mechanism or visible review count on the page. This violates Google&#x27;s Structured Data Guidelines and risks a manual action.</p>
+    <p><strong>Recommendation:</strong> Remove the hardcoded aggregateRating property from SoftwareApplication in app/core/SEO.php (see fixes/02-software-schema.jsonld) until genuine, visible user ratings are collected and stored per tool.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-schema-structured-data-1-hardcoded-unverified-agg" data-title="Hardcoded unverified AggregateRating (4.9 / 1,240 reviews) on all 8 calculators" data-severity="High" data-category-label="Schema / Structured Data"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="schema-structured-data">
+    <h4>Organization sameAs array contains bare social media root domains <span class="status-warn">Medium</span> <span class="effort">Effort: Low</span></h4>
+    <p>Organization JSON-LD outputs sameAs: [&#x27;https://twitter.com&#x27;, &#x27;https://discord.gg&#x27;, &#x27;https://github.com/laheef/pokemoncalculators&#x27;, &#x27;https://youtube.com&#x27;] because default settings store root platform URLs rather than brand profile URLs.</p>
+    <p><strong>Recommendation:</strong> Filter out bare root domains in SEO::renderJsonLd() and clear placeholder social URLs in the settings table so only verified brand profile URLs (e.g. GitHub repo) are emitted.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-schema-structured-data-2-organization-sameas-arra" data-title="Organization sameAs array contains bare social media root domains" data-severity="Medium" data-category-label="Schema / Structured Data"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item low finding-item" data-severity="low" data-category="schema-structured-data">
+    <h4>FAQPage schema emitted on /pokemon-go-cp-calculator and /contact <span class="status-partial">Info</span> <span class="effort">Effort: Low</span></h4>
+    <p>Google retired FAQPage SERP rich results for all sites on May 7, 2026. Additionally, on /pokemon-go-cp-calculator, the 3 hardcoded JSON-LD FAQ items in SEO.php differ from the visible FAQ items rendered in app/tools/cp-calculator.php.</p>
+    <p><strong>Recommendation:</strong> Keep visible on-page FAQs for user and AI citability value; if retaining FAQPage JSON-LD, synchronize it with the exact visible FAQ text on each calculator page rather than a hardcoded array in SEO.php.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-schema-structured-data-3-faqpage-schema-emitted-o" data-title="FAQPage schema emitted on /pokemon-go-cp-calculator and /contact" data-severity="Info" data-category-label="Schema / Structured Data"> <span>Mark resolved</span></label>
+  </div>
+  <hr class="divider">
+  </div>
+  <div class="category-block" data-category="performance-cwv">
+  <h3>2.5 Performance (CWV)</h3>
+  <p><strong>Score:</strong> <span class="status-warn">55/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>Zero external JavaScript frameworks (vanilla JS only; no React/Vue hydration overhead).</li>
+    <li>Synchronous inline anti-flash theme script prevents dark/light mode layout flash.</li>
+    <li>Google Fonts preconnect tags are present in &lt;head&gt;.</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item high finding-item" data-severity="high" data-category="performance-cwv">
+    <h4>Cache-Control: no-store sent on all public pages due to unconditional session_start() <span class="status-fail">High</span> <span class="effort">Effort: Low</span></h4>
+    <p>preload_check.py flagged cache_control_no_store: true on http://localhost:8000/. Because config/config.php calls session_start() on every request, PHP sends &#x27;Cache-Control: no-store, no-cache, must-revalidate&#x27; on all 24 public pages, disqualifying the site from browser bfcache and CDN edge caching.</p>
+    <p><strong>Recommendation:</strong> Only call session_start() when the request URI starts with /admin or is a POST request, and send &#x27;Cache-Control: public, max-age=300, stale-while-revalidate=3600&#x27; on public GET pages.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-performance-cwv-1-cache-control-no-store-s" data-title="Cache-Control: no-store sent on all public pages due to unconditional session_start()" data-severity="High" data-category-label="Performance (CWV)"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item high finding-item" data-severity="high" data-category="performance-cwv">
+    <h4>Massive HTML document payloads (362 KB to 743 KB) and 1,026-option &lt;select&gt; DOM bloat on calculators <span class="status-fail">High</span> <span class="effort">Effort: Medium</span></h4>
+    <p>page_checks.py measured HTML sizes of 743 KB (/pokemon-go-evolution-cp-calculator), 695 KB (/pokemon-go-stat-calculator), 503 KB (/pokemon-go-iv-calculator), and 498 KB (/pokemon-damage-calculator with 3,106 DOM nodes) because get_pokemon_data() inlines the full 1,025-species JSON and renders 1,026 &lt;option&gt; nodes per &lt;select&gt;.</p>
+    <p><strong>Recommendation:</strong> Fetch /public/data/pkm-pokemon-data.json asynchronously (cached in browser/HTTP cache) instead of inlining 350+ KB of JSON into every calculator HTML response, and populate &lt;select&gt; options lazily or via lightweight autocomplete.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-performance-cwv-2-massive-html-document-pa" data-title="Massive HTML document payloads (362 KB to 743 KB) and 1,026-option &lt;select&gt; DOM bloat on calculators" data-severity="High" data-category-label="Performance (CWV)"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="performance-cwv">
+    <h4>Missing Speculation Rules and LCP resource hints (preload_check score: 25/100) <span class="status-warn">Medium</span> <span class="effort">Effort: Low</span></h4>
+    <p>No &lt;script type=&quot;speculationrules&quot;&gt; block is present for instant prefetch/prerender of calculator routes, and all 7 CSS files load synchronously on every page regardless of template.</p>
+    <p><strong>Recommendation:</strong> Add a speculationrules script in views/layouts/main.php to prefetch calculator URLs on hover/moderate eagerness, and load page-specific CSS (home.css, type-chart.css, pages.css) conditionally.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-performance-cwv-3-missing-speculation-rule" data-title="Missing Speculation Rules and LCP resource hints (preload_check score: 25/100)" data-severity="Medium" data-category-label="Performance (CWV)"> <span>Mark resolved</span></label>
+  </div>
+  <hr class="divider">
+  </div>
+  <div class="category-block" data-category="ai-search-readiness">
+  <h3>2.6 AI Search Readiness</h3>
+  <p><strong>Score:</strong> <span class="status-warn">60/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>All 13 major AI and search crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended, CCBot) are permitted in robots.txt.</li>
+    <li>High-citability mathematical formulas and deterministic tables (CPM multipliers, CP formula, catch rate equation, Gen 9 damage formula) are rendered in server-side HTML without requiring JS execution.</li>
+    <li>Non-existent URLs return a clean HTTP 404 status (no soft-404 catch-all).</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="ai-search-readiness">
+    <h4>Missing /llms.txt and /llms-full.txt discovery files (HTTP 404) <span class="status-warn">Medium</span> <span class="effort">Effort: Low</span></h4>
+    <p>agentic_check.py confirmed http://localhost:8000/llms.txt and /llms-full.txt return HTTP 404 (23.5 KB HTML error page).</p>
+    <p><strong>Recommendation:</strong> Deploy fixes/03-robots-or-llms.txt to public/llms.txt so LLM agents and AI search crawlers have a clean Markdown index of all 8 calculators, formulas, and guides.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-ai-search-readiness-1-missing-llms-txt-and-llm" data-title="Missing /llms.txt and /llms-full.txt discovery files (HTTP 404)" data-severity="Medium" data-category-label="AI Search Readiness"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="ai-search-readiness">
+    <h4>robots.txt lacks Content-Signal policy and blocks /api/ endpoints <span class="status-warn">Medium</span> <span class="effort">Effort: Low</span></h4>
+    <p>robots.txt has no Content-Signal directive and includes &#x27;Disallow: /api/&#x27;, preventing AI agents from calling stateless calculation endpoints (/api/pokemon, /api/calc/catch-rate).</p>
+    <p><strong>Recommendation:</strong> Add &#x27;Content-Signal: search=yes, ai-input=yes, ai-train=no&#x27; to robots.txt and allow read-only public calculation endpoints or document them in /.well-known/ai-catalog.json.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-ai-search-readiness-2-robots-txt-lacks-content" data-title="robots.txt lacks Content-Signal policy and blocks /api/ endpoints" data-severity="Medium" data-category-label="AI Search Readiness"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item low finding-item" data-severity="low" data-category="ai-search-readiness">
+    <h4>3 links on homepage lack accessible text for AI/screen-reader agents <span class="status-pass">Low</span> <span class="effort">Effort: Low</span></h4>
+    <p>page_checks.py flagged 3 links to &#x27;/&#x27; without accessible text or aria-label, degrading accessibility tree parsing for browsing agents.</p>
+    <p><strong>Recommendation:</strong> Add descriptive aria-label or visible text to all icon-only links in header/footer/home templates.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-ai-search-readiness-3-3-links-on-homepage-lack" data-title="3 links on homepage lack accessible text for AI/screen-reader agents" data-severity="Low" data-category-label="AI Search Readiness"> <span>Mark resolved</span></label>
+  </div>
+  <hr class="divider">
+  </div>
+  <div class="category-block" data-category="images">
+  <h3>2.7 Images</h3>
+  <p><strong>Score:</strong> <span class="status-warn">52/100</span></p>
+  <h4>What Works</h4>
+  <ul>
+    <li>All 10 Pokemon spotlight/generation images on the homepage have descriptive alt attributes.</li>
+    <li>Inline SVG icons are used for calculator badges and UI controls, keeping icon requests at zero.</li>
+  </ul>
+  <h4>Findings</h4>
+  <div class="action-item high finding-item" data-severity="high" data-category="images">
+    <h4>Default OpenGraph &amp; Schema image (/assets/img/og-banner.png) returns HTTP 404 on all 24 pages <span class="status-fail">High</span> <span class="effort">Effort: Low</span></h4>
+    <p>Every page references /assets/img/og-banner.png in og:image, twitter:image, Organization.logo, and Article.image, and settings.default_og_image references /assets/img/og-default.png, but public/assets/img/ does not exist (HTTP 404).</p>
+    <p><strong>Recommendation:</strong> Create public/assets/img/og-banner.png (1200x630 PNG/WebP) and tool-specific OG preview cards so social shares, Google Discover, and Organization/Article schema validate cleanly.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-images-1-default-opengraph-schema" data-title="Default OpenGraph &amp; Schema image (/assets/img/og-banner.png) returns HTTP 404 on all 24 pages" data-severity="High" data-category-label="Images"> <span>Mark resolved</span></label>
+  </div>
+  <div class="action-item medium finding-item" data-severity="medium" data-category="images">
+    <h4>Missing width/height attributes on 10 homepage images and missing alt text on 18 calculator sprite images <span class="status-warn">Medium</span> <span class="effort">Effort: Low</span></h4>
+    <p>page_checks.py flagged 10 of 10 images on / missing explicit width and height attributes (causing CLS risk), and crawl_site.py found 18 sprite preview &lt;img&gt; elements across the 8 calculators missing alt attributes.</p>
+    <p><strong>Recommendation:</strong> Add explicit width=&quot;96&quot; height=&quot;96&quot; and descriptive alt attributes (e.g. alt=&quot;Selected Pokemon sprite&quot;) to all &lt;img&gt; elements in views/home/index.php and app/tools/*.php.</p>
+    <label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="finding-images-2-missing-width-height-att" data-title="Missing width/height attributes on 10 homepage images and missing alt text on 18 calculator sprite images" data-severity="Medium" data-category-label="Images"> <span>Mark resolved</span></label>
+  </div>
+  <hr class="divider">
+  </div>
+  <p class="wb-empty-state wb-hidden no-print" data-wb-empty role="status">No matching findings for the active filter.</p>
+</div>
+
+<!-- ======================================================= 3. KEYWORD OPPORTUNITIES === -->
+<div class="section" id="sec-3">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>3. Keyword Opportunities</h2></div>
+    </div>
+  </div>
+  <div class="highlight"><strong>Data Source:</strong> WebSearch (zero-paid-tool fallback) - Monthly search volume, numeric keyword difficulty, and numeric rank positions are unmeasured without GSC or a paid keyword API (DataForSEO/Ahrefs/Semrush) and are strictly set to null.</div>
+<div class="svg-chart-wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 118" width="100%" role="img" aria-label="Keyword Opportunity &amp; Intent Mix">
+    <text x="668" y="14" font-size="9.5" text-anchor="end" fill="#6b7280">16 Target Keywords</text>
+    <text x="12" y="14.0" font-size="10.5" font-weight="bold" fill="#1e3a5f">Opportunity Priority</text>
+    <rect x="12.0" y="20.0" width="656.0" height="18.0" rx="4" fill="#e2e8f0" />
+    <rect x="12.0" y="20.0" width="615.0" height="18.0" rx="2" fill="#2d6a4f" />
+    <text x="319.5" y="32.5" font-size="9" font-weight="bold" text-anchor="middle" fill="#ffffff">15</text>
+    <rect x="627.0" y="20.0" width="41.0" height="18.0" rx="2" fill="#d4740e" />
+    <text x="647.5" y="32.5" font-size="9" font-weight="bold" text-anchor="middle" fill="#111827">1</text>
+    <rect x="12.0" y="45.0" width="8" height="8" rx="2" fill="#2d6a4f" />
+    <text x="23.0" y="52.0" font-size="9" fill="#334155">High: <tspan font-weight="bold" fill="#0f172a">15</tspan></text>
+    <rect x="157.0" y="45.0" width="8" height="8" rx="2" fill="#d4740e" />
+    <text x="168.0" y="52.0" font-size="9" fill="#334155">Medium: <tspan font-weight="bold" fill="#0f172a">1</tspan></text>
+    <rect x="302.0" y="45.0" width="8" height="8" rx="2" fill="#94a3b8" />
+    <text x="313.0" y="52.0" font-size="9" fill="#334155">Low: <tspan font-weight="bold" fill="#0f172a">0</tspan></text>
+    <text x="12" y="70.0" font-size="10.5" font-weight="bold" fill="#1e3a5f">Search Intent Mix</text>
+    <rect x="12.0" y="76.0" width="656.0" height="18.0" rx="4" fill="#e2e8f0" />
+    <rect x="12.0" y="76.0" width="328.0" height="18.0" rx="2" fill="#1e3a5f" />
+    <text x="176.0" y="88.5" font-size="9" font-weight="bold" text-anchor="middle" fill="#ffffff">8</text>
+    <rect x="340.0" y="76.0" width="328.0" height="18.0" rx="2" fill="#2d6a4f" />
+    <text x="504.0" y="88.5" font-size="9" font-weight="bold" text-anchor="middle" fill="#ffffff">8</text>
+    <rect x="12.0" y="101.0" width="8" height="8" rx="2" fill="#1e3a5f" />
+    <text x="23.0" y="108.0" font-size="9" fill="#334155">Informational: <tspan font-weight="bold" fill="#0f172a">8</tspan></text>
+    <rect x="157.0" y="101.0" width="8" height="8" rx="2" fill="#2d6a4f" />
+    <text x="168.0" y="108.0" font-size="9" fill="#334155">Transactional: <tspan font-weight="bold" fill="#0f172a">8</tspan></text>
+  </svg>
+  <div class="chart-caption">Keyword Opportunity &amp; Intent Mix across 16 target keywords.</div>
+</div>
+  <table>
+    <thead>
+      <tr><th>Keyword</th><th>Cluster</th><th>Intent</th><th>Difficulty</th><th>Opportunity</th><th>Current Ranking</th><th>Recommended Action</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>pokemon go cp calculator</strong></td><td>CP &amp; Stats</td><td>Transactional</td><td>High (SERP-inferred)</td><td>High</td><td>Not in top 10 (WebSearch)</td><td>Optimize existing URL (<a href="https://pokemoncalculator.site/pokemon-go-cp-calculator" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/pokemon-go-cp-calculator</a>)</td></tr>
+      <tr><td><strong>pokemon go iv calculator</strong></td><td>IV &amp; PvP Appraisal</td><td>Transactional</td><td>High (SERP-inferred)</td><td>High</td><td>Not in top 10 (WebSearch)</td><td>Optimize existing URL (<a href="https://pokemoncalculator.site/pokemon-go-iv-calculator" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/pokemon-go-iv-calculator</a>)</td></tr>
+      <tr><td><strong>pokemon go evolution calculator</strong></td><td>Evolution CP</td><td>Transactional</td><td>High (SERP-inferred)</td><td>High</td><td>Not in top 10 (WebSearch)</td><td>Optimize existing URL (<a href="https://pokemoncalculator.site/pokemon-go-evolution-cp-calculator" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/pokemon-go-evolution-cp-calculator</a>)</td></tr>
+      <tr><td><strong>pokemon go stardust calculator</strong></td><td>Resource Planning</td><td>Transactional</td><td>Medium (SERP-inferred)</td><td>High</td><td>Not in top 10 (WebSearch)</td><td>Optimize existing URL (<a href="https://pokemoncalculator.site/stardust-calculator" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/stardust-calculator</a>)</td></tr>
+      <tr><td><strong>pokemon go catch rate calculator</strong></td><td>Catch Mechanics</td><td>Transactional</td><td>Medium (SERP-inferred)</td><td>High</td><td>Not in top 10 (WebSearch)</td><td>Optimize existing URL (<a href="https://pokemoncalculator.site/pokemon-go-catch-rate-calculator" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/pokemon-go-catch-rate-calculator</a>)</td></tr>
+      <tr><td><strong>pokemon go stat calculator</strong></td><td>CP &amp; Stats</td><td>Informational</td><td>Medium (SERP-inferred)</td><td>High</td><td>Not in top 10 (WebSearch)</td><td>Optimize existing URL (<a href="https://pokemoncalculator.site/pokemon-go-stat-calculator" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/pokemon-go-stat-calculator</a>)</td></tr>
+      <tr><td><strong>pokemon damage calculator</strong></td><td>VGC &amp; Competitive</td><td>Transactional</td><td>High (SERP-inferred)</td><td>High</td><td>Indexed in Google (WebSearch site: query)</td><td>Optimize existing URL (add H1, reduce DOM payload) (<a href="https://pokemoncalculator.site/pokemon-damage-calculator" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/pokemon-damage-calculator</a>)</td></tr>
+      <tr><td><strong>pokemon vgc speed tiers</strong></td><td>VGC &amp; Competitive</td><td>Informational</td><td>Medium (SERP-inferred)</td><td>High</td><td>Indexed in Google (WebSearch site: query)</td><td>Optimize existing URL (<a href="https://pokemoncalculator.site/speed-tiers" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/speed-tiers</a>)</td></tr>
+      <tr><td><strong>pokemon type chart interactive</strong></td><td>Type Matchups</td><td>Informational</td><td>High (SERP-inferred)</td><td>Medium</td><td>Not in top 10 (WebSearch)</td><td>Optimize existing URL (<a href="https://pokemoncalculator.site/type-chart" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/type-chart</a>)</td></tr>
+      <tr><td><strong>pokemon go pvp iv rank checker</strong></td><td>IV &amp; PvP Appraisal</td><td>Transactional</td><td>Medium (SERP-inferred)</td><td>High</td><td>Not in top 10 (WebSearch)</td><td>Expand /pokemon-go-iv-calculator &amp; /blog/pokemon-go-iv-chart-guide (<a href="https://pokemoncalculator.site/pokemon-go-iv-calculator" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/pokemon-go-iv-calculator</a>)</td></tr>
+      <tr><td><strong>lucky pokemon stardust discount calculator</strong></td><td>Resource Planning</td><td>Informational</td><td>Low (SERP-inferred)</td><td>High</td><td>Not in top 10 (WebSearch)</td><td>Expand /blog/stardust-power-up-efficiency-guide (<a href="https://pokemoncalculator.site/blog/stardust-power-up-efficiency-guide" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/blog/stardust-power-up-efficiency-guide</a>)</td></tr>
+      <tr><td><strong>how is cp calculated in pokemon go</strong></td><td>CP &amp; Stats</td><td>Informational</td><td>Medium (SERP-inferred)</td><td>High</td><td>Indexed on legacy domain pokemoncalculator.online (WebSearch)</td><td>Migrate &amp; 301-redirect legacy guide to /blog/how-cp-is-calculated-in-pokemon-go (<a href="https://pokemoncalculator.site/pokemon-go-cp-calculator" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/pokemon-go-cp-calculator</a>)</td></tr>
+      <tr><td><strong>pokemon go candy xl calculator level 40 to 50</strong></td><td>Resource Planning</td><td>Informational</td><td>Low (SERP-inferred)</td><td>High</td><td>Not in top 10 (WebSearch)</td><td>Optimize existing URL (<a href="https://pokemoncalculator.site/stardust-calculator" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/stardust-calculator</a>)</td></tr>
+      <tr><td><strong>pokemon go golden razz curveball catch rate math</strong></td><td>Catch Mechanics</td><td>Informational</td><td>Low (SERP-inferred)</td><td>High</td><td>Not in top 10 (WebSearch)</td><td>Expand /blog/pokemon-go-catch-rate-mechanics to 1,500+ words (<a href="https://pokemoncalculator.site/blog/pokemon-go-catch-rate-mechanics" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/blog/pokemon-go-catch-rate-mechanics</a>)</td></tr>
+      <tr><td><strong>vgc tailwind choice scarf speed calculator</strong></td><td>VGC &amp; Competitive</td><td>Informational</td><td>Low (SERP-inferred)</td><td>High</td><td>Not in top 10 (WebSearch)</td><td>Expand /blog/pokemon-speed-tiers-vgc-guide (<a href="https://pokemoncalculator.site/blog/pokemon-speed-tiers-vgc-guide" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/blog/pokemon-speed-tiers-vgc-guide</a>)</td></tr>
+      <tr><td><strong>pokemon go raid counter &amp; dps calculator</strong></td><td>Missing Tool Gap</td><td>Transactional</td><td>High (SERP-inferred)</td><td>High</td><td>Not in top 10 (WebSearch)</td><td>Create dedicated calculator page (<a href="https://pokemoncalculator.site/calculators" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/calculators</a>)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ======================================================= 4. PEOPLE ALSO ASK & QUESTIONS === -->
+<div class="section" id="sec-4">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>4. People Also Ask &amp; Question Queries</h2></div>
+    </div>
+  </div>
+  <p class="data-freshness">Source: Question-mining fallback (live Google PAA box hidden in WebSearch)</p>
+<div class="svg-chart-wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 82" width="100%" role="img" aria-label="On-Site Question Coverage">
+    <text x="12" y="15" font-size="11" font-weight="bold" fill="#1e3a5f">On-Site Question Coverage</text>
+    <text x="668" y="15" font-size="10" font-weight="bold" text-anchor="end" fill="#4a5568">86% Fully Answered (6/7)</text>
+    <rect x="12.0" y="24.0" width="656.0" height="22.0" rx="5" fill="#e2e8f0" />
+    <rect x="12.0" y="24.0" width="562.3" height="22.0" rx="2" fill="#2d6a4f" />
+    <text x="293.1" y="38.5" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#ffffff">6</text>
+    <rect x="574.3" y="24.0" width="93.7" height="22.0" rx="2" fill="#c53030" />
+    <text x="621.1" y="38.5" font-size="9.5" font-weight="bold" text-anchor="middle" fill="#ffffff">1</text>
+    <rect x="12.0" y="60" width="9" height="9" rx="2" fill="#2d6a4f" />
+    <text x="25.0" y="68" font-size="9.5" fill="#334155">Answered (Yes): <tspan font-weight="bold" fill="#0f172a">6</tspan></text>
+    <rect x="230.7" y="60" width="9" height="9" rx="2" fill="#d4740e" />
+    <text x="243.7" y="68" font-size="9.5" fill="#334155">Partial: <tspan font-weight="bold" fill="#0f172a">0</tspan></text>
+    <rect x="449.3" y="60" width="9" height="9" rx="2" fill="#c53030" />
+    <text x="462.3" y="68" font-size="9.5" fill="#334155">Unanswered Gap (No): <tspan font-weight="bold" fill="#0f172a">1</tspan></text>
+  </svg>
+  <div class="chart-caption">On-Site Question Coverage across 7 People Also Ask &amp; buyer questions.</div>
+</div>
+  <table>
+    <thead>
+      <tr><th>Question</th><th>Intent</th><th>Funnel Stage</th><th>Answered on Site</th><th>Target URL / Format</th><th>Source Type</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>How is CP calculated in Pokemon GO?</td><td>Informational</td><td>TOFU</td><td class="status-pass">Yes</td><td><a href="https://pokemoncalculator.site/pokemon-go-cp-calculator" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/pokemon-go-cp-calculator</a> | Direct answer block + formula</td><td>inferred_question</td></tr>
+      <tr><td>Why is 0/15/15 better than 15/15/15 in Pokemon GO Great and Ultra League?</td><td>Informational</td><td>MOFU</td><td class="status-pass">Yes</td><td><a href="https://pokemoncalculator.site/blog/pokemon-go-iv-chart-guide" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/blog/pokemon-go-iv-chart-guide</a> | Direct answer block + comparison table</td><td>inferred_question</td></tr>
+      <tr><td>How much Stardust and XL Candy does it cost to power up from Level 40 to Level 50?</td><td>Informational</td><td>MOFU</td><td class="status-pass">Yes</td><td><a href="https://pokemoncalculator.site/stardust-calculator" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/stardust-calculator</a> | Comparison table</td><td>inferred_question</td></tr>
+      <tr><td>Does evolving a Pokemon change its IVs in Pokemon GO?</td><td>Informational</td><td>TOFU</td><td class="status-pass">Yes</td><td><a href="https://pokemoncalculator.site/pokemon-go-evolution-cp-calculator" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/pokemon-go-evolution-cp-calculator</a> | Direct answer block</td><td>inferred_question</td></tr>
+      <tr><td>What is the catch rate multiplier for an Excellent Curveball throw with a Golden Razz Berry?</td><td>Informational</td><td>MOFU</td><td class="status-pass">Yes</td><td><a href="https://pokemoncalculator.site/blog/pokemon-go-catch-rate-mechanics" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/blog/pokemon-go-catch-rate-mechanics</a> | Direct answer block + bullet list</td><td>inferred_question</td></tr>
+      <tr><td>How do Tailwind, Choice Scarf, and Trick Room affect Speed Tiers in Pokemon VGC?</td><td>Informational</td><td>MOFU</td><td class="status-pass">Yes</td><td><a href="https://pokemoncalculator.site/blog/pokemon-speed-tiers-vgc-guide" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/blog/pokemon-speed-tiers-vgc-guide</a> | Direct answer block + table</td><td>inferred_question</td></tr>
+      <tr><td>How does the 9% base stat nerf work for high-CP Legendaries in Pokemon GO?</td><td>Informational</td><td>MOFU</td><td class="status-fail">No</td><td><a href="https://pokemoncalculator.site/pokemon-go-stat-calculator" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.site/pokemon-go-stat-calculator</a> | Direct answer block + table</td><td>inferred_question</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ======================================================= 5. COMPETITIVE & CONTENT GAPS === -->
+<div class="section" id="sec-5">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>5. Competitive Snapshot &amp; Content Gaps</h2></div>
+    </div>
+  </div>
+  <h3>5.1 Competitor Comparison Snapshot</h3>
+  <p><strong>Selection Method:</strong> Top organic SERP overlap on core Pokemon GO calculator and VGC damage/speed queries via WebSearch | <strong>Competitors Compared:</strong> pokemon.gameinfo.io, pikalytics.com, pokemonbuilder.app</p>
+  <table>
+    <thead><tr><th>Dimension</th><th>Your Site</th><th>Competitors</th><th>Winner</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Core Calculator Breadth</strong></td><td>8 calculators + Type Chart covering both Pokemon GO (6 tools) and VGC/Main Series (2 tools + Type Chart)</td><td>pokemon.gameinfo.io focuses on GO tools + full Pokedex; pikalytics.com &amp; pokemonbuilder.app focus on VGC damage, speed tiers, and team building</td><td>Tie (Broad dual-ecosystem coverage, but missing VGC Team Builder &amp; Raid Counter tool)</td></tr>
+      <tr><td><strong>Programmatic Per-Pokemon Landing Pages</strong></td><td>0 dedicated per-Pokemon pages (all 1,025 species only selectable via client-side dropdowns)</td><td>1,000+ indexable per-species stat, IV, and moveset pages capturing long-tail queries (e.g. &#x27;Mewtwo max CP &amp; IV chart&#x27;)</td><td>Competitors</td></tr>
+      <tr><td><strong>Supporting Guide Depth</strong></td><td>6 blog guides averaging 261 words (5 under 300 words)</td><td>Comprehensive 1,500+ word guides with interactive tables, usage stats, and one-click Showdown import/export</td><td>Competitors</td></tr>
+      <tr><td><strong>Page Weight &amp; Interactivity</strong></td><td>Zero external JS frameworks, instant client-side calculations, but 362-743 KB HTML payloads due to inlined JSON</td><td>Lightweight initial HTML with external cached JSON datasets</td><td>Competitors</td></tr>
+    </tbody></table>
+  <h3>5.2 Content Gap Matrix</h3>
+  <table>
+    <thead>
+      <tr><th>Topic / Gap</th><th>Intent / Stage</th><th>Competitor Coverage</th><th>Site Status / Gap Type</th><th>Priority</th><th>Recommended Content</th><th>Why It Matters</th><th>Effort</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Programmatic Per-Pokemon CP, IV &amp; Stat Pages (/pokemon/{slug})</strong></td><td>TOFU</td><td>-</td><td>Missing page</td><td class="status-fail">High</td><td>Tool</td><td>The site already has a structured 1,025-species JSON database (data/pkm-pokemon-data.json), but none of those species have indexable URLs for high-volume queries like &#x27;[Pokemon] max CP&#x27;, &#x27;[Pokemon] Great League IV spread&#x27;, or &#x27;[Pokemon] base stats&#x27;.</td><td>Medium</td></tr>
+      <tr><td><strong>In-Depth Companion Guides for All 8 Calculators (1,500+ words each)</strong></td><td>MOFU</td><td>-</td><td>Thin coverage</td><td class="status-fail">High</td><td>Guide</td><td>5 of 6 existing blog posts are under 300 words, and CP Calculator, GO Stat Calculator, and Type Chart lack dedicated companion blog guides (while legacy pokemoncalculator.online/how-cp-is-calculated-in-pokemon-go/ is still indexed on the old domain).</td><td>Medium</td></tr>
+      <tr><td><strong>VGC Team Builder &amp; Showdown Paste Import/Export</strong></td><td>BOFU</td><td>-</td><td>Missing page</td><td class="status-warn">Medium</td><td>Tool</td><td>Homepage testimonials and old navigation reference a &#x27;Team Builder&#x27; and &#x27;Coverage Calculator&#x27;, and SERP competitors (pikalytics.com, pokemonbuilder.app, champteams.gg) win competitive users by linking Damage Calc + Speed Tiers + Team Builder.</td><td>High</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ======================================================= 6. AI SEARCH & ENTITY READINESS === -->
+<div class="section" id="sec-6">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>6. AI Search, Visibility &amp; Entity Integrity</h2></div>
+    </div>
+  </div>
+  <h3>6.1 AI Search &amp; Agentic Readiness</h3>
+  <p>All 13 major AI search and training crawlers are permitted in robots.txt and server-rendered mathematical formulas are highly quotable, but /llms.txt is missing (404), robots.txt lacks Content-Signal headers, and entity authority is split across two indexed domains.</p>
+  <div class="four-col">
+    <div class="col">      <div class="metric-card">
+        <div class="value" style="color: #d4740e;">60/100</div>
+        <div class="label">AI Readiness Score</div>
+      </div>
+</div>
+    <div class="col">      <div class="metric-card">
+        <div class="value" style="color: #d4740e;">72/100</div>
+        <div class="label">Citability Score</div>
+      </div>
+</div>
+    <div class="col">      <div class="metric-card">
+        <div class="value" style="color: #1e3a5f;">N/A (Lighthouse Agentic Browsing requires PSI API or local Chromium)</div>
+        <div class="label">Agentic Browsing</div>
+      </div>
+</div>
+    <div class="col">      <div class="metric-card">
+        <div class="value" style="color: #4a5568;">Missing</div>
+        <div class="label">llms.txt</div>
+      </div>
+</div>
+  </div>
+  <table>
+    <thead><tr><th>AI Crawler / Policy</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>GPTBot</td><td class="status-pass">Allowed (wildcard *)</td></tr>
+      <tr><td>OAI-SearchBot</td><td class="status-pass">Allowed (wildcard *)</td></tr>
+      <tr><td>ChatGPT-User</td><td class="status-pass">Allowed (wildcard *)</td></tr>
+      <tr><td>ClaudeBot</td><td class="status-pass">Allowed (wildcard *)</td></tr>
+      <tr><td>Claude-SearchBot</td><td class="status-pass">Allowed (wildcard *)</td></tr>
+      <tr><td>PerplexityBot</td><td class="status-pass">Allowed (wildcard *)</td></tr>
+      <tr><td>Google-Extended</td><td class="status-pass">Allowed (wildcard *)</td></tr>
+      <tr><td>Applebot-Extended</td><td class="status-pass">Allowed (wildcard *)</td></tr>
+      <tr><td>CCBot</td><td class="status-pass">Allowed (wildcard *)</td></tr>
+    </tbody></table>
+  <h3>6.2 Search &amp; Entity Grounding Check (WebSearch Proxy)</h3>
+  <div class="highlight"><strong>Point-in-Time Snapshot Disclaimer (Captured: 2026-12-01, Method: Search &amp; Entity Grounding Check (WebSearch Proxy)):</strong> Point-in-time directional snapshot via WebSearch proxy; live LLM assistant answers vary by model, session, and location.</div>
+<div class="svg-chart-wrap">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 104" width="100%" role="img" aria-label="Visibility vs. Domain Citation Gap">
+    <text x="12" y="16" font-size="11" font-weight="bold" fill="#1e3a5f">Visibility vs. Domain Citation Gap</text>
+    <text x="668" y="16" font-size="9.5" text-anchor="end" fill="#6b7280">5 Tested Queries</text>
+    <text x="12" y="47" font-size="10.5" fill="#1e293b">Brand / Topic Appeared in Results</text>
+    <rect x="232.0" y="34" width="326.0" height="18.0" rx="4" fill="#e2e8f0" />
+    <rect x="232.0" y="34" width="195.6" height="18.0" rx="4" fill="#1e3a5f" />
+    <text x="568" y="47" font-size="10.5" font-weight="bold" fill="#1e3a5f">3 / 5 (60%)</text>
+    <text x="12" y="79" font-size="10.5" fill="#1e293b">Own Domain Directly Cited</text>
+    <rect x="232.0" y="66" width="326.0" height="18.0" rx="4" fill="#e2e8f0" />
+    <rect x="232.0" y="66" width="130.4" height="18.0" rx="4" fill="#d4740e" />
+    <text x="568" y="79" font-size="10.5" font-weight="bold" fill="#d4740e">2 / 5 (40%)</text>
+  </svg>
+  <div class="chart-caption">Visibility vs. Domain Citation Gap (comparing overall brand/topic presence against direct own-domain citations).</div>
+</div>
+  <table>
+    <thead><tr><th>Query</th><th>Appeared</th><th>Domain Cited</th><th>Cited Sources</th><th>Factual Errors</th></tr></thead>
+    <tbody>
+      <tr><td>&quot;Pokemon Calculator Hub&quot; OR &quot;pokemoncalculator.site&quot; OR &quot;pokemoncalculator.online&quot;</td><td class="status-pass">Yes</td><td class="status-pass">Yes</td><td>pokemoncalculator.site/pokemon-damage-calculator, github.com/laheef/pokemoncalculators, pokemoncalculator.online/en/</td><td class="status-fail">Split entity: Google indexes both pokemoncalculator.site, pokemoncalculator.online/en/, and github.com/laheef/pokemoncalculators simultaneously.</td></tr>
+      <tr><td>site:pokemoncalculator.site</td><td class="status-pass">Yes</td><td class="status-pass">Yes</td><td>pokemoncalculator.site/speed-tiers/, pokemoncalculator.site/pokemon-damage-calculator</td><td class="status-fail">Live indexed SERP snippets display UTF-8 mojibake (&#x27;â€”&#x27;, &#x27;â€“&#x27;, &#x27;PokÃ©mon&#x27;) in titles and descriptions.</td></tr>
+      <tr><td>site:pokemoncalculator.online</td><td class="status-pass">Yes</td><td class="status-fail">No</td><td>pokemoncalculator.online/en/, pokemoncalculator.online/how-cp-is-calculated-in-pokemon-go/, pokemoncalculator.online/es/calculadora-iv-pokemon-go/</td><td class="status-fail">Legacy domain remains indexed with English and Spanish pages that are not 301-redirected to pokemoncalculator.site.</td></tr>
+      <tr><td>pokemon go cp calculator iv calculator</td><td class="status-fail">No</td><td class="status-fail">No</td><td>pokemon.gameinfo.io/en/tools/cp-calculator, pokemon.gameinfo.io/en/tools/iv-calculator</td><td class="status-pass">None</td></tr>
+      <tr><td>pokemon vgc damage calculator speed tiers</td><td class="status-fail">No</td><td class="status-fail">No</td><td>pikalytics.com/damage-calculator, pokemonbuilder.app, champteams.gg/landing</td><td class="status-pass">None</td></tr>
+    </tbody>
+  </table>
+  <p class="data-freshness"><strong>30-Day Recheck Target:</strong> 2026-12-31</p>
+  <h3>6.3 Off-Site Entity &amp; Fact Consistency</h3>
+  <p><strong>Canonical Name:</strong> Pokemon Calculator Hub | <strong>Alternate Names:</strong> Pokémon Calculator Hub, Pokemon Calculator, PokemonCalculators, PKM Calc Hub</p>
+  <h4>Verified Profiles &amp; Directories</h4>
+  <table>
+    <thead><tr><th>Platform</th><th>URL / Handle</th><th>Status</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>GitHub</td><td><a href="https://github.com/laheef/pokemoncalculators" target="_blank" rel="noopener noreferrer">https://github.com/laheef/pokemoncalculators</a></td><td class="status-fail">Contradicts site; No site link</td><td>README.md mentions both &#x27;16+ calculators&#x27; and &#x27;8 Pokémon Calculators&#x27;, while homepage claims &#x27;20+ Calculator Tools&#x27;.</td></tr>
+      <tr><td>Legacy Domain (pokemoncalculator.online)</td><td><a href="https://pokemoncalculator.online/en/" target="_blank" rel="noopener noreferrer">https://pokemoncalculator.online/en/</a></td><td class="status-fail">Contradicts site; Name Split; No site link</td><td>Live in Google index as &#x27;Pokemon Calculator&#x27; with /en/ and /es/ routes and blog posts not redirected to pokemoncalculator.site.</td></tr>
+    </tbody></table>
+  <h4>Cross-Page &amp; Off-Site Fact Contradictions</h4>
+  <table>
+    <thead><tr><th>Fact / Attribute</th><th>On-Site Claim</th><th>Conflicting Claim</th><th>Source / Action</th><th>Severity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="5">Homepage hero claims &#x27;20+ Calculator Tools&#x27;, GitHub README.md section 1 claims &#x27;16+ calculators&#x27;, and GitHub README.md section 5 + live database list 8 calculators.</td></tr>
+      <tr><td colspan="5">Database settings use pokemoncalculator.site while app/core/Helpers.php fallback and data/seed.sql use pokemoncalculator.online.</td></tr>
+      <tr><td colspan="5">Organization JSON-LD lists root domains https://twitter.com, https://discord.gg, and https://youtube.com in sameAs without actual brand accounts.</td></tr>
+    </tbody></table>
+</div>
+
+<!-- ======================================================= 7. SUPPLEMENTARY FINDINGS === -->
+<div class="section" id="sec-7">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>7. Supplementary Findings</h2></div>
+    </div>
+  </div>
+  <h3>7.1 Backlinks &amp; Authority</h3>
+  <p>Split domain authority between pokemoncalculator.site and pokemoncalculator.online; 301 cross-domain consolidation is required to merge equity.</p>
+  <h3>7.2 Search Experience Optimization (SXO)</h3>
+  <p>Fast above-the-fold calculators with zero ad-slot CLS when unconfigured, but 1,026-option native &lt;select&gt; dropdowns and broken homepage blog links hurt user flow.</p>
+  <h3>7.3 Visual Mobile</h3>
+  <p>Responsive CSS grid with mobile navigation drawer and theme toggle; 10 homepage images need explicit width/height attributes to prevent layout shift.</p>
+</div>
+
+<!-- ======================================================= 8. READY-TO-PASTE FIX KIT === -->
+<div class="section" id="sec-8">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>8. Ready-to-Paste Fix Kit</h2></div>
+    </div>
+  </div>
+  <p>Implementation-ready snippets for engineers and CMS editors. Review all placeholders and verify against production configuration before deploying.</p>
+  <div class="highlight">
+    <span class="status-warn">Review Required:</span> Unconfirmed facts to verify before deploying fix-kit files:
+    <ul>
+      <li>TO CONFIRM: Canonical primary production domain (pokemoncalculator.site vs pokemoncalculator.online — both are currently indexed in Google Search).</li>
+      <li>TO CONFIRM: Official brand social profile URLs for X/Twitter, Discord, and YouTube (currently set to bare root domains in CMS settings).</li>
+      <li>TO CONFIRM: Production Google Search Console verification meta tag (currently set to test-gsc-verification-code-xyz).</li>
+      <li>TO CONFIRM: Whether multilingual routes (/es/, /pt-br/, /fr/, /de/) should be enabled in production (settings.enable_multilingual is currently 0).</li>
+    </ul>
+  </div>
+  <div class="fix-card">
+    <div class="fix-card-header">
+      <div class="fix-card-title">1. Clean Organization &amp; WebSite JSON-LD</div>
+      <div class="fix-card-actions"><button type="button" class="copy-code-btn no-print" data-action="copy-code" data-default-label="Copy Snippet">Copy Snippet</button></div>
+    </div>
+    <div class="fix-meta">Target: app/core/SEO.php (Organization &amp; WebSite schema) | Type: jsonld | Impact: High | Effort: Low</div>
+    <pre class="code-block"><code>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://pokemoncalculator.site/#organization&quot;,
+      &quot;name&quot;: &quot;Pokemon Calculator Hub&quot;,
+      &quot;url&quot;: &quot;https://pokemoncalculator.site/&quot;,
+      &quot;sameAs&quot;: [
+        &quot;https://github.com/laheef/pokemoncalculators&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://pokemoncalculator.site/#website&quot;,
+      &quot;name&quot;: &quot;Pokemon Calculator Hub&quot;,
+      &quot;alternateName&quot;: [
+        &quot;Pok\u00e9mon Calculator Hub&quot;,
+        &quot;PokemonCalculators&quot;,
+        &quot;PKM Calc Hub&quot;
+      ],
+      &quot;url&quot;: &quot;https://pokemoncalculator.site/&quot;,
+      &quot;inLanguage&quot;: &quot;en-US&quot;,
+      &quot;description&quot;: &quot;Free, accurate Pokemon GO and competitive VGC calculators for CP, IVs, evolution, stardust costs, damage rolls, speed tiers, and catch rate.&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://pokemoncalculator.site/#organization&quot;
+      },
+      &quot;potentialAction&quot;: {
+        &quot;@type&quot;: &quot;SearchAction&quot;,
+        &quot;target&quot;: {
+          &quot;@type&quot;: &quot;EntryPoint&quot;,
+          &quot;urlTemplate&quot;: &quot;https://pokemoncalculator.site/calculators?q={search_term_string}&quot;
+        },
+        &quot;query-input&quot;: &quot;required name=search_term_string&quot;
+      }
+    }
+  ]
+}
+</code></pre>
+  </div>
+  <div class="fix-card">
+    <div class="fix-card-header">
+      <div class="fix-card-title">2. Compliant SoftwareApplication JSON-LD (No Fake AggregateRating)</div>
+      <div class="fix-card-actions"><button type="button" class="copy-code-btn no-print" data-action="copy-code" data-default-label="Copy Snippet">Copy Snippet</button></div>
+    </div>
+    <div class="fix-meta">Target: app/core/SEO.php (SoftwareApplication schema) | Type: jsonld | Impact: High | Effort: Low</div>
+    <pre class="code-block"><code>{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@type&quot;: &quot;SoftwareApplication&quot;,
+  &quot;@id&quot;: &quot;https://pokemoncalculator.site/pokemon-go-cp-calculator#software&quot;,
+  &quot;name&quot;: &quot;Pokemon GO CP Calculator&quot;,
+  &quot;applicationCategory&quot;: &quot;GameApplication&quot;,
+  &quot;operatingSystem&quot;: &quot;All Web Browsers&quot;,
+  &quot;url&quot;: &quot;https://pokemoncalculator.site/pokemon-go-cp-calculator&quot;,
+  &quot;description&quot;: &quot;Calculate Combat Power (CP), max CP, HP, power-up costs, and IV combinations for any Pokemon in Pokemon GO across Levels 1 to 50.&quot;,
+  &quot;softwareVersion&quot;: &quot;2.0&quot;,
+  &quot;isAccessibleForFree&quot;: true,
+  &quot;offers&quot;: {
+    &quot;@type&quot;: &quot;Offer&quot;,
+    &quot;price&quot;: &quot;0&quot;,
+    &quot;priceCurrency&quot;: &quot;USD&quot;
+  },
+  &quot;author&quot;: {
+    &quot;@id&quot;: &quot;https://pokemoncalculator.site/#organization&quot;
+  }
+}
+</code></pre>
+  </div>
+  <div class="fix-card">
+    <div class="fix-card-header">
+      <div class="fix-card-title">3. Absolute-Sitemap robots.txt + /public/llms.txt</div>
+      <div class="fix-card-actions"><button type="button" class="copy-code-btn no-print" data-action="copy-code" data-default-label="Copy Snippet">Copy Snippet</button></div>
+    </div>
+    <div class="fix-meta">Target: config/routes.php &amp; public/llms.txt | Type: txt | Impact: High | Effort: Low</div>
+    <pre class="code-block"><code># --- FILE 1: /robots.txt ---
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /admin/
+Disallow: /wp-admin/
+
+Sitemap: https://pokemoncalculator.site/sitemap.xml
+
+# --- FILE 2: /public/llms.txt ---
+# Pokemon Calculator Hub
+
+&gt; Free, mathematically verified Pokemon GO and competitive VGC calculators covering all 1,025 Pokemon species (Generations 1-9).
+
+## Core Calculators
+
+- [Pokemon GO CP Calculator](https://pokemoncalculator.site/pokemon-go-cp-calculator): Combat Power, HP, level scaling (1-50), and Great/Ultra League CP cap analysis.
+- [Pokemon GO IV Calculator &amp; Appraisal Matrix](https://pokemoncalculator.site/pokemon-go-iv-calculator): Exact IV percentages, star appraisal decoding, and 4,096-combination PvP stat product rank solver.
+- [Pokemon GO Evolution CP Calculator](https://pokemoncalculator.site/pokemon-go-evolution-cp-calculator): Multi-stage evolution CP prediction, candy costs, and league eligibility checks.
+- [Pokemon GO Stardust &amp; Power-Up Calculator](https://pokemoncalculator.site/stardust-calculator): Stardust, regular candy, and Candy XL budgeting with Lucky (50%), Purified (10%), and Shadow (1.2x) modifiers.
+- [Pokemon GO Stat Calculator](https://pokemoncalculator.site/pokemon-go-stat-calculator): Base and effective in-game Attack, Defense, Stamina, CP, and HP across all CPM half-levels.
+- [Pokemon GO Catch Rate Calculator](https://pokemoncalculator.site/pokemon-go-catch-rate-calculator): Capture probability per throw with BCR, CPM, Poke Ball, Berry, Curveball, and Platinum Medal multipliers.
+- [Pokemon Battle Damage Calculator](https://pokemoncalculator.site/pokemon-damage-calculator): Gen 1-9 VGC and Smogon competitive damage roll engine with STAB, weather, terrain, items, and abilities.
+- [Pokemon Speed Tiers Calculator](https://pokemoncalculator.site/speed-tiers): Interactive VGC &amp; Smogon speed benchmark matrix with Tailwind, Choice Scarf, Booster Energy, and Trick Room modifiers.
+- [Pokemon Type Chart Matrix](https://pokemoncalculator.site/type-chart): Interactive 18-type weakness, resistance, and immunity matrix (Gen 1-9).
+
+## Strategy Guides &amp; Hub Pages
+
+- [All Calculators Directory](https://pokemoncalculator.site/calculators): Filterable index of all Pokemon GO, Main Series, and Competitive tools.
+- [Blog &amp; Strategy Guides](https://pokemoncalculator.site/blog): Formula explainers and competitive guides for IV spreads, evolution multipliers, catch mechanics, damage math, stardust efficiency, and VGC speed tiers.
+- [About Us](https://pokemoncalculator.site/about-us): Methodology, Game Master CPM parity, and 1,025-species dataset documentation.
+</code></pre>
+  </div>
+  <div class="fix-card">
+    <div class="fix-card-header">
+      <div class="fix-card-title">4. Length-Calibrated Titles (&lt;=60c) &amp; Meta Descriptions</div>
+      <div class="fix-card-actions"><button type="button" class="copy-code-btn no-print" data-action="copy-code" data-default-label="Copy Snippet">Copy Snippet</button></div>
+    </div>
+    <div class="fix-meta">Target: tools, pages, and posts tables in database + app/core/SEO.php | Type: csv | Impact: High | Effort: Low</div>
+    <pre class="code-block"><code>url,current_title,proposed_title,current_description,proposed_description,rationale
+https://pokemoncalculator.site/,Pokemon Calculator Hub — Free Battle &amp; GO Calculators,Pokemon Calculator Hub — Free Pokemon GO &amp; VGC Tools,&quot;Free, accurate Pokemon calculators and competitive tools for trainers worldwide. Calculate CP, IVs, Stardust, Evolutions, Speed Tiers, and Damage.&quot;,&quot;Free, accurate Pokemon GO and VGC battle calculators for all 1,025 species. Calculate CP, IVs, PvP ranks, evolution CP, stardust costs, damage rolls, and speed tiers.&quot;,Keep title &lt;= 55 chars and front-load core tool entities in meta description (158 chars).
+https://pokemoncalculator.site/calculators,All Pokemon Calculators &amp; Interactive Battle Tools — Pokemon Calculator Hub,All Pokemon Calculators — GO &amp; VGC Battle Tools,&quot;Browse our complete suite of free Pokemon GO and competitive calculators: CP, IV, Stardust, Damage, Speed Tiers, and Evolution predictions.&quot;,&quot;Browse all 8 free Pokemon GO and VGC competitive calculators: CP, IV appraisal, evolution CP, stardust cost, base stats, catch rate, damage rolls, and speed tiers.&quot;,Trim title from 75 chars to 47 chars to prevent SERP truncation.
+https://pokemoncalculator.site/type-chart,Pokemon Type Chart &amp; Matchup Matrix [Gen 1–9] — Pokemon Calculator Hub,Pokemon Type Chart [Gen 1-9] — 18-Type Matchup Matrix,&quot;Interactive Pokemon Type Chart showing strengths, weaknesses, resistances, and immunities for all 18 Pokemon types across Gen 1–9.&quot;,&quot;Interactive Gen 1-9 Pokemon Type Chart showing super-effective strengths, weaknesses, resistances, and immunities across all 18 types and dual-type matchups.&quot;,Trim title from 70 chars to 53 chars; expand description to 156 chars.
+https://pokemoncalculator.site/pokemon-go-cp-calculator,&quot;Pokemon GO CP Calculator [2026] — Combat Power, IVs &amp; Stats&quot;,Pokemon GO CP Calculator [2026] — Max CP &amp; Level Stats,&quot;Calculate CP, HP, and power-up costs for all Pokemon in Pokemon GO. Interactive sliders, IV matrix, and Great/Ultra League ratings.&quot;,&quot;Calculate exact Pokemon GO Combat Power (CP), HP, and Level 1-50 stats for all 1,025 Pokemon. Preview IV sliders and Great/Ultra League CP cap eligibility.&quot;,&quot;Keep title at 54 chars; enrich description with 1,025-species and Level 1-50 specificity.&quot;
+https://pokemoncalculator.site/pokemon-go-iv-calculator,Pokemon GO IV Calculator [2026] — Appraisal &amp; PvP Rank Checker,Pokemon GO IV Calculator [2026] — Appraisal &amp; PvP Ranks,&quot;Find exact IV percentages, star ratings, and PvP stat product rankings for Pokemon GO. Fast, accurate, and updated with Gen 1–9 data.&quot;,&quot;Check exact Pokemon GO IV percentages, 0-4 star appraisal ratings, and Great/Ultra League PvP stat product ranks across all 4,096 IV combinations.&quot;,Trim title from 62 to 55 chars to fit desktop/mobile pixel limits.
+https://pokemoncalculator.site/pokemon-go-evolution-cp-calculator,Pokemon GO Evolution CP Calculator [2026] — CP Range &amp; Candy Predictor,Pokemon GO Evolution CP Calculator — CP &amp; Candy Tool,&quot;Predict the exact CP of your Pokemon after evolving. Check Great League &amp; Ultra League CP caps, candy costs, and evolution item requirements.&quot;,Predict exact evolved CP ranges in Pokemon GO before spending candy. Check Great League (1500 CP) and Ultra League (2500 CP) caps across all evolution stages.,Trim title from 70 chars to 52 chars.
+https://pokemoncalculator.site/stardust-calculator,Pokemon GO Stardust Calculator [2026] — Power-Up &amp; Trade Cost Guide,Pokemon GO Stardust Calculator — Level 1-50 Power-Up Cost,&quot;Calculate total Stardust, Regular Candy, and XL Candy needed to level up any Pokemon in Pokemon GO up to level 50. Includes Shadow, Purified, and Lucky discounts.&quot;,&quot;Calculate exact Stardust, Regular Candy, and Candy XL needed to power up any Pokemon from Level 1 to 50. Supports Lucky, Purified, and Shadow cost modifiers.&quot;,Trim title from 67 to 57 chars and description from 162 to 157 chars.
+https://pokemoncalculator.site/pokemon-go-stat-calculator,Pokemon GO Stat Calculator [2026] — Base &amp; In-Game Stats,Pokemon GO Stat Calculator [2026] — Base &amp; CPM Stats,&quot;Compute effective Attack, Defense, Stamina, CP, and HP stats for Pokemon GO across levels 1–50 using exact CPM scaling formulas.&quot;,&quot;Calculate effective in-game Attack, Defense, Stamina, CP, and HP for any Pokemon in Pokemon GO from Level 1 to 50 using verified Game Master CPM multipliers.&quot;,Keep title at 52 chars; expand description to 157 chars.
+https://pokemoncalculator.site/pokemon-go-catch-rate-calculator,Pokemon GO Catch Rate Calculator [2026] — Catch Probability &amp; Ball Guide,Pokemon GO Catch Rate Calculator — Throw &amp; Raid Odds,&quot;Calculate catch rate percentages for any Pokemon in Pokemon GO with Poke Ball types, Razz/Silver/Golden berries, type medals, and weather boost.&quot;,&quot;Calculate exact per-throw and cumulative catch probabilities in Pokemon GO with Poke Ball, Golden Razz, Curveball, throw radius, and Platinum Medal modifiers.&quot;,Trim title from 72 chars to 52 chars.
+https://pokemoncalculator.site/pokemon-damage-calculator,Pokemon Damage Calculator [2026] — Gen 1–9 Competitive Battle Damage,Pokemon Damage Calculator [Gen 9 VGC] — KO &amp; Roll Calc,&quot;Calculate exact battle damage, OHKO chances, stat stages, abilities, items, and weather modifiers for competitive Pokemon battling.&quot;,&quot;Calculate exact Gen 1-9 competitive Pokemon battle damage rolls, OHKO/2HKO thresholds, STAB, Terastallization, weather, terrain, items, and EV spreads.&quot;,Trim title from 68 chars to 54 chars and target VGC/Gen 9 intent.
+https://pokemoncalculator.site/speed-tiers,Pokemon Speed Tiers [2026] — Competitive Speed Benchmark &amp; VGC Matrix,Pokemon VGC Speed Tiers [2026] — Speed Benchmark Tool,&quot;Interactive Pokemon Speed Tiers list for Gen 9 VGC and Smogon tiers. Compare real speed values with Choice Scarf, Tailwind, and Booster Energy boosts.&quot;,&quot;Interactive Gen 9 VGC and Smogon Pokemon Speed Tiers calculator. Compare exact Level 50 and Level 100 speed benchmarks with Tailwind, Choice Scarf, and Trick Room.&quot;,Trim title from 69 chars to 53 chars.
+https://pokemoncalculator.site/blog,&quot;Pokemon Guides, Meta Strategy &amp; Event Blog — Pokemon Calculator Hub&quot;,Pokemon GO &amp; VGC Strategy Guides — Calculator Hub Blog,&quot;Read the latest Pokemon GO guides, competitive VGC strategies, Community Day tips, and raid counters.&quot;,&quot;In-depth Pokemon GO math guides, VGC damage and speed tier tutorials, IV appraisal charts, evolution multiplier breakdowns, and stardust efficiency strategies.&quot;,Trim title from 67 to 54 chars and expand description from 101 to 159 chars.
+https://pokemoncalculator.site/blog/pokemon-go-iv-chart-guide,Pokémon GO IV Calculator &amp; Appraisal Guide [2026] — Pokemon Calculator Hub,Pokemon GO IV Appraisal Guide [2026] — Hundo &amp; PvP Math,&quot;Complete guide to Pokémon GO IVs, appraisal stars, and PvP stat product rankings.&quot;,&quot;Master the Pokemon GO IV appraisal system: how Attack, Defense, and Stamina IVs work, why 0/15/15 spreads win in Great League, and how to spot 100% Hundos.&quot;,Trim title from 74 to 55 chars and expand thin 81-char description to 155 chars.
+https://pokemoncalculator.site/blog/pokemon-go-evolution-cp-guide,Pokémon GO Evolution CP Multipliers &amp; Formula Guide [2026] — Pokemon Calculator Hub,Pokemon GO Evolution CP Guide — Multipliers &amp; Caps,Predict evolved CP accurately before spending candy in Pokémon GO.,&quot;Learn how Pokemon GO evolution CP multipliers work, how base stat changes scale Combat Power, and how to avoid exceeding 1500 CP and 2500 CP league caps.&quot;,Trim title from 83 to 50 chars and expand 66-char description to 153 chars.
+https://pokemoncalculator.site/blog/pokemon-go-catch-rate-mechanics,Pokémon GO Catch Rate Formula &amp; Raid Mechanics [2026] — Pokemon Calculator Hub,Pokemon GO Catch Rate Formula — BCR &amp; Raid Math Guide,&quot;Official Niantic catch formula explained: BCR, CPM, ball bonuses, and throw multipliers.&quot;,&quot;Detailed breakdown of the Pokemon GO capture probability formula: Base Catch Rate (BCR), CPM scaling, 1.7x Curveball bonus, Golden Razz, and Excellent throws.&quot;,Trim title from 78 to 53 chars and expand 88-char description to 158 chars.
+https://pokemoncalculator.site/blog/pokemon-damage-calculator-vgc-guide,Competitive Pokémon Damage Calculation &amp; Formula Guide [2026] — Pokemon Calculator Hub,&quot;Pokemon VGC Damage Formula Guide — STAB, Rolls &amp; EVs&quot;,&quot;Learn how competitive damage rolls, EV spreads, weather, and STAB modifiers work in VGC.&quot;,&quot;Complete competitive trainer guide to the 16-step Pokemon damage formula, STAB and Tera multipliers, weather modifiers, and defensive EV survival benchmarks.&quot;,Trim title from 86 to 52 chars and expand 88-char description to 157 chars.
+https://pokemoncalculator.site/blog/stardust-power-up-efficiency-guide,Pokémon GO Stardust &amp; Power-Up Efficiency Guide [2026] — Pokemon Calculator Hub,Pokemon GO Stardust Guide — Level 40 vs 50 Efficiency,&quot;Optimal resource guide for Stardust, Candy XL, and Lucky Pokémon power-up costs.&quot;,Compare Pokemon GO Stardust and Candy XL costs from Level 1 to 50. Learn why Level 35-40 raiders maximize ROI and how Lucky (50% off) and Shadow costs compare.,Trim title from 79 to 53 chars and expand 80-char description to 159 chars.
+https://pokemoncalculator.site/blog/pokemon-speed-tiers-vgc-guide,Pokémon VGC Speed Tiers &amp; Turn Order Mechanics [2026] — Pokemon Calculator Hub,Pokemon VGC Speed Tiers Guide — Tailwind &amp; Trick Room,&quot;Interactive Speed Tiers guide for competitive VGC, Tailwind, Choice Scarf, and Trick Room.&quot;,&quot;Master turn order in competitive Pokemon VGC: Level 50 speed stat math, Tailwind (2.0x), Choice Scarf (1.5x), Booster Energy, Paralysis, and Trick Room.&quot;,Trim title from 78 to 53 chars and expand 90-char description to 152 chars.
+</code></pre>
+  </div>
+  <div class="fix-card">
+    <div class="fix-card-header">
+      <div class="fix-card-title">5. PHP Code Fixes &amp; Cross-Domain Consolidation Guide</div>
+      <div class="fix-card-actions"><button type="button" class="copy-code-btn no-print" data-action="copy-code" data-default-label="Copy Snippet">Copy Snippet</button></div>
+    </div>
+    <div class="fix-meta">Target: app/core/SEO.php, config/routes.php, config/config.php, app/tools/damage-calculator.php | Type: md | Impact: High | Effort: Low</div>
+    <pre class="code-block"><code># Codebase, Copy &amp; Off-Site Entity Fixes
+
+## 1. Fix Relative Canonical &amp; `og:url` Tags (`app/core/SEO.php`)
+In `app/core/SEO.php`, normalize `$currentUrl` so any relative path returned by `home_url()` is converted to a full absolute URL:
+
+```php
+$rawCanonical = $data[&#x27;canonical&#x27;] ?? $currentPath;
+$currentUrl = str_starts_with($rawCanonical, &#x27;http&#x27;)
+    ? $rawCanonical
+    : pkm_absolute_url(ltrim($rawCanonical, &#x27;/&#x27;));
+```
+
+## 2. Fix Relative `Sitemap:` URL in `robots.txt` (`config/routes.php`)
+In `config/routes.php` (line 95), replace `home_url(&#x27;sitemap.xml&#x27;)` with `pkm_absolute_url(&#x27;sitemap.xml&#x27;)`:
+
+```php
+$router-&gt;get(&#x27;robots.txt&#x27;, function(Request $request) {
+    header(&#x27;Content-Type: text/plain; charset=utf-8&#x27;);
+    echo &quot;User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\nDisallow: /admin/\nDisallow: /wp-admin/\n\nSitemap: &quot; . esc_url(pkm_absolute_url(&#x27;sitemap.xml&#x27;)) . &quot;\n&quot;;
+    exit;
+});
+```
+
+## 3. Consolidate Alias Routes via 301 Redirects (`config/routes.php`)
+Update header/footer links in `views/partials/footer.php` to link directly to `/about-us`, `/contact-us`, and `/terms-and-conditions` and 301-redirect `/about` -&gt; `/about-us` and `/contact` -&gt; `/contact-us`.
+
+## 4. Add Missing `&lt;h1&gt;` on `/pokemon-damage-calculator` (`app/tools/damage-calculator.php`)
+Wrap the hero heading on `/pokemon-damage-calculator` in an `&lt;h1&gt;` element:
+
+```html
+&lt;h1 class=&quot;pkm-tool-title&quot;&gt;Pokemon Battle Damage Calculator (Gen 1–9 &amp; VGC)&lt;/h1&gt;
+```
+
+## 5. Remove Unconditional `session_start()` on Public GET Routes (`config/config.php`)
+Start sessions only on `/admin` and POST routes so public GET routes do not send `Cache-Control: no-store`.
+
+## 6. Off-Site Domain &amp; Entity Consolidation (`pokemoncalculator.online` -&gt; `pokemoncalculator.site`)
+Configure a permanent 301 redirect from `https://pokemoncalculator.online/*` to `https://pokemoncalculator.site/*`.
+</code></pre>
+  </div>
+</div>
+
+<!-- ======================================================= 9. ACTION PLAN === -->
+<div class="section" id="sec-9">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>9. Action Plan</h2></div>
+    </div>
+  </div>
+
+  <div class="roadmap-phase">
+    <h4>Phase 1: Critical Technical &amp; Schema Fixes (Days 1-3) <span class="effort">Week 1</span></h4>
+    <ul>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-1-1-fix-relative-link-rel-ca" data-title="Fix relative &lt;link rel=&quot;canonical&quot;&gt; and og:url in app/core/SEO.php and relative Sitemap: in config/routes.php." data-severity="" data-category-label="Phase 1: Critical Technical &amp; Schema Fixes (Days 1-3)"> </label><span class="action-text">Fix relative &lt;link rel=&quot;canonical&quot;&gt; and og:url in app/core/SEO.php and relative Sitemap: in config/routes.php.</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-1-2-remove-hardcoded-aggrega" data-title="Remove hardcoded AggregateRating (4.9 / 1,240) and root-domain sameAs links from app/core/SEO.php." data-severity="" data-category-label="Phase 1: Critical Technical &amp; Schema Fixes (Days 1-3)"> </label><span class="action-text">Remove hardcoded AggregateRating (4.9 / 1,240) and root-domain sameAs links from app/core/SEO.php.</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-1-3-create-public-assets-img" data-title="Create public/assets/img/og-banner.png (1200x630) so og:image and Organization.logo stop returning HTTP 404." data-severity="" data-category-label="Phase 1: Critical Technical &amp; Schema Fixes (Days 1-3)"> </label><span class="action-text">Create public/assets/img/og-banner.png (1200x630) so og:image and Organization.logo stop returning HTTP 404.</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-1-4-add-h1-heading-to-pokemo" data-title="Add &lt;h1&gt; heading to /pokemon-damage-calculator and fix homepage &#x27;Read More&#x27; blog links to point to /blog/{slug}." data-severity="" data-category-label="Phase 1: Critical Technical &amp; Schema Fixes (Days 1-3)"> </label><span class="action-text">Add &lt;h1&gt; heading to /pokemon-damage-calculator and fix homepage &#x27;Read More&#x27; blog links to point to /blog/{slug}.</span></li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4>Phase 2: Performance, Caching &amp; URL Consolidation (Days 4-7) <span class="effort">Week 1</span></h4>
+    <ul>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-2-1-scope-session-start-in-c" data-title="Scope session_start() in config/config.php to /admin and POST routes so public GET pages stop sending Cache-Control: no-store." data-severity="" data-category-label="Phase 2: Performance, Caching &amp; URL Consolidation (Days 4-7)"> </label><span class="action-text">Scope session_start() in config/config.php to /admin and POST routes so public GET pages stop sending Cache-Control: no-store.</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-2-2-consolidate-about-about-" data-title="Consolidate /about -&gt; /about-us, /contact -&gt; /contact-us, and /terms-of-service -&gt; /terms-and-conditions internal links so sitemap URLs have 0 orphans." data-severity="" data-category-label="Phase 2: Performance, Caching &amp; URL Consolidation (Days 4-7)"> </label><span class="action-text">Consolidate /about -&gt; /about-us, /contact -&gt; /contact-us, and /terms-of-service -&gt; /terms-and-conditions internal links so sitemap URLs have 0 orphans.</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-2-3-configure-301-redirects-" data-title="Configure 301 redirects from pokemoncalculator.online/* to https://pokemoncalculator.site/*." data-severity="" data-category-label="Phase 2: Performance, Caching &amp; URL Consolidation (Days 4-7)"> </label><span class="action-text">Configure 301 redirects from pokemoncalculator.online/* to https://pokemoncalculator.site/*.</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-2-4-deploy-public-llms-txt-a" data-title="Deploy /public/llms.txt and Content-Signal in robots.txt." data-severity="" data-category-label="Phase 2: Performance, Caching &amp; URL Consolidation (Days 4-7)"> </label><span class="action-text">Deploy /public/llms.txt and Content-Signal in robots.txt.</span></li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4>Phase 3: Content Depth &amp; Payload Optimization (Weeks 2-4) <span class="effort">Weeks 2-4</span></h4>
+    <ul>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-3-1-externalize-the-1-025-po" data-title="Externalize the 1,025-Pokemon JSON dataset from inline calculator HTML to cached async fetch (/data/pkm-pokemon-data.json), cutting HTML payload size by 70-85%." data-severity="" data-category-label="Phase 3: Content Depth &amp; Payload Optimization (Weeks 2-4)"> </label><span class="action-text">Externalize the 1,025-Pokemon JSON dataset from inline calculator HTML to cached async fetch (/data/pkm-pokemon-data.json), cutting HTML payload size by 70-85%.</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-3-2-expand-all-6-blog-guides" data-title="Expand all 6 blog guides from ~250 words to 1,500+ words with worked examples, level breakpoint tables, and author E-E-A-T cards." data-severity="" data-category-label="Phase 3: Content Depth &amp; Payload Optimization (Weeks 2-4)"> </label><span class="action-text">Expand all 6 blog guides from ~250 words to 1,500+ words with worked examples, level breakpoint tables, and author E-E-A-T cards.</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-3-3-apply-length-calibrated-" data-title="Apply length-calibrated titles (&lt;=60 chars) and meta descriptions from fixes/04-titles-and-descriptions.csv." data-severity="" data-category-label="Phase 3: Content Depth &amp; Payload Optimization (Weeks 2-4)"> </label><span class="action-text">Apply length-calibrated titles (&lt;=60 chars) and meta descriptions from fixes/04-titles-and-descriptions.csv.</span></li>
+    </ul>
+  </div>
+  <div class="roadmap-phase">
+    <h4>Phase 4: Programmatic Scale &amp; Monitoring (Month 2) <span class="effort">Month 2</span></h4>
+    <ul>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-4-1-launch-indexable-program" data-title="Launch indexable programmatic Pokemon stat/CP/IV pages (/pokemon/{slug}) powered by data/pkm-pokemon-data.json." data-severity="" data-category-label="Phase 4: Programmatic Scale &amp; Monitoring (Month 2)"> </label><span class="action-text">Launch indexable programmatic Pokemon stat/CP/IV pages (/pokemon/{slug}) powered by data/pkm-pokemon-data.json.</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-4-2-re-enable-verified-multi" data-title="Re-enable verified multilingual routes (/es/, /pt-br/, /fr/, /de/) with full bi-directional hreflang tags." data-severity="" data-category-label="Phase 4: Programmatic Scale &amp; Monitoring (Month 2)"> </label><span class="action-text">Re-enable verified multilingual routes (/es/, /pt-br/, /fr/, /de/) with full bi-directional hreflang tags.</span></li>
+      <li class="action-check-item"><label class="remediation-check no-print"><input type="checkbox" class="fix-checkbox" data-check-id="plan-4-3-execute-30-day-drift-com" data-title="Execute 30-day drift comparison (drift_compare.py) and SERP grounding recheck." data-severity="" data-category-label="Phase 4: Programmatic Scale &amp; Monitoring (Month 2)"> </label><span class="action-text">Execute 30-day drift comparison (drift_compare.py) and SERP grounding recheck.</span></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ======================================================= 10. 30-DAY RECHECK SCHEDULE === -->
+<div class="section" id="sec-10">
+  <div class="section-header">
+    <div class="section-header-row">
+      <div class="section-header-title"><h2>10. 30-Day Recheck Schedule</h2></div>
+    </div>
+  </div>
+  <div class="highlight"><strong>Target Recheck Date:</strong> 2026-12-31</div>
+  <table>
+    <thead><tr><th>Check / Metric</th><th>Baseline</th><th>Target</th><th>Verification Method</th><th>Due</th></tr></thead>
+    <tbody>
+      <tr><td colspan="5">Re-run crawl_site.py and page_checks.py to verify 100% absolute canonicals, 0 orphan sitemap URLs, h1_count=1 on all 24 pages, and title_len &lt;= 60.</td></tr>
+      <tr><td colspan="5">Re-run sitemap_discovery.py and agentic_check.py to confirm robots.txt Sitemap validation passes and /llms.txt returns HTTP 200.</td></tr>
+      <tr><td colspan="5">Re-run preload_check.py to confirm Cache-Control: no-store is removed from public GET routes and bfcache eligibility is restored.</td></tr>
+      <tr><td colspan="5">Re-run the 5 Search &amp; Entity Grounding queries to verify pokemoncalculator.online 301-redirects to pokemoncalculator.site and UTF-8 mojibake in indexed snippets clears.</td></tr>
+    </tbody></table>
+</div>
+
+<!-- ======================================================= 11. SCOPE, SOURCES & LIMITATIONS === -->
+<div class="section section-trailing" id="sec-11">
+  <hr class="divider">
+  <h3>11. Scope, Sources &amp; Data Limitations</h3>
+  <p>Audited URL: <strong>http://localhost:8000/</strong> | Pages Crawled: <strong>24</strong> | HTML Pages: <strong>24</strong> | Sitemap URLs: <strong>23</strong></p>
+  <table>
+    <thead><tr><th>Data Source</th><th>Status / Coverage</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>render_page</td><td>Used</td><td>-</td></tr>
+      <tr><td>crawl_site</td><td>Used</td><td>-</td></tr>
+      <tr><td>sitemap_discovery</td><td>Used</td><td>-</td></tr>
+      <tr><td>transport_check</td><td>Used</td><td>-</td></tr>
+      <tr><td>page_checks</td><td>Used</td><td>-</td></tr>
+      <tr><td>content_quality</td><td>Used</td><td>-</td></tr>
+      <tr><td>metadata_template</td><td>Used</td><td>-</td></tr>
+      <tr><td>keyword_discover</td><td>Used</td><td>-</td></tr>
+      <tr><td>agentic_check</td><td>Used</td><td>-</td></tr>
+      <tr><td>preload_check</td><td>Used</td><td>-</td></tr>
+      <tr><td>WebSearch</td><td>Used</td><td>-</td></tr>
+    </tbody>
+  </table>
+  <div class="highlight">
+    <strong>Unavailable Data Sources:</strong>
+    <ul>
+      <li>GSC</li>
+      <li>GA4</li>
+      <li>CrUX</li>
+      <li>PageSpeed Insights API</li>
+      <li>DataForSEO</li>
+      <li>Playwright Chromium headless browser</li>
+    </ul>
+  </div>
+  <h4>Data Limitations &amp; Caveats</h4>
+  <ul>
+    <li>No Google Search Console (GSC), GA4, CrUX, or PageSpeed Insights API credentials configured; traffic, click, and field CWV metrics are unmeasured.</li>
+    <li>No paid keyword/SERP API (DataForSEO/Ahrefs/Semrush) connected; keyword search volumes, difficulty scores, and numeric positions are strictly null.</li>
+    <li>Playwright Chromium headless binary could not be downloaded due to sandbox egress restrictions to cdn.playwright.dev; HTML rendering and checks ran in raw HTTP mode (site is server-side PHP, is_spa=false).</li>
+  </ul>
+  <p style="color: #6b7280; font-size: 9pt; margin-top: 5mm;">Report generated by Claude SEO for pokemoncalculator.site, December 01, 2026.</p>
+</div>
+</main>
+<script>
+(function() {
+  "use strict";
+  var toolbar = document.querySelector(".workbench-toolbar");
+  if (!toolbar) return;
+
+  var domainKey = toolbar.getAttribute("data-storage-key") || ("claude-seo:" + (toolbar.getAttribute("data-domain") || "report") + ":default:00000000");
+  var themeKey = domainKey + ":theme";
+  var state = { severity: "all", category: "all", query: "", checked: {} };
+
+  function loadChecked() {
+    try {
+      var raw = window.localStorage.getItem(domainKey);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+          var clean = {};
+          Object.keys(parsed).forEach(function(k) {
+            if (Object.prototype.hasOwnProperty.call(parsed, k)) {
+              clean[k] = Boolean(parsed[k]);
+            }
+          });
+          state.checked = clean;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function saveChecked() {
+    try {
+      window.localStorage.setItem(domainKey, JSON.stringify(state.checked));
+    } catch (e) {}
+  }
+
+  function isChecked(id) {
+    return Boolean(id) && Object.prototype.hasOwnProperty.call(state.checked, id) && Boolean(state.checked[id]);
+  }
+
+  function sanitizeMarkdownText(text) {
+    return String(text || "").replace(/```/g, "\\`\\`\\`").replace(/[\r\n\u2028\u2029]+/g, " ").trim();
+  }
+
+  function announce(msg) {
+    var el = toolbar.querySelector("[data-wb-status]");
+    if (el) el.textContent = msg;
+  }
+
+  function copyText(text, sourceEl, okMessage, onCopied) {
+    function done() {
+      announce(okMessage || "Copied to clipboard.");
+      if (typeof onCopied === "function") onCopied();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function() {
+        fallbackCopy(text, sourceEl, done);
+      });
+    } else {
+      fallbackCopy(text, sourceEl, done);
+    }
+  }
+
+  function fallbackCopy(text, sourceEl, onSuccess) {
+    try {
+      var sel = window.getSelection();
+      if (sourceEl && sel) {
+        var range = document.createRange();
+        range.selectNodeContents(sourceEl);
+        sel.removeAllRanges();
+        sel.addRange(range);
+        if (document.execCommand && document.execCommand("copy")) {
+          sel.removeAllRanges();
+          onSuccess();
+          return;
+        }
+        sel.removeAllRanges();
+      }
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var copied = Boolean(document.execCommand && document.execCommand("copy"));
+      document.body.removeChild(ta);
+      if (copied) {
+        onSuccess();
+      } else {
+        announce("Copy unavailable in this browser.");
+      }
+    } catch (e) {
+      announce("Copy unavailable in this browser.");
+    }
+  }
+
+  var findings = Array.prototype.slice.call(document.querySelectorAll(".finding-item"));
+  var checkboxes = Array.prototype.slice.call(document.querySelectorAll(".fix-checkbox"));
+  var categoryBlocks = Array.prototype.slice.call(document.querySelectorAll(".category-block"));
+
+  if (findings.length === 0) {
+    Array.prototype.slice.call(toolbar.querySelectorAll("[data-wb-findings-only]")).forEach(function(el) {
+      el.classList.add("wb-hidden");
+    });
+  }
+  if (checkboxes.length === 0) {
+    Array.prototype.slice.call(toolbar.querySelectorAll("[data-wb-checks-only]")).forEach(function(el) {
+      el.classList.add("wb-hidden");
+    });
+  }
+
+  function updateCounts() {
+    var counts = { all: findings.length, critical: 0, high: 0, medium: 0, low: 0 };
+    findings.forEach(function(item) {
+      var sev = (item.getAttribute("data-severity") || "").toLowerCase();
+      if (Object.prototype.hasOwnProperty.call(counts, sev)) counts[sev] += 1;
+    });
+    Object.keys(counts).forEach(function(key) {
+      var badge = toolbar.querySelector('[data-count-for="' + key + '"]');
+      if (badge) badge.textContent = String(counts[key]);
+    });
+  }
+
+  function updateProgress() {
+    var doneCount = 0;
+    checkboxes.forEach(function(cb) {
+      var id = cb.getAttribute("data-check-id") || "";
+      var isDone = isChecked(id);
+      cb.checked = isDone;
+      if (isDone) doneCount += 1;
+      var host = cb.closest(".finding-item, .action-check-item");
+      if (host) host.classList.toggle("is-resolved", isDone);
+    });
+    var progress = toolbar.querySelector("[data-wb-progress]");
+    if (progress) {
+      progress.textContent = String(doneCount) + " of " + String(checkboxes.length) + " fixes checked";
+    }
+  }
+
+  function applyFilters() {
+    var q = state.query.trim().toLowerCase();
+    var visibleCount = 0;
+    findings.forEach(function(item) {
+      var sev = (item.getAttribute("data-severity") || "").toLowerCase();
+      var cat = (item.getAttribute("data-category") || "").toLowerCase();
+      var text = (item.textContent || "").toLowerCase();
+      var okSev = state.severity === "all" || sev === state.severity;
+      var okCat = state.category === "all" || cat === state.category;
+      var okQuery = !q || text.indexOf(q) !== -1;
+      var matched = okSev && okCat && okQuery;
+      item.classList.toggle("wb-hidden", !matched);
+      if (matched) visibleCount += 1;
+    });
+
+    var isFiltering = state.severity !== "all" || state.category !== "all" || q.length > 0;
+    categoryBlocks.forEach(function(block) {
+      if (!isFiltering) {
+        block.classList.remove("wb-hidden");
+        return;
+      }
+      var catSlug = (block.getAttribute("data-category") || "").toLowerCase();
+      var blockItems = Array.prototype.slice.call(block.querySelectorAll(".finding-item"));
+      var hasVisible = blockItems.some(function(el) {
+        return !el.classList.contains("wb-hidden");
+      });
+      var matchesCatOnly = state.category !== "all" && catSlug === state.category && blockItems.length === 0 && state.severity === "all" && !q;
+      block.classList.toggle("wb-hidden", !(hasVisible || matchesCatOnly));
+    });
+
+    var emptyEl = document.querySelector("[data-wb-empty]");
+    if (emptyEl) {
+      emptyEl.classList.toggle("wb-hidden", !(isFiltering && findings.length > 0 && visibleCount === 0));
+    }
+  }
+
+  document.addEventListener("click", function(event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+
+    var pill = target.closest("[data-filter-severity]");
+    if (pill) {
+      state.severity = pill.getAttribute("data-filter-severity") || "all";
+      toolbar.querySelectorAll("[data-filter-severity]").forEach(function(btn) {
+        btn.classList.toggle("active", btn === pill);
+      });
+      applyFilters();
+      return;
+    }
+
+    var actionBtn = target.closest("[data-action]");
+    if (!actionBtn) return;
+    var action = actionBtn.getAttribute("data-action");
+
+    if (action === "copy-code") {
+      var card = actionBtn.closest(".fix-card");
+      var codeEl = card ? card.querySelector("pre.code-block code, pre.code-block") : null;
+      if (codeEl) {
+        var defaultLabel = actionBtn.getAttribute("data-default-label") || "Copy Snippet";
+        copyText(codeEl.textContent || "", codeEl, "Code snippet copied.", function() {
+          if (actionBtn._copyTimer) {
+            window.clearTimeout(actionBtn._copyTimer);
+          }
+          actionBtn.textContent = "Copied";
+          actionBtn._copyTimer = window.setTimeout(function() {
+            actionBtn.textContent = defaultLabel;
+            actionBtn._copyTimer = null;
+          }, 1600);
+        });
+      }
+      return;
+    }
+
+    if (action === "copy-remaining") {
+      var lines = ["# Remaining SEO Fixes", ""];
+      checkboxes.forEach(function(cb) {
+        var id = cb.getAttribute("data-check-id") || "";
+        if (isChecked(id)) return;
+        var title = sanitizeMarkdownText(cb.getAttribute("data-title") || "Action item");
+        var sev = sanitizeMarkdownText(cb.getAttribute("data-severity") || "");
+        var cat = sanitizeMarkdownText(cb.getAttribute("data-category-label") || "");
+        var prefix = sev ? "[" + sev.toUpperCase() + "] " : "";
+        var suffix = cat ? " (" + cat + ")" : "";
+        lines.push("- [ ] " + prefix + title + suffix);
+      });
+      if (lines.length === 2) lines.push("All tracked items are checked off.");
+      copyText(lines.join("\n"), null, "Remaining items copied as Markdown.");
+      return;
+    }
+
+    if (action === "toggle-theme") {
+      var root = document.documentElement;
+      var current = root.getAttribute("data-theme");
+      var isDark = current === "dark" || (!current && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      var next = isDark ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { window.localStorage.setItem(themeKey, next); } catch (e) {}
+      announce("Switched to " + next + " theme.");
+      return;
+    }
+
+    if (action === "print-pdf") {
+      window.print();
+    }
+  });
+
+  document.addEventListener("change", function(event) {
+    var target = event.target;
+    if (!target) return;
+    if (target.matches && target.matches("[data-filter-category]")) {
+      state.category = target.value || "all";
+      applyFilters();
+      return;
+    }
+    if (target.classList && target.classList.contains("fix-checkbox")) {
+      var id = target.getAttribute("data-check-id") || "";
+      if (id) {
+        state.checked[id] = Boolean(target.checked);
+        saveChecked();
+        updateProgress();
+      }
+    }
+  });
+
+  document.addEventListener("input", function(event) {
+    var target = event.target;
+    if (target && target.matches && target.matches("[data-filter-search]")) {
+      state.query = target.value || "";
+      applyFilters();
+    }
+  });
+
+  try {
+    var savedTheme = window.localStorage.getItem(themeKey);
+    if (savedTheme === "dark" || savedTheme === "light") {
+      document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+  } catch (e) {}
+
+  loadChecked();
+  updateCounts();
+  updateProgress();
+  applyFilters();
+})();
+</script>
+</body>
+</html>

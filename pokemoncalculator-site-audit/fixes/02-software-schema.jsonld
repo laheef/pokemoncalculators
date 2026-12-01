@@ -1,0 +1,20 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://pokemoncalculator.site/pokemon-go-cp-calculator#software",
+  "name": "Pokemon GO CP Calculator",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "All Web Browsers",
+  "url": "https://pokemoncalculator.site/pokemon-go-cp-calculator",
+  "description": "Calculate Combat Power (CP), max CP, HP, power-up costs, and IV combinations for any Pokemon in Pokemon GO across Levels 1 to 50.",
+  "softwareVersion": "2.0",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@id": "https://pokemoncalculator.site/#organization"
+  }
+}

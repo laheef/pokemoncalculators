@@ -1,0 +1,114 @@
+{
+  "url": "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "Pok\u00e9mon GO IV Calculator & Appraisal Guide [2026] \u2014 Pokemon Calculator Hub",
+    "title_length": 74,
+    "title_count": 1,
+    "meta_description": "Complete guide to Pok\u00e9mon GO IVs, appraisal stars, and PvP stat product rankings.",
+    "meta_description_length": 81,
+    "h1": [
+      "Pok\u00e9mon GO IV Calculator & Appraisal Guide (2026): How to Find 100% IVs and Rank 1 PvP Spreads"
+    ],
+    "h1_count": 1,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+    "canonical_status": "self",
+    "canonical_note": null,
+    "meta_robots": "robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 0,
+    "lang": "en",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 0,
+      "missing_alt": 0,
+      "empty_alt": 0,
+      "missing_dimensions": 0,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 53,
+      "without_text": 0,
+      "generic_anchor": 0,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 52,
+      "query_params": []
+    },
+    "html_bytes": 29820,
+    "dom": {
+      "nodes": 267,
+      "max_depth": 11,
+      "max_children": 41,
+      "widest_element": "head"
+    },
+    "open_graph": {
+      "og:type": "article",
+      "og:site_name": "Pokemon Calculator Hub",
+      "og:title": "Pok\u00e9mon GO IV Calculator & Appraisal Guide [2026] \u2014 Pokemon Calculator Hub",
+      "og:description": "Complete guide to Pok\u00e9mon GO IVs, appraisal stars, and PvP stat product rankings.",
+      "og:url": "/blog/pokemon-go-iv-chart-guide",
+      "og:image": "http://localhost:8000/assets/img/og-banner.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:locale": "en_US"
+    },
+    "jsonld_blocks": 4,
+    "jsonld_invalid": 0,
+    "word_count": 296,
+    "words_measured": true,
+    "title_relevance": 0.67,
+    "description_relevance": 0.8
+  },
+  "findings": [
+    {
+      "id": "title-too-long",
+      "severity": "Medium",
+      "message": "The title is longer than 60 characters and may be truncated in results. This is a display heuristic, not a published search engine limit.",
+      "evidence": "74 characters: Pok\u00e9mon GO IV Calculator & Appraisal Guide [2026] \u2014 Pokemon Calculator Hub"
+    }
+  ],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 1,
+    "Low": 0,
+    "total": 1,
+    "checks_run": 45
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "pages": [
+    {
+      "url": "http://localhost:8000/",
+      "title": "Pokemon Calculator Hub \u2014 Free Battle & GO Calculators",
+      "description": "Free, accurate Pokemon calculators and competitive tools for trainers worldwide. Calculate CP, IVs, Stardust, Evolutions, Speed Tiers, and Damage.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/about",
+      "title": "About Us \u2014 Pok\u00e9mon Calculator Hub & Strategy Suite",
+      "description": "Learn about Pokemon Calculator Hub: our mission, mathematical precision, Game Master parity, 1,025+ Pokemon database, and commitment to free, transparent traine...",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/blog",
+      "title": "Pokemon Guides, Meta Strategy & Event Blog \u2014 Pokemon Calculator Hub",
+      "description": "Read the latest Pokemon GO guides, competitive VGC strategies, Community Day tips, and raid counters.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+      "title": "Competitive Pok\u00e9mon Damage Calculation & Formula Guide [2026] \u2014 Pokemon Calculator Hub",
+      "description": "Learn how competitive damage rolls, EV spreads, weather, and STAB modifiers work in VGC.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+      "title": "Pok\u00e9mon GO Catch Rate Formula & Raid Mechanics [2026] \u2014 Pokemon Calculator Hub",
+      "description": "Official Niantic catch formula explained: BCR, CPM, ball bonuses, and throw multipliers.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+      "title": "Pok\u00e9mon GO Evolution CP Multipliers & Formula Guide [2026] \u2014 Pokemon Calculator Hub",
+      "description": "Predict evolved CP accurately before spending candy in Pok\u00e9mon GO.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+      "title": "Pok\u00e9mon GO IV Calculator & Appraisal Guide [2026] \u2014 Pokemon Calculator Hub",
+      "description": "Complete guide to Pok\u00e9mon GO IVs, appraisal stars, and PvP stat product rankings.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+      "title": "Pok\u00e9mon VGC Speed Tiers & Turn Order Mechanics [2026] \u2014 Pokemon Calculator Hub",
+      "description": "Interactive Speed Tiers guide for competitive VGC, Tailwind, Choice Scarf, and Trick Room.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+      "title": "Pok\u00e9mon GO Stardust & Power-Up Efficiency Guide [2026] \u2014 Pokemon Calculator Hub",
+      "description": "Optimal resource guide for Stardust, Candy XL, and Lucky Pok\u00e9mon power-up costs.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/blog?cat=gameplay-guides",
+      "title": "Pokemon Guides, Meta Strategy & Event Blog \u2014 Pokemon Calculator Hub",
+      "description": "Read the latest Pokemon GO guides, competitive VGC strategies, Community Day tips, and raid counters.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/calculators",
+      "title": "All Pokemon Calculators & Interactive Battle Tools \u2014 Pokemon Calculator Hub",
+      "description": "Browse our complete suite of free Pokemon GO and competitive calculators: CP, IV, Stardust, Damage, Speed Tiers, and Evolution predictions.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/contact",
+      "title": "Contact Us \u2014 Pok\u00e9mon Calculator Hub Support",
+      "description": "Contact the Pokemon Calculator Hub team. Submit feedback, report calculation bugs, request new tools, or submit general inquiries.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/cookie-policy",
+      "title": "Cookie Policy \u2014 Pok\u00e9mon Calculator Hub",
+      "description": "Understand how Pokemon Calculator Hub uses cookies, sessions, and browser localStorage for theme preferences and fast calculation performance.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/pokemon-damage-calculator",
+      "title": "Pokemon Damage Calculator [2026] \u2014 Gen 1\u20139 Competitive Battle Damage",
+      "description": "Calculate exact battle damage, OHKO chances, stat stages, abilities, items, and weather modifiers for competitive Pokemon battling.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/pokemon-go-catch-rate-calculator",
+      "title": "Pokemon GO Catch Rate Calculator [2026] \u2014 Catch Probability & Ball Guide",
+      "description": "Calculate catch rate percentages for any Pokemon in Pokemon GO with Poke Ball types, Razz/Silver/Golden berries, type medals, and weather boost.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/pokemon-go-cp-calculator",
+      "title": "Pokemon GO CP Calculator [2026] \u2014 Combat Power, IVs & Stats",
+      "description": "Calculate CP, HP, and power-up costs for all Pokemon in Pokemon GO. Interactive sliders, IV matrix, and Great/Ultra League ratings.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/pokemon-go-evolution-cp-calculator",
+      "title": "Pokemon GO Evolution CP Calculator [2026] \u2014 CP Range & Candy Predictor",
+      "description": "Predict the exact CP of your Pokemon after evolving. Check Great League & Ultra League CP caps, candy costs, and evolution item requirements.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/pokemon-go-iv-calculator",
+      "title": "Pokemon GO IV Calculator [2026] \u2014 Appraisal & PvP Rank Checker",
+      "description": "Find exact IV percentages, star ratings, and PvP stat product rankings for Pokemon GO. Fast, accurate, and updated with Gen 1\u20139 data.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/pokemon-go-stat-calculator",
+      "title": "Pokemon GO Stat Calculator [2026] \u2014 Base & In-Game Stats",
+      "description": "Compute effective Attack, Defense, Stamina, CP, and HP stats for Pokemon GO across levels 1\u201350 using exact CPM scaling formulas.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/privacy-policy",
+      "title": "Privacy Policy \u2014 Pok\u00e9mon Calculator Hub",
+      "description": "Read the Privacy Policy for Pokemon Calculator Hub. Understand how we handle data, cookies, analytics, and user privacy in compliance with GDPR and CCPA.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/speed-tiers",
+      "title": "Pokemon Speed Tiers [2026] \u2014 Competitive Speed Benchmark & VGC Matrix",
+      "description": "Interactive Pokemon Speed Tiers list for Gen 9 VGC and Smogon tiers. Compare real speed values with Choice Scarf, Tailwind, and Booster Energy boosts.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/stardust-calculator",
+      "title": "Pokemon GO Stardust Calculator [2026] \u2014 Power-Up & Trade Cost Guide",
+      "description": "Calculate total Stardust, Regular Candy, and XL Candy needed to level up any Pokemon in Pokemon GO up to level 50. Includes Shadow, Purified, and Lucky discounts.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/terms-of-service",
+      "title": "Terms and Conditions \u2014 Pok\u00e9mon Calculator Hub",
+      "description": "Read the Terms and Conditions of Pokemon Calculator Hub. Understand our fair use policy, intellectual property disclaimers, and terms of service.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    },
+    {
+      "url": "http://localhost:8000/type-chart",
+      "title": "Pokemon Type Chart & Matchup Matrix [Gen 1\u20139] \u2014 Pokemon Calculator Hub",
+      "description": "Interactive Pokemon Type Chart showing strengths, weaknesses, resistances, and immunities for all 18 Pokemon types across Gen 1\u20139.",
+      "templated": false,
+      "severity": "none",
+      "cta_phrase": null,
+      "flags": [],
+      "signals": []
+    }
+  ],
+  "pages_checked": 24,
+  "templated_count": 0,
+  "templated_ratio": 0.0,
+  "shared_cta_phrases": {},
+  "site_flags": [],
+  "site_risk": "low",
+  "method": "heuristic"
+}

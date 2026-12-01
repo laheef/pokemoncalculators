@@ -1,0 +1,38 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pokemoncalculator.site/#organization",
+      "name": "Pokemon Calculator Hub",
+      "url": "https://pokemoncalculator.site/",
+      "sameAs": [
+        "https://github.com/laheef/pokemoncalculators"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://pokemoncalculator.site/#website",
+      "name": "Pokemon Calculator Hub",
+      "alternateName": [
+        "Pok\u00e9mon Calculator Hub",
+        "PokemonCalculators",
+        "PKM Calc Hub"
+      ],
+      "url": "https://pokemoncalculator.site/",
+      "inLanguage": "en-US",
+      "description": "Free, accurate Pokemon GO and competitive VGC calculators for CP, IVs, evolution, stardust costs, damage rolls, speed tiers, and catch rate.",
+      "publisher": {
+        "@id": "https://pokemoncalculator.site/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://pokemoncalculator.site/calculators?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ]
+}

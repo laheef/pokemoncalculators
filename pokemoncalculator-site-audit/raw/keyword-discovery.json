@@ -1,0 +1,1735 @@
+{
+  "data_source": "unmeasured_discovery",
+  "note": "Free discovery (on-site n-grams + optional autocomplete). Search volume and difficulty are unmeasured; connect GSC, DataForSEO, or Ahrefs for measured metrics.",
+  "autocomplete_status": "disabled",
+  "keywords": [
+    {
+      "keyword": "calculator hub",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 22,
+      "doc_frequency": 16,
+      "relevance_score": 290.0,
+      "cluster": "calculator",
+      "urls": [
+        "http://localhost:8000/",
+        "http://localhost:8000/about",
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/blog?cat=gameplay-guides",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions",
+        "http://localhost:8000/type-chart"
+      ]
+    },
+    {
+      "keyword": "pokemon calculator hub",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 16,
+      "doc_frequency": 16,
+      "relevance_score": 232.88,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/",
+        "http://localhost:8000/about",
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/blog?cat=gameplay-guides",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions",
+        "http://localhost:8000/type-chart"
+      ]
+    },
+    {
+      "keyword": "pokemon go",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 24,
+      "doc_frequency": 12,
+      "relevance_score": 204.0,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog?cat=gameplay-guides",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator",
+        "http://localhost:8000/pokemon-go-cp-calculator",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator",
+        "http://localhost:8000/pokemon-go-iv-calculator",
+        "http://localhost:8000/pokemon-go-stat-calculator",
+        "http://localhost:8000/stardust-calculator"
+      ]
+    },
+    {
+      "keyword": "pokemon calculator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 16,
+      "doc_frequency": 16,
+      "relevance_score": 202.5,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/",
+        "http://localhost:8000/about",
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/blog?cat=gameplay-guides",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions",
+        "http://localhost:8000/type-chart"
+      ]
+    },
+    {
+      "keyword": "pok\u00e9mon go",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 12,
+      "doc_frequency": 6,
+      "relevance_score": 75.0,
+      "cluster": "go",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator",
+        "http://localhost:8000/pokemon-go-cp-calculator"
+      ]
+    },
+    {
+      "keyword": "calculator 2026",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 7,
+      "doc_frequency": 7,
+      "relevance_score": 57.75,
+      "cluster": "calculator",
+      "urls": [
+        "http://localhost:8000/pokemon-damage-calculator",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator",
+        "http://localhost:8000/pokemon-go-cp-calculator",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator",
+        "http://localhost:8000/pokemon-go-iv-calculator",
+        "http://localhost:8000/pokemon-go-stat-calculator",
+        "http://localhost:8000/stardust-calculator"
+      ]
+    },
+    {
+      "keyword": "2026 pokemon calculator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 6,
+      "relevance_score": 51.75,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide"
+      ]
+    },
+    {
+      "keyword": "pok\u00e9mon calculator hub",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 5,
+      "relevance_score": 45.28,
+      "cluster": "calculator",
+      "urls": [
+        "http://localhost:8000/about",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions"
+      ]
+    },
+    {
+      "keyword": "2026 pokemon",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 6,
+      "relevance_score": 45.0,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide"
+      ]
+    },
+    {
+      "keyword": "speed tiers",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 10,
+      "doc_frequency": 4,
+      "relevance_score": 42.0,
+      "cluster": "tiers",
+      "urls": [
+        "http://localhost:8000/",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/speed-tiers"
+      ]
+    },
+    {
+      "keyword": "pok\u00e9mon calculator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 5,
+      "relevance_score": 39.38,
+      "cluster": "calculator",
+      "urls": [
+        "http://localhost:8000/about",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions"
+      ]
+    },
+    {
+      "keyword": "guide 2026",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 4,
+      "relevance_score": 29.0,
+      "cluster": "guide",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide"
+      ]
+    },
+    {
+      "keyword": "guide 2026 pokemon",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 4,
+      "relevance_score": 27.6,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide"
+      ]
+    },
+    {
+      "keyword": "go catch rate",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 2,
+      "relevance_score": 25.88,
+      "cluster": "go",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator"
+      ]
+    },
+    {
+      "keyword": "catch rate",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 7,
+      "doc_frequency": 2,
+      "relevance_score": 24.75,
+      "cluster": "rate",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator"
+      ]
+    },
+    {
+      "keyword": "cp calculator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 2,
+      "relevance_score": 22.5,
+      "cluster": "calculator",
+      "urls": [
+        "http://localhost:8000/pokemon-go-cp-calculator",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator"
+      ]
+    },
+    {
+      "keyword": "evolution cp",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 2,
+      "relevance_score": 22.5,
+      "cluster": "cp",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator"
+      ]
+    },
+    {
+      "keyword": "go catch",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 2,
+      "relevance_score": 22.5,
+      "cluster": "go",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator"
+      ]
+    },
+    {
+      "keyword": "go iv",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 6,
+      "doc_frequency": 2,
+      "relevance_score": 22.5,
+      "cluster": "go",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/pokemon-go-iv-calculator"
+      ]
+    },
+    {
+      "keyword": "go iv calculator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 2,
+      "relevance_score": 22.42,
+      "cluster": "calculator",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/pokemon-go-iv-calculator"
+      ]
+    },
+    {
+      "keyword": "iv calculator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 5,
+      "doc_frequency": 2,
+      "relevance_score": 19.5,
+      "cluster": "calculator",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/pokemon-go-iv-calculator"
+      ]
+    },
+    {
+      "keyword": "go evolution cp",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 17.25,
+      "cluster": "go",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator"
+      ]
+    },
+    {
+      "keyword": "pokemon go iv",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 16.39,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/pokemon-go-iv-calculator"
+      ]
+    },
+    {
+      "keyword": "pokemon speed tiers",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 15.52,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/speed-tiers"
+      ]
+    },
+    {
+      "keyword": "go evolution",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 15.0,
+      "cluster": "go",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator"
+      ]
+    },
+    {
+      "keyword": "pok\u00e9mon go catch",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 13.8,
+      "cluster": "go",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator"
+      ]
+    },
+    {
+      "keyword": "pokemon speed",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 2,
+      "relevance_score": 13.5,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/speed-tiers"
+      ]
+    },
+    {
+      "keyword": "terms and conditions",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 1,
+      "relevance_score": 12.94,
+      "cluster": "terms",
+      "urls": [
+        "http://localhost:8000/terms-and-conditions"
+      ]
+    },
+    {
+      "keyword": "go stardust",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 12.75,
+      "cluster": "go",
+      "urls": [
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/stardust-calculator"
+      ]
+    },
+    {
+      "keyword": "pokemon damage calculator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 12.08,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/pokemon-damage-calculator"
+      ]
+    },
+    {
+      "keyword": "pokemon go catch",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 12.08,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator"
+      ]
+    },
+    {
+      "keyword": "pokemon go evolution",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 12.08,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator"
+      ]
+    },
+    {
+      "keyword": "privacy policy",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 1,
+      "relevance_score": 11.25,
+      "cluster": "policy",
+      "urls": [
+        "http://localhost:8000/privacy-policy"
+      ]
+    },
+    {
+      "keyword": "type chart",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 4,
+      "doc_frequency": 1,
+      "relevance_score": 11.25,
+      "cluster": "type",
+      "urls": [
+        "http://localhost:8000/type-chart"
+      ]
+    },
+    {
+      "keyword": "catch rate calculator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.78,
+      "cluster": "calculator",
+      "urls": [
+        "http://localhost:8000/pokemon-go-catch-rate-calculator"
+      ]
+    },
+    {
+      "keyword": "evolution cp calculator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.78,
+      "cluster": "calculator",
+      "urls": [
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator"
+      ]
+    },
+    {
+      "keyword": "go cp calculator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.78,
+      "cluster": "calculator",
+      "urls": [
+        "http://localhost:8000/pokemon-go-cp-calculator"
+      ]
+    },
+    {
+      "keyword": "go stat calculator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.78,
+      "cluster": "calculator",
+      "urls": [
+        "http://localhost:8000/pokemon-go-stat-calculator"
+      ]
+    },
+    {
+      "keyword": "pokemon go stat",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.78,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/pokemon-go-stat-calculator"
+      ]
+    },
+    {
+      "keyword": "damage calculator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 10.5,
+      "cluster": "calculator",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/pokemon-damage-calculator"
+      ]
+    },
+    {
+      "keyword": "pokemon damage",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 2,
+      "relevance_score": 10.5,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/pokemon-damage-calculator"
+      ]
+    },
+    {
+      "keyword": "blog pokemon calculator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 10.35,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ]
+    },
+    {
+      "keyword": "cp calculator 2026",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 10.35,
+      "cluster": "calculator",
+      "urls": [
+        "http://localhost:8000/pokemon-go-cp-calculator",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator"
+      ]
+    },
+    {
+      "keyword": "event blog pokemon",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 10.35,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ]
+    },
+    {
+      "keyword": "formula guide 2026",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 10.35,
+      "cluster": "guide",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide"
+      ]
+    },
+    {
+      "keyword": "mechanics 2026 pokemon",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 10.35,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide"
+      ]
+    },
+    {
+      "keyword": "meta strategy event",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 10.35,
+      "cluster": "strategy",
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ]
+    },
+    {
+      "keyword": "policy pok\u00e9mon calculator",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 10.35,
+      "cluster": "calculator",
+      "urls": [
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy"
+      ]
+    },
+    {
+      "keyword": "strategy event blog",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 2,
+      "doc_frequency": 2,
+      "relevance_score": 10.35,
+      "cluster": "strategy",
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ]
+    },
+    {
+      "keyword": "pokemon type chart",
+      "data_source": "unmeasured_discovery",
+      "source_type": "onsite_ngram",
+      "search_volume": null,
+      "difficulty_score": null,
+      "current_position": null,
+      "frequency": 3,
+      "doc_frequency": 1,
+      "relevance_score": 10.06,
+      "cluster": "pokemon",
+      "urls": [
+        "http://localhost:8000/type-chart"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "question": "How does calculator hub work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/",
+        "http://localhost:8000/about",
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/blog?cat=gameplay-guides",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions",
+        "http://localhost:8000/type-chart"
+      ]
+    },
+    {
+      "question": "How does pokemon calculator hub work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/",
+        "http://localhost:8000/about",
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/blog?cat=gameplay-guides",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions",
+        "http://localhost:8000/type-chart"
+      ]
+    },
+    {
+      "question": "How does pokemon calculator work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/",
+        "http://localhost:8000/about",
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/blog?cat=gameplay-guides",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions",
+        "http://localhost:8000/type-chart"
+      ]
+    },
+    {
+      "question": "What is calculator hub?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/",
+        "http://localhost:8000/about",
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/blog?cat=gameplay-guides",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions",
+        "http://localhost:8000/type-chart"
+      ]
+    },
+    {
+      "question": "What is pokemon calculator hub?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/",
+        "http://localhost:8000/about",
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/blog?cat=gameplay-guides",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions",
+        "http://localhost:8000/type-chart"
+      ]
+    },
+    {
+      "question": "What is pokemon calculator?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/",
+        "http://localhost:8000/about",
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/blog?cat=gameplay-guides",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions",
+        "http://localhost:8000/type-chart"
+      ]
+    },
+    {
+      "question": "How does pokemon go work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog?cat=gameplay-guides",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator",
+        "http://localhost:8000/pokemon-go-cp-calculator",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator",
+        "http://localhost:8000/pokemon-go-iv-calculator",
+        "http://localhost:8000/pokemon-go-stat-calculator",
+        "http://localhost:8000/stardust-calculator"
+      ]
+    },
+    {
+      "question": "What is pokemon go?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog?cat=gameplay-guides",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator",
+        "http://localhost:8000/pokemon-go-cp-calculator",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator",
+        "http://localhost:8000/pokemon-go-iv-calculator",
+        "http://localhost:8000/pokemon-go-stat-calculator",
+        "http://localhost:8000/stardust-calculator"
+      ]
+    },
+    {
+      "question": "How does calculator 2026 work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/pokemon-damage-calculator",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator",
+        "http://localhost:8000/pokemon-go-cp-calculator",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator",
+        "http://localhost:8000/pokemon-go-iv-calculator",
+        "http://localhost:8000/pokemon-go-stat-calculator",
+        "http://localhost:8000/stardust-calculator"
+      ]
+    },
+    {
+      "question": "What is calculator 2026?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/pokemon-damage-calculator",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator",
+        "http://localhost:8000/pokemon-go-cp-calculator",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator",
+        "http://localhost:8000/pokemon-go-iv-calculator",
+        "http://localhost:8000/pokemon-go-stat-calculator",
+        "http://localhost:8000/stardust-calculator"
+      ]
+    },
+    {
+      "question": "How does 2026 pokemon calculator work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide"
+      ]
+    },
+    {
+      "question": "How does pok\u00e9mon go work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator",
+        "http://localhost:8000/pokemon-go-cp-calculator"
+      ]
+    },
+    {
+      "question": "What is 2026 pokemon calculator?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide"
+      ]
+    },
+    {
+      "question": "What is pok\u00e9mon go?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator",
+        "http://localhost:8000/pokemon-go-cp-calculator"
+      ]
+    },
+    {
+      "question": "How does pok\u00e9mon calculator hub work?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/about",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions"
+      ]
+    },
+    {
+      "question": "What is pok\u00e9mon calculator hub?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/about",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions"
+      ]
+    },
+    {
+      "question": "How Evolution CP Works in Pok\u00e9mon GO: Multipliers, Formulas & League CP Caps?",
+      "data_source": "unmeasured_discovery",
+      "source_type": "inferred_question",
+      "related_urls": [
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide"
+      ]
+    }
+  ],
+  "cannibalization_candidates": [
+    {
+      "phrase": "calculator hub",
+      "page_count": 16,
+      "urls": [
+        "http://localhost:8000/",
+        "http://localhost:8000/about",
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/blog?cat=gameplay-guides",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions",
+        "http://localhost:8000/type-chart"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "pokemon calculator",
+      "page_count": 11,
+      "urls": [
+        "http://localhost:8000/",
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/blog?cat=gameplay-guides",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/type-chart"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "pokemon calculator hub",
+      "page_count": 11,
+      "urls": [
+        "http://localhost:8000/",
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/blog?cat=gameplay-guides",
+        "http://localhost:8000/calculators",
+        "http://localhost:8000/type-chart"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "calculator 2026",
+      "page_count": 7,
+      "urls": [
+        "http://localhost:8000/pokemon-damage-calculator",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator",
+        "http://localhost:8000/pokemon-go-cp-calculator",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator",
+        "http://localhost:8000/pokemon-go-iv-calculator",
+        "http://localhost:8000/pokemon-go-stat-calculator",
+        "http://localhost:8000/stardust-calculator"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "2026 pokemon",
+      "page_count": 6,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "2026 pokemon calculator",
+      "page_count": 6,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "pokemon go",
+      "page_count": 6,
+      "urls": [
+        "http://localhost:8000/pokemon-go-catch-rate-calculator",
+        "http://localhost:8000/pokemon-go-cp-calculator",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator",
+        "http://localhost:8000/pokemon-go-iv-calculator",
+        "http://localhost:8000/pokemon-go-stat-calculator",
+        "http://localhost:8000/stardust-calculator"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "pok\u00e9mon go",
+      "page_count": 6,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator",
+        "http://localhost:8000/pokemon-go-cp-calculator"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "pok\u00e9mon calculator",
+      "page_count": 5,
+      "urls": [
+        "http://localhost:8000/about",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "pok\u00e9mon calculator hub",
+      "page_count": 5,
+      "urls": [
+        "http://localhost:8000/about",
+        "http://localhost:8000/contact",
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy",
+        "http://localhost:8000/terms-and-conditions"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "guide 2026",
+      "page_count": 4,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "guide 2026 pokemon",
+      "page_count": 4,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "blog pokemon",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "blog pokemon calculator",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "catch rate",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "cp calculator",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/pokemon-go-cp-calculator",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "cp calculator 2026",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/pokemon-go-cp-calculator",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "event blog",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "event blog pokemon",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "evolution cp",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "formula guide",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "formula guide 2026",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "go catch",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "go catch rate",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "go evolution",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "go evolution cp",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "http://localhost:8000/pokemon-go-evolution-cp-calculator"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "go iv",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/pokemon-go-iv-calculator"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "go iv calculator",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/pokemon-go-iv-calculator"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "go stardust",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "http://localhost:8000/stardust-calculator"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "iv calculator",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "http://localhost:8000/pokemon-go-iv-calculator"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "latest tips",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    },
+    {
+      "phrase": "latest tips guides",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    },
+    {
+      "phrase": "mechanics 2026",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "mechanics 2026 pokemon",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "meta strategy",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "meta strategy event",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "pokemon guides",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "pok\u00e9mon go catch",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "http://localhost:8000/pokemon-go-catch-rate-calculator"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "policy pok\u00e9mon",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "policy pok\u00e9mon calculator",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/cookie-policy",
+        "http://localhost:8000/privacy-policy"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "speed tiers",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "http://localhost:8000/speed-tiers"
+      ],
+      "matched_in": [
+        "h1",
+        "title"
+      ]
+    },
+    {
+      "phrase": "strategy event",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "strategy event blog",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ],
+      "matched_in": [
+        "title"
+      ]
+    },
+    {
+      "phrase": "tips guides",
+      "page_count": 2,
+      "urls": [
+        "http://localhost:8000/blog",
+        "http://localhost:8000/blog?cat=gameplay-guides"
+      ],
+      "matched_in": [
+        "h1"
+      ]
+    }
+  ]
+}

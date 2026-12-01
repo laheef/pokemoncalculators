@@ -1,0 +1,129 @@
+{
+  "url": "http://localhost:8000/",
+  "source": "file",
+  "status_code": null,
+  "headers_available": false,
+  "facts": {
+    "title": "Pokemon Calculator Hub \u2014 Free Battle & GO Calculators",
+    "title_length": 53,
+    "title_count": 1,
+    "meta_description": "Free, accurate Pokemon calculators and competitive tools for trainers worldwide. Calculate CP, IVs, Stardust, Evolutions, Speed Tiers, and Damage.",
+    "meta_description_length": 146,
+    "h1": [
+      "Master Every Pokemon Battle"
+    ],
+    "h1_count": 1,
+    "heading_level_skips": 0,
+    "template_heading_level_skips": 0,
+    "canonical": "http://localhost:8000/",
+    "canonical_status": "self",
+    "canonical_note": null,
+    "meta_robots": "robots: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    "x_robots_tag": null,
+    "x_robots_other_agents": [],
+    "hreflang_count": 0,
+    "lang": "en",
+    "has_doctype": true,
+    "meta_charset": "utf-8",
+    "header_charset": null,
+    "has_viewport": true,
+    "images": {
+      "total": 10,
+      "missing_alt": 0,
+      "empty_alt": 0,
+      "missing_dimensions": 10,
+      "first_image_lazy": false
+    },
+    "links": {
+      "total": 75,
+      "without_text": 3,
+      "generic_anchor": 3,
+      "http_on_https": 0
+    },
+    "mixed_content": 0,
+    "url": {
+      "length": 22,
+      "query_params": []
+    },
+    "html_bytes": 101976,
+    "dom": {
+      "nodes": 1067,
+      "max_depth": 12,
+      "max_children": 40,
+      "widest_element": "head"
+    },
+    "open_graph": {
+      "og:type": "website",
+      "og:site_name": "Pokemon Calculator Hub",
+      "og:title": "Pokemon Calculator Hub \u2014 Free Battle & GO Calculators",
+      "og:description": "Free, accurate Pokemon calculators and competitive tools for trainers worldwide. Calculate CP, IVs, Stardust, Evolutions, Speed Tiers, and Damage.",
+      "og:url": "/",
+      "og:image": "http://localhost:8000/assets/img/og-banner.png",
+      "og:image:width": "1200",
+      "og:image:height": "630",
+      "og:locale": "en_US"
+    },
+    "jsonld_blocks": 3,
+    "jsonld_invalid": 0,
+    "word_count": 896,
+    "words_measured": true,
+    "title_relevance": 0.83,
+    "description_relevance": 0.93
+  },
+  "findings": [
+    {
+      "id": "images-missing-dimensions",
+      "severity": "Medium",
+      "message": "Some images have no width and height attributes, which lets the layout shift while they load.",
+      "evidence": "10 of 10 images: https://raw.githubusercontent.com/PokeAPI/sprites/master/..., https://raw.githubusercontent.com/PokeAPI/sprites/master/..., https://raw.githubusercontent.com/PokeAPI/sprites/master...",
+      "count": 10
+    },
+    {
+      "id": "links-without-text",
+      "severity": "Medium",
+      "message": "Some links have no accessible text: no link text, no label and no image alt text.",
+      "evidence": "3 link(s): /, /, /",
+      "count": 3
+    },
+    {
+      "id": "generic-anchor-text",
+      "severity": "Low",
+      "message": "Some links in the content use generic text such as \"click here\", which says nothing about where they lead.",
+      "evidence": "3 link(s): \"Read More\" to http://localhost:8000/, \"Read More\" to http://localhost:8000/, \"Read More\" to http://localhost:8000/",
+      "count": 3
+    }
+  ],
+  "not_checked": [
+    {
+      "id": "noindex-header",
+      "reason": "no response headers were supplied"
+    },
+    {
+      "id": "charset-mismatch",
+      "reason": "no response headers were supplied"
+    }
+  ],
+  "thresholds": {
+    "title_min_chars": 30,
+    "title_max_chars": 60,
+    "meta_description_min_chars": 120,
+    "meta_description_max_chars": 160,
+    "url_max_chars": 100,
+    "html_max_bytes": 2000000,
+    "thin_content_min_words": 200,
+    "dom_max_depth": 32,
+    "dom_max_children": 60,
+    "title_relevance_min": 0.3,
+    "description_relevance_min": 0.2,
+    "relevance_min_words": 50,
+    "evidence_max_chars": 200
+  },
+  "summary": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 2,
+    "Low": 1,
+    "total": 3,
+    "checks_run": 45
+  }
+}

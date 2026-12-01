@@ -1,0 +1,20 @@
+{
+  "status": "ok",
+  "baseline_id": 1,
+  "url": "http://localhost:8000/",
+  "timestamp": "2026-12-01T14:33:01.523353+00:00",
+  "summary": {
+    "title": "Pokemon Calculator Hub \u2014 Free Battle & GO Calculators",
+    "meta_description": "Free, accurate Pokemon calculators and competitive tools for trainers worldwide....",
+    "canonical": "/",
+    "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+    "h1": "Master Every Pokemon Battle",
+    "h2_count": 8,
+    "h3_count": 20,
+    "schema_count": 3,
+    "og_tag_count": 9,
+    "cwv_captured": false,
+    "status_code": 200,
+    "html_hash": "b5857009d01b..."
+  }
+}

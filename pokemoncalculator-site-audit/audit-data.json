@@ -1,0 +1,990 @@
+{
+  "meta": {
+    "domain": "pokemoncalculator.site",
+    "url": "http://localhost:8000/",
+    "audit_date": "2026-12-01",
+    "pages_crawled": 24,
+    "html_pages": 24,
+    "sitemap_urls": 23,
+    "data_sources": [
+      "render_page",
+      "crawl_site",
+      "sitemap_discovery",
+      "transport_check",
+      "page_checks",
+      "content_quality",
+      "metadata_template",
+      "keyword_discover",
+      "agentic_check",
+      "preload_check",
+      "WebSearch"
+    ],
+    "unavailable": [
+      "GSC",
+      "GA4",
+      "CrUX",
+      "PageSpeed Insights API",
+      "DataForSEO",
+      "Playwright Chromium headless browser"
+    ]
+  },
+  "summary": {
+    "health_score": 63,
+    "business_type": "Publisher / Interactive Web Tools Hub (Gaming Calculators)",
+    "top_findings": [
+      "Critical/High: Every page emits a relative <link rel=\"canonical\" href=\"/...\"> and relative og:url because controllers pass home_url() with an empty BASE_URL, while robots.txt declares a relative Sitemap: /sitemap.xml.",
+      "Critical/High: Live Google SERP grounding reveals duplicate sites indexed simultaneously at pokemoncalculator.site and pokemoncalculator.online/en/ without a cross-domain 301 redirect, splitting entity authority and causing self-cannibalization.",
+      "High: All 8 calculator pages inject a hardcoded, unverified AggregateRating (ratingValue: 4.9, ratingCount: 1240) inside SoftwareApplication JSON-LD without an on-page review system, risking a Google structured data manual action.",
+      "High: Default OpenGraph/Twitter image (/assets/img/og-banner.png) and Organization.logo / Article.image return HTTP 404 across all 24 pages because public/assets/img/ is missing.",
+      "High: Calculator HTML responses are 362 KB to 743 KB (with 1,026-option <select> elements and up to 3,106 DOM nodes) and unconditional session_start() sends Cache-Control: no-store on every public page, blocking bfcache and CDN caching."
+    ],
+    "quick_wins": [
+      "Update SEO::renderHead() in app/core/SEO.php to normalize canonical and og:url via pkm_absolute_url(), and update config/routes.php so robots.txt outputs Sitemap: https://pokemoncalculator.site/sitemap.xml.",
+      "Remove the hardcoded AggregateRating block and bare-domain social sameAs links (twitter.com, discord.gg, youtube.com) from SEO::renderJsonLd() in app/core/SEO.php.",
+      "Create and deploy public/assets/img/og-banner.png (1200x630) so og:image, twitter:image, Organization.logo, and Article.image resolve with HTTP 200 across all 24 pages.",
+      "Add the missing <h1> heading to app/tools/damage-calculator.php and fix homepage 'Latest Tips & Guides' links in views/home/index.php so they link to actual /blog/{slug} posts instead of '/'.",
+      "Restrict session_start() in config/config.php to /admin and POST routes so public GET pages stop sending Cache-Control: no-store and become eligible for browser bfcache."
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 64,
+      "weight": 22,
+      "what_works": [
+        "All 24 crawled internal URLs return HTTP 200 OK with 0 broken internal links.",
+        "Dynamic XML sitemap (/sitemap.xml) is well-formed XML with 23 URLs and X-Robots-Tag: noindex, follow.",
+        "Legacy WordPress calculator slugs (/cp-calculator, /iv-calculator, /damage-calculator, etc.) have 301 redirect rules in config/routes.php.",
+        "Security headers X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin, and Permissions-Policy are present."
+      ],
+      "findings": [
+        {
+          "title": "Relative URLs in <link rel=\"canonical\"> and og:url across all 24 pages",
+          "severity": "Critical",
+          "description": "Every crawled page outputs a relative canonical path (e.g. <link rel=\"canonical\" href=\"/\"> on homepage, href=\"/pokemon-go-cp-calculator\" on tools, href=\"/blog\" on blog) and relative og:url because controllers pass home_url() while BASE_URL is empty when APP_URL is unset.",
+          "recommendation": "In app/core/SEO.php, wrap $data['canonical'] in pkm_absolute_url() whenever it does not start with http:// or https://, and set APP_URL=https://pokemoncalculator.site in production .env.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "curl -s http://localhost:8000/pokemon-go-cp-calculator | grep -E 'rel=\"canonical\"|og:url' must show full http(s):// URLs."
+        },
+        {
+          "title": "Cross-domain duplicate indexation between pokemoncalculator.site and pokemoncalculator.online",
+          "severity": "Critical",
+          "description": "Live Google SERP grounding confirms both https://pokemoncalculator.site and https://pokemoncalculator.online/en/ are indexed with identical homepage and tool content, while codebase fallbacks mix both domains (database.sql uses pokemoncalculator.site; Helpers.php line 50 and data/seed.sql use pokemoncalculator.online).",
+          "recommendation": "Configure a 301 redirect at the edge/DNS level from pokemoncalculator.online/* to https://pokemoncalculator.site/* and unify all fallback hostnames in app/core/Helpers.php and database settings.",
+          "effort": "Low",
+          "surface": "Hosting/DNS",
+          "verify_check": "curl -I https://pokemoncalculator.online/ must return HTTP 301 Location: https://pokemoncalculator.site/."
+        },
+        {
+          "title": "Relative Sitemap directive in /robots.txt fails strict validator",
+          "severity": "High",
+          "description": "config/routes.php line 95 outputs 'Sitemap: /sitemap.xml' using home_url('sitemap.xml'). Per the Sitemaps protocol and sitemap_discovery.py, robots.txt Sitemap directives must be absolute URLs.",
+          "recommendation": "Replace home_url('sitemap.xml') with pkm_absolute_url('sitemap.xml') in config/routes.php line 95.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run ./claude-seo/scripts/claude-seo run sitemap_discovery.py http://localhost:8000/ --json and confirm source=robots.txt has valid=true."
+        },
+        {
+          "title": "Orphan canonical pages (/about-us, /contact-us, /terms-and-conditions) & alias mismatch",
+          "severity": "High",
+          "description": "Navigation and footer link to /about (200 OK, canonical=/about-us), /contact (200 OK, canonical=/contact-us), and /terms-of-service (301 redirect to /terms-and-conditions). As a result, /about-us, /contact-us, and /terms-and-conditions in sitemap.xml have 0 direct internal links (orphan_urls in crawl-summary.json).",
+          "recommendation": "Update header/footer links in views/partials/header.php and views/partials/footer.php to point directly to the canonical slugs (/about-us, /contact-us, /terms-and-conditions) and convert /about and /contact in config/routes.php to 301 redirects.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Re-run crawl_site.py and confirm summary.orphan_urls and summary.uncrawled_sitemap_urls are empty []."
+        },
+        {
+          "title": "Placeholder Google Search Console verification tag in <head>",
+          "severity": "Low",
+          "description": "settings.custom_header_code injects <meta name=\"google-site-verification\" content=\"test-gsc-verification-code-xyz\" /> on every page, and indexing_logs shows 4 failed GSC API calls (HTTP 401 Auth Error).",
+          "recommendation": "Replace test-gsc-verification-code-xyz in Admin Settings with the real Google Search Console verification token or verify via DNS TXT record.",
+          "effort": "Low",
+          "surface": "Off-Site Accounts",
+          "verify_check": "Inspect page source <head> and confirm test-gsc-verification-code-xyz is removed."
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 68,
+      "weight": 23,
+      "what_works": [
+        "Zero AI-filler phrasing detected by content_quality.py on homepage (overall_quality: 95/100, ai_pattern_score: 0).",
+        "Core calculator pages include detailed mathematical formulas (CPM curve, CP floor truncation, BCR capture equation, 16-step Gen 9 damage formula) with 1,577 to 2,043 words on 5 tools.",
+        "Comprehensive About Us (704 words), Privacy Policy (781 words), Cookie Policy (557 words), and Terms (551 words) pages."
+      ],
+      "findings": [
+        {
+          "title": "5 of 6 blog strategy guides are thin (< 300 words)",
+          "severity": "High",
+          "description": "crawl_site.py flagged 5 of 6 blog articles under 300 words: /blog/pokemon-damage-calculator-vgc-guide (245w), /blog/pokemon-go-catch-rate-mechanics (245w), /blog/pokemon-go-evolution-cp-guide (247w), /blog/stardust-power-up-efficiency-guide (259w), and /blog/pokemon-speed-tiers-vgc-guide (263w). The 6th post (/blog/pokemon-go-iv-chart-guide) is 307 words.",
+          "recommendation": "Expand all 6 blog guides to 1,200-1,800 words with worked calculation examples, encounter IV floor tables, level breakpoint matrices, and contextual internal links to the matching calculators.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Re-run crawl_site.py and confirm no /blog/* URLs appear in thin_pages_under_300w."
+        },
+        {
+          "title": "Missing E-E-A-T author bios, credentials, and editorial review attribution on blog posts",
+          "severity": "Medium",
+          "description": "Blog posts attribute authorship to generic username 'admin' (or fallback 'Pokemon Hub Meta Team') without author profile pages, competitive credentials, or Game Master version citations.",
+          "recommendation": "Add an editorial author card with competitive Pokemon GO / VGC credentials, link to /about-us methodology, and display the verified Game Master / Regulation version date on every guide and calculator.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Verify blog/show.php renders visible author bio, credentials, and last-verified date."
+        },
+        {
+          "title": "Cross-page tool count contradiction (20+ vs 16+ vs 8 tools)",
+          "severity": "Medium",
+          "description": "Homepage hero claims '20+ Calculator Tools' and '2M+ Trainers Helped' (views/home/index.php), README.md claims both '16+ calculators' and '8 Pokemon Calculators', while /calculators and the database actually list 8 calculators plus 1 Type Chart (9 tools total).",
+          "recommendation": "Align tool count claims across views/home/index.php, views/pages/show.php, and README.md to the verified count (8 calculators + interactive Type Chart).",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Grep views/ for '20+' and confirm counts match live active tools."
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 66,
+      "weight": 20,
+      "what_works": [
+        "Zero templated/boilerplate title-echo metadata across all 24 pages (metadata_template.py templated_count: 0).",
+        "Every page has a unique <title> and <meta name=\"description\"> (except the /blog?cat=gameplay-guides parameter view).",
+        "Proper semantic heading hierarchy on 22 of 24 pages with zero heading-level skips on tool pages."
+      ],
+      "findings": [
+        {
+          "title": "Missing <h1> heading on /pokemon-damage-calculator",
+          "severity": "High",
+          "description": "page_checks.py flagged h1_count: 0 on /pokemon-damage-calculator. While the other 7 calculators include an <h1>, app/tools/damage-calculator.php renders its title without an <h1> tag.",
+          "recommendation": "Add a descriptive <h1> ('Pokemon Battle Damage Calculator \u2014 Gen 1\u20139 & VGC') at the top of app/tools/damage-calculator.php.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run page_checks.py on /pokemon-damage-calculator and confirm missing-h1 is resolved (h1_count: 1)."
+        },
+        {
+          "title": "Homepage 'Latest Tips & Guides' cards use generic 'Read More' anchors linking to '/'",
+          "severity": "High",
+          "description": "page_checks.py caught 3 generic 'Read More' links on the homepage (views/home/index.php) that all point to href=\"/\" instead of the actual blog articles in the database, wasting homepage link equity and starving blog posts of internal links (least_linked_pages have only 2 inlinks).",
+          "recommendation": "Update views/home/index.php to dynamically render the latest published posts from the posts table with descriptive anchor text linking to /blog/{slug}.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run page_checks.py on / and confirm generic-anchor-text count is 0 and blog post inlinks increase."
+        },
+        {
+          "title": "Title tags exceed 60 characters on 13 of 24 pages (up to 86 chars)",
+          "severity": "Medium",
+          "description": "SEO::renderHead() appends ' \u2014 Pokemon Calculator Hub' (25 chars) to titles that do not already contain '\u2014' or '|', pushing all 6 blog post titles to 74\u201386 chars and 6 calculator/hub titles to 62\u201375 chars. Additionally, live Google SERPs for pokemoncalculator.site show UTF-8 mojibake ('\u00e2\u20ac\u201d') in titles.",
+          "recommendation": "Apply the length-calibrated titles in fixes/04-titles-and-descriptions.csv and update SEO::renderHead() to only append the brand suffix when mb_strlen($rawTitle) <= 38.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Re-run crawl_site.py and confirm title_len <= 60 across all 24 URLs."
+        },
+        {
+          "title": "Duplicate title, description, and H1 on /blog?cat=gameplay-guides",
+          "severity": "Medium",
+          "description": "crawl_site.py flagged duplicate title, meta description, and H1 ('Latest Tips & Guides') between /blog and /blog?cat=gameplay-guides.",
+          "recommendation": "In app/blog/BlogController.php, prepend the active category name (e.g. 'Guides & Strategy \u2014 Pokemon Blog') to title, H1, and meta description when ?cat= is present, or add rel=\"nofollow\" on filter pills if canonicalized to /blog.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Re-run crawl_site.py and confirm duplicate_titles, duplicate_descriptions, and duplicate_h1s are empty."
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 58,
+      "weight": 10,
+      "what_works": [
+        "100% of JSON-LD blocks parse as valid JSON with zero syntax errors.",
+        "WebSite schema includes alternateName array and SearchAction targeting /calculators?q={search_term_string}.",
+        "BreadcrumbList schema is present on all 24 pages."
+      ],
+      "findings": [
+        {
+          "title": "Hardcoded unverified AggregateRating (4.9 / 1,240 reviews) on all 8 calculators",
+          "severity": "High",
+          "description": "app/core/SEO.php lines 196-202 inject an identical hardcoded AggregateRating (ratingValue: '4.9', ratingCount: '1240') into SoftwareApplication JSON-LD on every calculator page without any user rating mechanism or visible review count on the page. This violates Google's Structured Data Guidelines and risks a manual action.",
+          "recommendation": "Remove the hardcoded aggregateRating property from SoftwareApplication in app/core/SEO.php (see fixes/02-software-schema.jsonld) until genuine, visible user ratings are collected and stored per tool.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Inspect JSON-LD on /pokemon-go-cp-calculator and confirm aggregateRating is absent."
+        },
+        {
+          "title": "Organization sameAs array contains bare social media root domains",
+          "severity": "Medium",
+          "description": "Organization JSON-LD outputs sameAs: ['https://twitter.com', 'https://discord.gg', 'https://github.com/laheef/pokemoncalculators', 'https://youtube.com'] because default settings store root platform URLs rather than brand profile URLs.",
+          "recommendation": "Filter out bare root domains in SEO::renderJsonLd() and clear placeholder social URLs in the settings table so only verified brand profile URLs (e.g. GitHub repo) are emitted.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Inspect Organization JSON-LD on / and confirm sameAs contains only specific profile/repo URLs."
+        },
+        {
+          "title": "FAQPage schema emitted on /pokemon-go-cp-calculator and /contact",
+          "severity": "Info",
+          "description": "Google retired FAQPage SERP rich results for all sites on May 7, 2026. Additionally, on /pokemon-go-cp-calculator, the 3 hardcoded JSON-LD FAQ items in SEO.php differ from the visible FAQ items rendered in app/tools/cp-calculator.php.",
+          "recommendation": "Keep visible on-page FAQs for user and AI citability value; if retaining FAQPage JSON-LD, synchronize it with the exact visible FAQ text on each calculator page rather than a hardcoded array in SEO.php.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Confirm JSON-LD FAQ questions match visible FAQ headings on /pokemon-go-cp-calculator."
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 55,
+      "weight": 10,
+      "what_works": [
+        "Zero external JavaScript frameworks (vanilla JS only; no React/Vue hydration overhead).",
+        "Synchronous inline anti-flash theme script prevents dark/light mode layout flash.",
+        "Google Fonts preconnect tags are present in <head>."
+      ],
+      "findings": [
+        {
+          "title": "Cache-Control: no-store sent on all public pages due to unconditional session_start()",
+          "severity": "High",
+          "description": "preload_check.py flagged cache_control_no_store: true on http://localhost:8000/. Because config/config.php calls session_start() on every request, PHP sends 'Cache-Control: no-store, no-cache, must-revalidate' on all 24 public pages, disqualifying the site from browser bfcache and CDN edge caching.",
+          "recommendation": "Only call session_start() when the request URI starts with /admin or is a POST request, and send 'Cache-Control: public, max-age=300, stale-while-revalidate=3600' on public GET pages.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run preload_check.py http://localhost:8000/ --json and confirm bfcache_signals.cache_control_no_store is false."
+        },
+        {
+          "title": "Massive HTML document payloads (362 KB to 743 KB) and 1,026-option <select> DOM bloat on calculators",
+          "severity": "High",
+          "description": "page_checks.py measured HTML sizes of 743 KB (/pokemon-go-evolution-cp-calculator), 695 KB (/pokemon-go-stat-calculator), 503 KB (/pokemon-go-iv-calculator), and 498 KB (/pokemon-damage-calculator with 3,106 DOM nodes) because get_pokemon_data() inlines the full 1,025-species JSON and renders 1,026 <option> nodes per <select>.",
+          "recommendation": "Fetch /public/data/pkm-pokemon-data.json asynchronously (cached in browser/HTTP cache) instead of inlining 350+ KB of JSON into every calculator HTML response, and populate <select> options lazily or via lightweight autocomplete.",
+          "effort": "Medium",
+          "surface": "Codebase/CMS",
+          "verify_check": "Confirm calculator HTML document size drops below 100 KB and wide-dom-node warning is eliminated."
+        },
+        {
+          "title": "Missing Speculation Rules and LCP resource hints (preload_check score: 25/100)",
+          "severity": "Medium",
+          "description": "No <script type=\"speculationrules\"> block is present for instant prefetch/prerender of calculator routes, and all 7 CSS files load synchronously on every page regardless of template.",
+          "recommendation": "Add a speculationrules script in views/layouts/main.php to prefetch calculator URLs on hover/moderate eagerness, and load page-specific CSS (home.css, type-chart.css, pages.css) conditionally.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run preload_check.py http://localhost:8000/ --json and confirm speculation_rules.inline_blocks >= 1 and score >= 75."
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 60,
+      "weight": 10,
+      "what_works": [
+        "All 13 major AI and search crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended, CCBot) are permitted in robots.txt.",
+        "High-citability mathematical formulas and deterministic tables (CPM multipliers, CP formula, catch rate equation, Gen 9 damage formula) are rendered in server-side HTML without requiring JS execution.",
+        "Non-existent URLs return a clean HTTP 404 status (no soft-404 catch-all)."
+      ],
+      "findings": [
+        {
+          "title": "Missing /llms.txt and /llms-full.txt discovery files (HTTP 404)",
+          "severity": "Medium",
+          "description": "agentic_check.py confirmed http://localhost:8000/llms.txt and /llms-full.txt return HTTP 404 (23.5 KB HTML error page).",
+          "recommendation": "Deploy fixes/03-robots-or-llms.txt to public/llms.txt so LLM agents and AI search crawlers have a clean Markdown index of all 8 calculators, formulas, and guides.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run agentic_check.py http://localhost:8000/ --json and confirm checks.llms.status == 200."
+        },
+        {
+          "title": "robots.txt lacks Content-Signal policy and blocks /api/ endpoints",
+          "severity": "Medium",
+          "description": "robots.txt has no Content-Signal directive and includes 'Disallow: /api/', preventing AI agents from calling stateless calculation endpoints (/api/pokemon, /api/calc/catch-rate).",
+          "recommendation": "Add 'Content-Signal: search=yes, ai-input=yes, ai-train=no' to robots.txt and allow read-only public calculation endpoints or document them in /.well-known/ai-catalog.json.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run agentic_check.py http://localhost:8000/ --json and confirm content_signal is parsed."
+        },
+        {
+          "title": "3 links on homepage lack accessible text for AI/screen-reader agents",
+          "severity": "Low",
+          "description": "page_checks.py flagged 3 links to '/' without accessible text or aria-label, degrading accessibility tree parsing for browsing agents.",
+          "recommendation": "Add descriptive aria-label or visible text to all icon-only links in header/footer/home templates.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run page_checks.py on / and confirm links-without-text finding is absent."
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 52,
+      "weight": 5,
+      "what_works": [
+        "All 10 Pokemon spotlight/generation images on the homepage have descriptive alt attributes.",
+        "Inline SVG icons are used for calculator badges and UI controls, keeping icon requests at zero."
+      ],
+      "findings": [
+        {
+          "title": "Default OpenGraph & Schema image (/assets/img/og-banner.png) returns HTTP 404 on all 24 pages",
+          "severity": "High",
+          "description": "Every page references /assets/img/og-banner.png in og:image, twitter:image, Organization.logo, and Article.image, and settings.default_og_image references /assets/img/og-default.png, but public/assets/img/ does not exist (HTTP 404).",
+          "recommendation": "Create public/assets/img/og-banner.png (1200x630 PNG/WebP) and tool-specific OG preview cards so social shares, Google Discover, and Organization/Article schema validate cleanly.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "curl -I http://localhost:8000/assets/img/og-banner.png must return HTTP 200 image/png."
+        },
+        {
+          "title": "Missing width/height attributes on 10 homepage images and missing alt text on 18 calculator sprite images",
+          "severity": "Medium",
+          "description": "page_checks.py flagged 10 of 10 images on / missing explicit width and height attributes (causing CLS risk), and crawl_site.py found 18 sprite preview <img> elements across the 8 calculators missing alt attributes.",
+          "recommendation": "Add explicit width=\"96\" height=\"96\" and descriptive alt attributes (e.g. alt=\"Selected Pokemon sprite\") to all <img> elements in views/home/index.php and app/tools/*.php.",
+          "effort": "Low",
+          "surface": "Codebase/CMS",
+          "verify_check": "Run page_checks.py on / and confirm images-missing-dimensions is 0, and crawl_site.py shows images_missing_alt: 0 across all pages."
+        }
+      ]
+    }
+  ],
+  "keyword_opportunities": {
+    "data_source": "WebSearch (zero-paid-tool fallback)",
+    "note": "Monthly search volume, numeric keyword difficulty, and numeric rank positions are unmeasured without GSC or a paid keyword API (DataForSEO/Ahrefs/Semrush) and are strictly set to null.",
+    "items": [
+      {
+        "keyword": "pokemon go cp calculator",
+        "cluster": "CP & Stats",
+        "intent": "Transactional",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [
+          "AI Overview",
+          "PAA"
+        ],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://pokemoncalculator.site/pokemon-go-cp-calculator"
+      },
+      {
+        "keyword": "pokemon go iv calculator",
+        "cluster": "IV & PvP Appraisal",
+        "intent": "Transactional",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [
+          "AI Overview",
+          "PAA"
+        ],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://pokemoncalculator.site/pokemon-go-iv-calculator"
+      },
+      {
+        "keyword": "pokemon go evolution calculator",
+        "cluster": "Evolution CP",
+        "intent": "Transactional",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [
+          "AI Overview",
+          "PAA"
+        ],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://pokemoncalculator.site/pokemon-go-evolution-cp-calculator"
+      },
+      {
+        "keyword": "pokemon go stardust calculator",
+        "cluster": "Resource Planning",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [
+          "PAA"
+        ],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://pokemoncalculator.site/stardust-calculator"
+      },
+      {
+        "keyword": "pokemon go catch rate calculator",
+        "cluster": "Catch Mechanics",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [
+          "PAA"
+        ],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://pokemoncalculator.site/pokemon-go-catch-rate-calculator"
+      },
+      {
+        "keyword": "pokemon go stat calculator",
+        "cluster": "CP & Stats",
+        "intent": "Informational",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [
+          "AI Overview"
+        ],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://pokemoncalculator.site/pokemon-go-stat-calculator"
+      },
+      {
+        "keyword": "pokemon damage calculator",
+        "cluster": "VGC & Competitive",
+        "intent": "Transactional",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Indexed in Google (WebSearch site: query)",
+        "serp_features": [
+          "PAA"
+        ],
+        "recommended_action": "Optimize existing URL (add H1, reduce DOM payload)",
+        "target_url": "https://pokemoncalculator.site/pokemon-damage-calculator"
+      },
+      {
+        "keyword": "pokemon vgc speed tiers",
+        "cluster": "VGC & Competitive",
+        "intent": "Informational",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Indexed in Google (WebSearch site: query)",
+        "serp_features": [
+          "AI Overview",
+          "PAA"
+        ],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://pokemoncalculator.site/speed-tiers"
+      },
+      {
+        "keyword": "pokemon type chart interactive",
+        "cluster": "Type Matchups",
+        "intent": "Informational",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "Medium",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [
+          "Images",
+          "PAA"
+        ],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://pokemoncalculator.site/type-chart"
+      },
+      {
+        "keyword": "pokemon go pvp iv rank checker",
+        "cluster": "IV & PvP Appraisal",
+        "intent": "Transactional",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [
+          "PAA"
+        ],
+        "recommended_action": "Expand /pokemon-go-iv-calculator & /blog/pokemon-go-iv-chart-guide",
+        "target_url": "https://pokemoncalculator.site/pokemon-go-iv-calculator"
+      },
+      {
+        "keyword": "lucky pokemon stardust discount calculator",
+        "cluster": "Resource Planning",
+        "intent": "Informational",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [
+          "AI Overview",
+          "PAA"
+        ],
+        "recommended_action": "Expand /blog/stardust-power-up-efficiency-guide",
+        "target_url": "https://pokemoncalculator.site/blog/stardust-power-up-efficiency-guide"
+      },
+      {
+        "keyword": "how is cp calculated in pokemon go",
+        "cluster": "CP & Stats",
+        "intent": "Informational",
+        "est_difficulty": "Medium (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Indexed on legacy domain pokemoncalculator.online (WebSearch)",
+        "serp_features": [
+          "AI Overview",
+          "PAA"
+        ],
+        "recommended_action": "Migrate & 301-redirect legacy guide to /blog/how-cp-is-calculated-in-pokemon-go",
+        "target_url": "https://pokemoncalculator.site/pokemon-go-cp-calculator"
+      },
+      {
+        "keyword": "pokemon go candy xl calculator level 40 to 50",
+        "cluster": "Resource Planning",
+        "intent": "Informational",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [
+          "AI Overview",
+          "PAA"
+        ],
+        "recommended_action": "Optimize existing URL",
+        "target_url": "https://pokemoncalculator.site/stardust-calculator"
+      },
+      {
+        "keyword": "pokemon go golden razz curveball catch rate math",
+        "cluster": "Catch Mechanics",
+        "intent": "Informational",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [
+          "AI Overview"
+        ],
+        "recommended_action": "Expand /blog/pokemon-go-catch-rate-mechanics to 1,500+ words",
+        "target_url": "https://pokemoncalculator.site/blog/pokemon-go-catch-rate-mechanics"
+      },
+      {
+        "keyword": "vgc tailwind choice scarf speed calculator",
+        "cluster": "VGC & Competitive",
+        "intent": "Informational",
+        "est_difficulty": "Low (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [
+          "PAA"
+        ],
+        "recommended_action": "Expand /blog/pokemon-speed-tiers-vgc-guide",
+        "target_url": "https://pokemoncalculator.site/blog/pokemon-speed-tiers-vgc-guide"
+      },
+      {
+        "keyword": "pokemon go raid counter & dps calculator",
+        "cluster": "Missing Tool Gap",
+        "intent": "Transactional",
+        "est_difficulty": "High (SERP-inferred)",
+        "opportunity": "High",
+        "search_volume": null,
+        "difficulty_score": null,
+        "current_position": null,
+        "current_ranking": "Not in top 10 (WebSearch)",
+        "serp_features": [
+          "PAA"
+        ],
+        "recommended_action": "Create dedicated calculator page",
+        "target_url": "https://pokemoncalculator.site/calculators"
+      }
+    ]
+  },
+  "paa_and_questions": {
+    "data_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+    "items": [
+      {
+        "question": "How is CP calculated in Pokemon GO?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "TOFU",
+        "answered_on_site": true,
+        "target_url": "https://pokemoncalculator.site/pokemon-go-cp-calculator",
+        "serp_format": "Direct answer block + formula"
+      },
+      {
+        "question": "Why is 0/15/15 better than 15/15/15 in Pokemon GO Great and Ultra League?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "MOFU",
+        "answered_on_site": true,
+        "target_url": "https://pokemoncalculator.site/blog/pokemon-go-iv-chart-guide",
+        "serp_format": "Direct answer block + comparison table"
+      },
+      {
+        "question": "How much Stardust and XL Candy does it cost to power up from Level 40 to Level 50?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "MOFU",
+        "answered_on_site": true,
+        "target_url": "https://pokemoncalculator.site/stardust-calculator",
+        "serp_format": "Comparison table"
+      },
+      {
+        "question": "Does evolving a Pokemon change its IVs in Pokemon GO?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "TOFU",
+        "answered_on_site": true,
+        "target_url": "https://pokemoncalculator.site/pokemon-go-evolution-cp-calculator",
+        "serp_format": "Direct answer block"
+      },
+      {
+        "question": "What is the catch rate multiplier for an Excellent Curveball throw with a Golden Razz Berry?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "MOFU",
+        "answered_on_site": true,
+        "target_url": "https://pokemoncalculator.site/blog/pokemon-go-catch-rate-mechanics",
+        "serp_format": "Direct answer block + bullet list"
+      },
+      {
+        "question": "How do Tailwind, Choice Scarf, and Trick Room affect Speed Tiers in Pokemon VGC?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "MOFU",
+        "answered_on_site": true,
+        "target_url": "https://pokemoncalculator.site/blog/pokemon-speed-tiers-vgc-guide",
+        "serp_format": "Direct answer block + table"
+      },
+      {
+        "question": "How does the 9% base stat nerf work for high-CP Legendaries in Pokemon GO?",
+        "source_type": "inferred_question",
+        "intent": "Informational",
+        "funnel_stage": "MOFU",
+        "answered_on_site": false,
+        "target_url": "https://pokemoncalculator.site/pokemon-go-stat-calculator",
+        "serp_format": "Direct answer block + table"
+      }
+    ]
+  },
+  "competitor_comparison": {
+    "selection_method": "Top organic SERP overlap on core Pokemon GO calculator and VGC damage/speed queries via WebSearch",
+    "competitors": [
+      "pokemon.gameinfo.io",
+      "pikalytics.com",
+      "pokemonbuilder.app"
+    ],
+    "dimensions": [
+      {
+        "dimension": "Core Calculator Breadth",
+        "your_site": "8 calculators + Type Chart covering both Pokemon GO (6 tools) and VGC/Main Series (2 tools + Type Chart)",
+        "competitors": "pokemon.gameinfo.io focuses on GO tools + full Pokedex; pikalytics.com & pokemonbuilder.app focus on VGC damage, speed tiers, and team building",
+        "winner": "Tie (Broad dual-ecosystem coverage, but missing VGC Team Builder & Raid Counter tool)"
+      },
+      {
+        "dimension": "Programmatic Per-Pokemon Landing Pages",
+        "your_site": "0 dedicated per-Pokemon pages (all 1,025 species only selectable via client-side dropdowns)",
+        "competitors": "1,000+ indexable per-species stat, IV, and moveset pages capturing long-tail queries (e.g. 'Mewtwo max CP & IV chart')",
+        "winner": "Competitors"
+      },
+      {
+        "dimension": "Supporting Guide Depth",
+        "your_site": "6 blog guides averaging 261 words (5 under 300 words)",
+        "competitors": "Comprehensive 1,500+ word guides with interactive tables, usage stats, and one-click Showdown import/export",
+        "winner": "Competitors"
+      },
+      {
+        "dimension": "Page Weight & Interactivity",
+        "your_site": "Zero external JS frameworks, instant client-side calculations, but 362-743 KB HTML payloads due to inlined JSON",
+        "competitors": "Lightweight initial HTML with external cached JSON datasets",
+        "winner": "Competitors"
+      }
+    ]
+  },
+  "content_gaps": [
+    {
+      "topic": "Programmatic Per-Pokemon CP, IV & Stat Pages (/pokemon/{slug})",
+      "gap_type": "Missing page",
+      "funnel_stage": "TOFU",
+      "why_it_matters": "The site already has a structured 1,025-species JSON database (data/pkm-pokemon-data.json), but none of those species have indexable URLs for high-volume queries like '[Pokemon] max CP', '[Pokemon] Great League IV spread', or '[Pokemon] base stats'.",
+      "recommended_format": "Tool",
+      "priority": "High",
+      "effort": "Medium"
+    },
+    {
+      "topic": "In-Depth Companion Guides for All 8 Calculators (1,500+ words each)",
+      "gap_type": "Thin coverage",
+      "funnel_stage": "MOFU",
+      "why_it_matters": "5 of 6 existing blog posts are under 300 words, and CP Calculator, GO Stat Calculator, and Type Chart lack dedicated companion blog guides (while legacy pokemoncalculator.online/how-cp-is-calculated-in-pokemon-go/ is still indexed on the old domain).",
+      "recommended_format": "Guide",
+      "priority": "High",
+      "effort": "Medium"
+    },
+    {
+      "topic": "VGC Team Builder & Showdown Paste Import/Export",
+      "gap_type": "Missing page",
+      "funnel_stage": "BOFU",
+      "why_it_matters": "Homepage testimonials and old navigation reference a 'Team Builder' and 'Coverage Calculator', and SERP competitors (pikalytics.com, pokemonbuilder.app, champteams.gg) win competitive users by linking Damage Calc + Speed Tiers + Team Builder.",
+      "recommended_format": "Tool",
+      "priority": "Medium",
+      "effort": "High"
+    }
+  ],
+  "ai_readiness": {
+    "summary": "All 13 major AI search and training crawlers are permitted in robots.txt and server-rendered mathematical formulas are highly quotable, but /llms.txt is missing (404), robots.txt lacks Content-Signal headers, and entity authority is split across two indexed domains.",
+    "score": 60,
+    "citability_score": 72,
+    "agentic_fraction": "N/A (Lighthouse Agentic Browsing requires PSI API or local Chromium)",
+    "llms_txt": "Missing",
+    "crawlers": {
+      "GPTBot": "Allowed (wildcard *)",
+      "OAI-SearchBot": "Allowed (wildcard *)",
+      "ChatGPT-User": "Allowed (wildcard *)",
+      "ClaudeBot": "Allowed (wildcard *)",
+      "Claude-SearchBot": "Allowed (wildcard *)",
+      "PerplexityBot": "Allowed (wildcard *)",
+      "Google-Extended": "Allowed (wildcard *)",
+      "Applebot-Extended": "Allowed (wildcard *)",
+      "CCBot": "Allowed (wildcard *)"
+    }
+  },
+  "assistant_visibility": {
+    "tested_date": "2026-12-01",
+    "recheck_date": "2026-12-31",
+    "method": "Search & Entity Grounding Check (WebSearch Proxy)",
+    "disclaimer": "Point-in-time directional snapshot via WebSearch proxy; live LLM assistant answers vary by model, session, and location.",
+    "queries": [
+      {
+        "query": "\"Pokemon Calculator Hub\" OR \"pokemoncalculator.site\" OR \"pokemoncalculator.online\"",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": [
+          "pokemoncalculator.site/pokemon-damage-calculator",
+          "github.com/laheef/pokemoncalculators",
+          "pokemoncalculator.online/en/"
+        ],
+        "factual_errors": "Split entity: Google indexes both pokemoncalculator.site, pokemoncalculator.online/en/, and github.com/laheef/pokemoncalculators simultaneously."
+      },
+      {
+        "query": "site:pokemoncalculator.site",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": true,
+        "sources_cited": [
+          "pokemoncalculator.site/speed-tiers/",
+          "pokemoncalculator.site/pokemon-damage-calculator"
+        ],
+        "factual_errors": "Live indexed SERP snippets display UTF-8 mojibake ('\u00e2\u20ac\u201d', '\u00e2\u20ac\u201c', 'Pok\u00c3\u00a9mon') in titles and descriptions."
+      },
+      {
+        "query": "site:pokemoncalculator.online",
+        "query_type": "Brand",
+        "appeared": true,
+        "domain_cited": false,
+        "sources_cited": [
+          "pokemoncalculator.online/en/",
+          "pokemoncalculator.online/how-cp-is-calculated-in-pokemon-go/",
+          "pokemoncalculator.online/es/calculadora-iv-pokemon-go/"
+        ],
+        "factual_errors": "Legacy domain remains indexed with English and Spanish pages that are not 301-redirected to pokemoncalculator.site."
+      },
+      {
+        "query": "pokemon go cp calculator iv calculator",
+        "query_type": "Category",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "pokemon.gameinfo.io/en/tools/cp-calculator",
+          "pokemon.gameinfo.io/en/tools/iv-calculator"
+        ],
+        "factual_errors": "None"
+      },
+      {
+        "query": "pokemon vgc damage calculator speed tiers",
+        "query_type": "Use-Case",
+        "appeared": false,
+        "domain_cited": false,
+        "sources_cited": [
+          "pikalytics.com/damage-calculator",
+          "pokemonbuilder.app",
+          "champteams.gg/landing"
+        ],
+        "factual_errors": "None"
+      }
+    ]
+  },
+  "offsite_entity": {
+    "canonical_name": "Pokemon Calculator Hub",
+    "alternate_names": [
+      "Pok\u00e9mon Calculator Hub",
+      "Pokemon Calculator",
+      "PokemonCalculators",
+      "PKM Calc Hub"
+    ],
+    "profiles": [
+      {
+        "platform": "GitHub",
+        "url": "https://github.com/laheef/pokemoncalculators",
+        "links_to_site": false,
+        "name_match": "Exact",
+        "facts_status": "Contradicts site",
+        "notes": "README.md mentions both '16+ calculators' and '8 Pok\u00e9mon Calculators', while homepage claims '20+ Calculator Tools'."
+      },
+      {
+        "platform": "Legacy Domain (pokemoncalculator.online)",
+        "url": "https://pokemoncalculator.online/en/",
+        "links_to_site": false,
+        "name_match": "Split",
+        "facts_status": "Contradicts site",
+        "notes": "Live in Google index as 'Pokemon Calculator' with /en/ and /es/ routes and blog posts not redirected to pokemoncalculator.site."
+      }
+    ],
+    "fact_contradictions": [
+      "Homepage hero claims '20+ Calculator Tools', GitHub README.md section 1 claims '16+ calculators', and GitHub README.md section 5 + live database list 8 calculators.",
+      "Database settings use pokemoncalculator.site while app/core/Helpers.php fallback and data/seed.sql use pokemoncalculator.online.",
+      "Organization JSON-LD lists root domains https://twitter.com, https://discord.gg, and https://youtube.com in sameAs without actual brand accounts."
+    ]
+  },
+  "fix_kit": {
+    "fixes_dir": "fixes/",
+    "unconfirmed_facts": [
+      "TO CONFIRM: Canonical primary production domain (pokemoncalculator.site vs pokemoncalculator.online \u2014 both are currently indexed in Google Search).",
+      "TO CONFIRM: Official brand social profile URLs for X/Twitter, Discord, and YouTube (currently set to bare root domains in CMS settings).",
+      "TO CONFIRM: Production Google Search Console verification meta tag (currently set to test-gsc-verification-code-xyz).",
+      "TO CONFIRM: Whether multilingual routes (/es/, /pt-br/, /fr/, /de/) should be enabled in production (settings.enable_multilingual is currently 0)."
+    ],
+    "files": [
+      {
+        "filename": "01-organization-schema.jsonld",
+        "type": "jsonld",
+        "title": "Clean Organization & WebSite JSON-LD",
+        "target": "app/core/SEO.php (Organization & WebSite schema)",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "02-software-schema.jsonld",
+        "type": "jsonld",
+        "title": "Compliant SoftwareApplication JSON-LD (No Fake AggregateRating)",
+        "target": "app/core/SEO.php (SoftwareApplication schema)",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "03-robots-or-llms.txt",
+        "type": "txt",
+        "title": "Absolute-Sitemap robots.txt + /public/llms.txt",
+        "target": "config/routes.php & public/llms.txt",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "04-titles-and-descriptions.csv",
+        "type": "csv",
+        "title": "Length-Calibrated Titles (<=60c) & Meta Descriptions",
+        "target": "tools, pages, and posts tables in database + app/core/SEO.php",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": false
+      },
+      {
+        "filename": "05-copy-and-offsite.md",
+        "type": "md",
+        "title": "PHP Code Fixes & Cross-Domain Consolidation Guide",
+        "target": "app/core/SEO.php, config/routes.php, config/config.php, app/tools/damage-calculator.php",
+        "impact": "High",
+        "effort": "Low",
+        "ready_to_paste": false
+      }
+    ]
+  },
+  "supplementary": {
+    "backlinks": {
+      "summary": "Split domain authority between pokemoncalculator.site and pokemoncalculator.online; 301 cross-domain consolidation is required to merge equity.",
+      "score": 50
+    },
+    "sxo": {
+      "summary": "Fast above-the-fold calculators with zero ad-slot CLS when unconfigured, but 1,026-option native <select> dropdowns and broken homepage blog links hurt user flow.",
+      "score": 76
+    },
+    "visual_mobile": {
+      "summary": "Responsive CSS grid with mobile navigation drawer and theme toggle; 10 homepage images need explicit width/height attributes to prevent layout shift.",
+      "score": 74
+    }
+  },
+  "limitations": [
+    "No Google Search Console (GSC), GA4, CrUX, or PageSpeed Insights API credentials configured; traffic, click, and field CWV metrics are unmeasured.",
+    "No paid keyword/SERP API (DataForSEO/Ahrefs/Semrush) connected; keyword search volumes, difficulty scores, and numeric positions are strictly null.",
+    "Playwright Chromium headless binary could not be downloaded due to sandbox egress restrictions to cdn.playwright.dev; HTML rendering and checks ran in raw HTTP mode (site is server-side PHP, is_spa=false)."
+  ],
+  "recheck": {
+    "target_date": "2026-12-31",
+    "checks": [
+      "Re-run crawl_site.py and page_checks.py to verify 100% absolute canonicals, 0 orphan sitemap URLs, h1_count=1 on all 24 pages, and title_len <= 60.",
+      "Re-run sitemap_discovery.py and agentic_check.py to confirm robots.txt Sitemap validation passes and /llms.txt returns HTTP 200.",
+      "Re-run preload_check.py to confirm Cache-Control: no-store is removed from public GET routes and bfcache eligibility is restored.",
+      "Re-run the 5 Search & Entity Grounding queries to verify pokemoncalculator.online 301-redirects to pokemoncalculator.site and UTF-8 mojibake in indexed snippets clears."
+    ]
+  },
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Critical Technical & Schema Fixes (Days 1-3)",
+        "timeframe": "Week 1",
+        "items": [
+          "Fix relative <link rel=\"canonical\"> and og:url in app/core/SEO.php and relative Sitemap: in config/routes.php.",
+          "Remove hardcoded AggregateRating (4.9 / 1,240) and root-domain sameAs links from app/core/SEO.php.",
+          "Create public/assets/img/og-banner.png (1200x630) so og:image and Organization.logo stop returning HTTP 404.",
+          "Add <h1> heading to /pokemon-damage-calculator and fix homepage 'Read More' blog links to point to /blog/{slug}."
+        ]
+      },
+      {
+        "name": "Phase 2: Performance, Caching & URL Consolidation (Days 4-7)",
+        "timeframe": "Week 1",
+        "items": [
+          "Scope session_start() in config/config.php to /admin and POST routes so public GET pages stop sending Cache-Control: no-store.",
+          "Consolidate /about -> /about-us, /contact -> /contact-us, and /terms-of-service -> /terms-and-conditions internal links so sitemap URLs have 0 orphans.",
+          "Configure 301 redirects from pokemoncalculator.online/* to https://pokemoncalculator.site/*.",
+          "Deploy /public/llms.txt and Content-Signal in robots.txt."
+        ]
+      },
+      {
+        "name": "Phase 3: Content Depth & Payload Optimization (Weeks 2-4)",
+        "timeframe": "Weeks 2-4",
+        "items": [
+          "Externalize the 1,025-Pokemon JSON dataset from inline calculator HTML to cached async fetch (/data/pkm-pokemon-data.json), cutting HTML payload size by 70-85%.",
+          "Expand all 6 blog guides from ~250 words to 1,500+ words with worked examples, level breakpoint tables, and author E-E-A-T cards.",
+          "Apply length-calibrated titles (<=60 chars) and meta descriptions from fixes/04-titles-and-descriptions.csv."
+        ]
+      },
+      {
+        "name": "Phase 4: Programmatic Scale & Monitoring (Month 2)",
+        "timeframe": "Month 2",
+        "items": [
+          "Launch indexable programmatic Pokemon stat/CP/IV pages (/pokemon/{slug}) powered by data/pkm-pokemon-data.json.",
+          "Re-enable verified multilingual routes (/es/, /pt-br/, /fr/, /de/) with full bi-directional hreflang tags.",
+          "Execute 30-day drift comparison (drift_compare.py) and SERP grounding recheck."
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/",
+    "fixes_dir": "fixes/"
+  }
+}

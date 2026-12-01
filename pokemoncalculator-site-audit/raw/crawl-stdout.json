@@ -1,0 +1,824 @@
+{
+  "meta": {
+    "start_url": "http://localhost:8000/",
+    "canonical_host": "localhost",
+    "pages_crawled": 24,
+    "max_pages": 100,
+    "robots_skipped": 0,
+    "robots_status": "ok",
+    "robots_http_status": 200,
+    "robots_error": null,
+    "crawl_blocked_reason": null,
+    "errors_count": 0,
+    "sitemap_urls_count": 23,
+    "depth_limited": false,
+    "rate_limited": false,
+    "truncated": false,
+    "crawl_complete": true
+  },
+  "summary": {
+    "status_counts": {
+      "200": 24
+    },
+    "duplicate_titles": [
+      {
+        "title": "Pokemon Guides, Meta Strategy & Event Blog \u2014 Pokemon Calculator Hub",
+        "urls": [
+          "http://localhost:8000/blog",
+          "http://localhost:8000/blog?cat=gameplay-guides"
+        ]
+      }
+    ],
+    "duplicate_descriptions": [
+      {
+        "meta_description": "Read the latest Pokemon GO guides, competitive VGC strategies, Community Day tips, and raid counters.",
+        "urls": [
+          "http://localhost:8000/blog",
+          "http://localhost:8000/blog?cat=gameplay-guides"
+        ]
+      }
+    ],
+    "duplicate_h1s": [
+      {
+        "h1": "Latest Tips & Guides",
+        "urls": [
+          "http://localhost:8000/blog",
+          "http://localhost:8000/blog?cat=gameplay-guides"
+        ]
+      }
+    ],
+    "missing_titles": [],
+    "missing_descriptions": [],
+    "thin_pages_under_300w": [
+      "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+      "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+      "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+      "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+      "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+      "http://localhost:8000/calculators",
+      "http://localhost:8000/contact"
+    ],
+    "redirect_chains": [],
+    "broken_internal_links": [],
+    "orphan_urls": [
+      "http://localhost:8000/about-us",
+      "http://localhost:8000/contact-us",
+      "http://localhost:8000/terms-and-conditions"
+    ],
+    "orphans_verified": true,
+    "unverified_orphan_candidates": [],
+    "uncrawled_sitemap_urls": [
+      "http://localhost:8000/about-us",
+      "http://localhost:8000/contact-us"
+    ],
+    "ai_directive_pages": [],
+    "top_linked_pages": [
+      {
+        "url": "http://localhost:8000/",
+        "inlinks": 23
+      },
+      {
+        "url": "http://localhost:8000/about",
+        "inlinks": 23
+      },
+      {
+        "url": "http://localhost:8000/blog",
+        "inlinks": 23
+      },
+      {
+        "url": "http://localhost:8000/calculators",
+        "inlinks": 23
+      },
+      {
+        "url": "http://localhost:8000/contact",
+        "inlinks": 23
+      },
+      {
+        "url": "http://localhost:8000/cookie-policy",
+        "inlinks": 23
+      },
+      {
+        "url": "http://localhost:8000/pokemon-damage-calculator",
+        "inlinks": 23
+      },
+      {
+        "url": "http://localhost:8000/pokemon-go-catch-rate-calculator",
+        "inlinks": 23
+      },
+      {
+        "url": "http://localhost:8000/pokemon-go-cp-calculator",
+        "inlinks": 23
+      },
+      {
+        "url": "http://localhost:8000/pokemon-go-evolution-cp-calculator",
+        "inlinks": 23
+      }
+    ],
+    "least_linked_pages": [
+      {
+        "url": "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+        "inlinks": 2
+      },
+      {
+        "url": "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+        "inlinks": 2
+      },
+      {
+        "url": "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+        "inlinks": 5
+      },
+      {
+        "url": "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+        "inlinks": 7
+      },
+      {
+        "url": "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+        "inlinks": 7
+      },
+      {
+        "url": "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+        "inlinks": 7
+      },
+      {
+        "url": "http://localhost:8000/blog?cat=gameplay-guides",
+        "inlinks": 7
+      },
+      {
+        "url": "http://localhost:8000/",
+        "inlinks": 23
+      },
+      {
+        "url": "http://localhost:8000/about",
+        "inlinks": 23
+      },
+      {
+        "url": "http://localhost:8000/blog",
+        "inlinks": 23
+      }
+    ]
+  },
+  "pages": [
+    {
+      "url": "http://localhost:8000/",
+      "final_url": "http://localhost:8000/",
+      "status": 200,
+      "depth": 0,
+      "redirect_hops": 0,
+      "title": "Pokemon Calculator Hub \u2014 Free Battle & GO Calculators",
+      "title_len": 53,
+      "meta_description": "Free, accurate Pokemon calculators and competitive tools for trainers worldwide. Calculate CP, IVs, Stardust, Evolutions, Speed Tiers, and Damage.",
+      "desc_len": 146,
+      "h1": [
+        "Master Every Pokemon Battle"
+      ],
+      "h1_count": 1,
+      "word_count": 905,
+      "canonical": "/",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 10,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/about",
+      "final_url": "http://localhost:8000/about",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "About Us \u2014 Pok\u00e9mon Calculator Hub & Strategy Suite",
+      "title_len": 50,
+      "meta_description": "Learn about Pokemon Calculator Hub: our mission, mathematical precision, Game Master parity, 1,025+ Pokemon database, and commitment to free, transparent traine...",
+      "desc_len": 163,
+      "h1": [
+        "About Us \u2014 Pok\u00e9mon Calculator Hub"
+      ],
+      "h1_count": 1,
+      "word_count": 704,
+      "canonical": "/about-us",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/blog",
+      "final_url": "http://localhost:8000/blog",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Pokemon Guides, Meta Strategy & Event Blog \u2014 Pokemon Calculator Hub",
+      "title_len": 67,
+      "meta_description": "Read the latest Pokemon GO guides, competitive VGC strategies, Community Day tips, and raid counters.",
+      "desc_len": 101,
+      "h1": [
+        "Latest Tips & Guides"
+      ],
+      "h1_count": 1,
+      "word_count": 325,
+      "canonical": "/blog",
+      "inlinks": 23,
+      "outlinks": 23,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+      "final_url": "http://localhost:8000/blog/pokemon-damage-calculator-vgc-guide",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Competitive Pok\u00e9mon Damage Calculation & Formula Guide [2026] \u2014 Pokemon Calculator Hub",
+      "title_len": 86,
+      "meta_description": "Learn how competitive damage rolls, EV spreads, weather, and STAB modifiers work in VGC.",
+      "desc_len": 88,
+      "h1": [
+        "Competitive Pok\u00e9mon Damage Calculation Guide: How Damage, Weather, and STAB are Calculated"
+      ],
+      "h1_count": 1,
+      "word_count": 245,
+      "canonical": "/blog/pokemon-damage-calculator-vgc-guide",
+      "inlinks": 7,
+      "outlinks": 21,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+      "final_url": "http://localhost:8000/blog/pokemon-go-catch-rate-mechanics",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Pok\u00e9mon GO Catch Rate Formula & Raid Mechanics [2026] \u2014 Pokemon Calculator Hub",
+      "title_len": 78,
+      "meta_description": "Official Niantic catch formula explained: BCR, CPM, ball bonuses, and throw multipliers.",
+      "desc_len": 88,
+      "h1": [
+        "Pok\u00e9mon GO Catch Rate Mechanics: Base Catch Rates, Curveballs, and Golden Razz Math"
+      ],
+      "h1_count": 1,
+      "word_count": 245,
+      "canonical": "/blog/pokemon-go-catch-rate-mechanics",
+      "inlinks": 5,
+      "outlinks": 21,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+      "final_url": "http://localhost:8000/blog/pokemon-go-evolution-cp-guide",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Pok\u00e9mon GO Evolution CP Multipliers & Formula Guide [2026] \u2014 Pokemon Calculator Hub",
+      "title_len": 83,
+      "meta_description": "Predict evolved CP accurately before spending candy in Pok\u00e9mon GO.",
+      "desc_len": 66,
+      "h1": [
+        "How Evolution CP Works in Pok\u00e9mon GO: Multipliers, Formulas & League CP Caps"
+      ],
+      "h1_count": 1,
+      "word_count": 247,
+      "canonical": "/blog/pokemon-go-evolution-cp-guide",
+      "inlinks": 2,
+      "outlinks": 21,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+      "final_url": "http://localhost:8000/blog/pokemon-go-iv-chart-guide",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Pok\u00e9mon GO IV Calculator & Appraisal Guide [2026] \u2014 Pokemon Calculator Hub",
+      "title_len": 74,
+      "meta_description": "Complete guide to Pok\u00e9mon GO IVs, appraisal stars, and PvP stat product rankings.",
+      "desc_len": 81,
+      "h1": [
+        "Pok\u00e9mon GO IV Calculator & Appraisal Guide (2026): How to Find 100% IVs and Rank 1 PvP Spreads"
+      ],
+      "h1_count": 1,
+      "word_count": 307,
+      "canonical": "/blog/pokemon-go-iv-chart-guide",
+      "inlinks": 2,
+      "outlinks": 21,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+      "final_url": "http://localhost:8000/blog/pokemon-speed-tiers-vgc-guide",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Pok\u00e9mon VGC Speed Tiers & Turn Order Mechanics [2026] \u2014 Pokemon Calculator Hub",
+      "title_len": 78,
+      "meta_description": "Interactive Speed Tiers guide for competitive VGC, Tailwind, Choice Scarf, and Trick Room.",
+      "desc_len": 90,
+      "h1": [
+        "Pok\u00e9mon VGC Speed Tiers Explained: Tailwind, Choice Scarf, and Trick Room Math"
+      ],
+      "h1_count": 1,
+      "word_count": 263,
+      "canonical": "/blog/pokemon-speed-tiers-vgc-guide",
+      "inlinks": 7,
+      "outlinks": 21,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+      "final_url": "http://localhost:8000/blog/stardust-power-up-efficiency-guide",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Pok\u00e9mon GO Stardust & Power-Up Efficiency Guide [2026] \u2014 Pokemon Calculator Hub",
+      "title_len": 79,
+      "meta_description": "Optimal resource guide for Stardust, Candy XL, and Lucky Pok\u00e9mon power-up costs.",
+      "desc_len": 80,
+      "h1": [
+        "Pok\u00e9mon GO Stardust & Candy Efficiency: Powering Up to Level 40 vs Level 50"
+      ],
+      "h1_count": 1,
+      "word_count": 259,
+      "canonical": "/blog/stardust-power-up-efficiency-guide",
+      "inlinks": 7,
+      "outlinks": 21,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/blog?cat=gameplay-guides",
+      "final_url": "http://localhost:8000/blog?cat=gameplay-guides",
+      "status": 200,
+      "depth": 2,
+      "redirect_hops": 0,
+      "title": "Pokemon Guides, Meta Strategy & Event Blog \u2014 Pokemon Calculator Hub",
+      "title_len": 67,
+      "meta_description": "Read the latest Pokemon GO guides, competitive VGC strategies, Community Day tips, and raid counters.",
+      "desc_len": 101,
+      "h1": [
+        "Latest Tips & Guides"
+      ],
+      "h1_count": 1,
+      "word_count": 325,
+      "canonical": "/blog",
+      "inlinks": 7,
+      "outlinks": 23,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/calculators",
+      "final_url": "http://localhost:8000/calculators",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "All Pokemon Calculators & Interactive Battle Tools \u2014 Pokemon Calculator Hub",
+      "title_len": 75,
+      "meta_description": "Browse our complete suite of free Pokemon GO and competitive calculators: CP, IV, Stardust, Damage, Speed Tiers, and Evolution predictions.",
+      "desc_len": 139,
+      "h1": [
+        "Most Popular Calculators"
+      ],
+      "h1_count": 1,
+      "word_count": 255,
+      "canonical": "/calculators",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/contact",
+      "final_url": "http://localhost:8000/contact",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Contact Us \u2014 Pok\u00e9mon Calculator Hub Support",
+      "title_len": 43,
+      "meta_description": "Contact the Pokemon Calculator Hub team. Submit feedback, report calculation bugs, request new tools, or submit general inquiries.",
+      "desc_len": 130,
+      "h1": [
+        "Contact Us \u2014 Feedback, Suggestions & Inquiries"
+      ],
+      "h1_count": 1,
+      "word_count": 279,
+      "canonical": "/contact-us",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/cookie-policy",
+      "final_url": "http://localhost:8000/cookie-policy",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Cookie Policy \u2014 Pok\u00e9mon Calculator Hub",
+      "title_len": 38,
+      "meta_description": "Understand how Pokemon Calculator Hub uses cookies, sessions, and browser localStorage for theme preferences and fast calculation performance.",
+      "desc_len": 142,
+      "h1": [
+        "Cookie Policy"
+      ],
+      "h1_count": 1,
+      "word_count": 557,
+      "canonical": "/cookie-policy",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/pokemon-damage-calculator",
+      "final_url": "http://localhost:8000/pokemon-damage-calculator",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Pokemon Damage Calculator [2026] \u2014 Gen 1\u20139 Competitive Battle Damage",
+      "title_len": 68,
+      "meta_description": "Calculate exact battle damage, OHKO chances, stat stages, abilities, items, and weather modifiers for competitive Pokemon battling.",
+      "desc_len": 131,
+      "h1": [],
+      "h1_count": 0,
+      "word_count": 2878,
+      "canonical": "/pokemon-damage-calculator",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 5,
+      "images_missing_alt": 2,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/pokemon-go-catch-rate-calculator",
+      "final_url": "http://localhost:8000/pokemon-go-catch-rate-calculator",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Pokemon GO Catch Rate Calculator [2026] \u2014 Catch Probability & Ball Guide",
+      "title_len": 72,
+      "meta_description": "Calculate catch rate percentages for any Pokemon in Pokemon GO with Poke Ball types, Razz/Silver/Golden berries, type medals, and weather boost.",
+      "desc_len": 144,
+      "h1": [
+        "POK\u00c9MON GO CATCH RATE CALCULATOR"
+      ],
+      "h1_count": 1,
+      "word_count": 443,
+      "canonical": "/pokemon-go-catch-rate-calculator",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 3,
+      "images_missing_alt": 1,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/pokemon-go-cp-calculator",
+      "final_url": "http://localhost:8000/pokemon-go-cp-calculator",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Pokemon GO CP Calculator [2026] \u2014 Combat Power, IVs & Stats",
+      "title_len": 59,
+      "meta_description": "Calculate CP, HP, and power-up costs for all Pokemon in Pokemon GO. Interactive sliders, IV matrix, and Great/Ultra League ratings.",
+      "desc_len": 131,
+      "h1": [
+        "Pok\u00e9mon GO CP Calculator"
+      ],
+      "h1_count": 1,
+      "word_count": 1699,
+      "canonical": "/pokemon-go-cp-calculator",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 4,
+      "images_missing_alt": 4,
+      "schema_types": [
+        "BreadcrumbList",
+        "FAQPage",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/pokemon-go-evolution-cp-calculator",
+      "final_url": "http://localhost:8000/pokemon-go-evolution-cp-calculator",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Pokemon GO Evolution CP Calculator [2026] \u2014 CP Range & Candy Predictor",
+      "title_len": 70,
+      "meta_description": "Predict the exact CP of your Pokemon after evolving. Check Great League & Ultra League CP caps, candy costs, and evolution item requirements.",
+      "desc_len": 141,
+      "h1": [
+        "Evolution CP Calculator"
+      ],
+      "h1_count": 1,
+      "word_count": 3020,
+      "canonical": "/pokemon-go-evolution-cp-calculator",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 4,
+      "images_missing_alt": 1,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/pokemon-go-iv-calculator",
+      "final_url": "http://localhost:8000/pokemon-go-iv-calculator",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Pokemon GO IV Calculator [2026] \u2014 Appraisal & PvP Rank Checker",
+      "title_len": 62,
+      "meta_description": "Find exact IV percentages, star ratings, and PvP stat product rankings for Pokemon GO. Fast, accurate, and updated with Gen 1\u20139 data.",
+      "desc_len": 133,
+      "h1": [
+        "Pokemon GO IV Calculator"
+      ],
+      "h1_count": 1,
+      "word_count": 3301,
+      "canonical": "/pokemon-go-iv-calculator",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 6,
+      "images_missing_alt": 4,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/pokemon-go-stat-calculator",
+      "final_url": "http://localhost:8000/pokemon-go-stat-calculator",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Pokemon GO Stat Calculator [2026] \u2014 Base & In-Game Stats",
+      "title_len": 56,
+      "meta_description": "Compute effective Attack, Defense, Stamina, CP, and HP stats for Pokemon GO across levels 1\u201350 using exact CPM scaling formulas.",
+      "desc_len": 128,
+      "h1": [
+        "Pokemon GO Stat Calculator"
+      ],
+      "h1_count": 1,
+      "word_count": 3104,
+      "canonical": "/pokemon-go-stat-calculator",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 4,
+      "images_missing_alt": 2,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/privacy-policy",
+      "final_url": "http://localhost:8000/privacy-policy",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Privacy Policy \u2014 Pok\u00e9mon Calculator Hub",
+      "title_len": 39,
+      "meta_description": "Read the Privacy Policy for Pokemon Calculator Hub. Understand how we handle data, cookies, analytics, and user privacy in compliance with GDPR and CCPA.",
+      "desc_len": 153,
+      "h1": [
+        "Privacy Policy"
+      ],
+      "h1_count": 1,
+      "word_count": 781,
+      "canonical": "/privacy-policy",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/speed-tiers",
+      "final_url": "http://localhost:8000/speed-tiers",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Pokemon Speed Tiers [2026] \u2014 Competitive Speed Benchmark & VGC Matrix",
+      "title_len": 69,
+      "meta_description": "Interactive Pokemon Speed Tiers list for Gen 9 VGC and Smogon tiers. Compare real speed values with Choice Scarf, Tailwind, and Booster Energy boosts.",
+      "desc_len": 150,
+      "h1": [
+        "Pokemon Speed Tiers"
+      ],
+      "h1_count": 1,
+      "word_count": 2386,
+      "canonical": "/speed-tiers",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 4,
+      "images_missing_alt": 1,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/stardust-calculator",
+      "final_url": "http://localhost:8000/stardust-calculator",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Pokemon GO Stardust Calculator [2026] \u2014 Power-Up & Trade Cost Guide",
+      "title_len": 67,
+      "meta_description": "Calculate total Stardust, Regular Candy, and XL Candy needed to level up any Pokemon in Pokemon GO up to level 50. Includes Shadow, Purified, and Lucky discounts.",
+      "desc_len": 162,
+      "h1": [
+        "Stardust Calculator"
+      ],
+      "h1_count": 1,
+      "word_count": 3081,
+      "canonical": "/stardust-calculator",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 5,
+      "images_missing_alt": 3,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "SoftwareApplication",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/terms-of-service",
+      "final_url": "http://localhost:8000/terms-and-conditions",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 1,
+      "title": "Terms and Conditions \u2014 Pok\u00e9mon Calculator Hub",
+      "title_len": 45,
+      "meta_description": "Read the Terms and Conditions of Pokemon Calculator Hub. Understand our fair use policy, intellectual property disclaimers, and terms of service.",
+      "desc_len": 145,
+      "h1": [
+        "Terms and Conditions of Use"
+      ],
+      "h1_count": 1,
+      "word_count": 551,
+      "canonical": "/terms-and-conditions",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    },
+    {
+      "url": "http://localhost:8000/type-chart",
+      "final_url": "http://localhost:8000/type-chart",
+      "status": 200,
+      "depth": 1,
+      "redirect_hops": 0,
+      "title": "Pokemon Type Chart & Matchup Matrix [Gen 1\u20139] \u2014 Pokemon Calculator Hub",
+      "title_len": 70,
+      "meta_description": "Interactive Pokemon Type Chart showing strengths, weaknesses, resistances, and immunities for all 18 Pokemon types across Gen 1\u20139.",
+      "desc_len": 130,
+      "h1": [
+        "Pokemon Type Chart & Matchup Matrix"
+      ],
+      "h1_count": 1,
+      "word_count": 402,
+      "canonical": "/type-chart",
+      "inlinks": 23,
+      "outlinks": 16,
+      "images_total": 0,
+      "images_missing_alt": 0,
+      "schema_types": [
+        "BreadcrumbList",
+        "Organization",
+        "WebSite"
+      ],
+      "ai_directives_count": 0
+    }
+  ]
+}
